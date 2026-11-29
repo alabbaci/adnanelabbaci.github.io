@@ -1,9 +1,10 @@
-// One week in Alexandria.
-// A Three.js scene of the city that plays a period hour by hour: every building with its shadow,
-// outdoor comfort at 12 places, model weather at 14 points, the swell on the Corniche, the air,
-// and the sun from its true position.
-// Static layers come from data/ (built by pipeline/01_build_scene.py); weather, sea and air are
-// read live from Open-Meteo, with data/snapshot.json as the fallback when that request fails.
+// One week in a city.
+// A Three.js scene that plays a period hour by hour: every building with its shadow, outdoor comfort
+// at the named places, model weather, the swell at sea, the air, and the sun from its true position.
+// One engine for several pages: each page (../alexandria, ../rabat, ../dakhla) is an index.html
+// rendered from template.html plus its own data/ folder, both built by pipeline/01_build_scene.py
+// from cities/<city>.json. Weather, sea and air are read live from Open-Meteo, with
+// data/snapshot.json as the fallback when that request fails.
 // Layout and idea after Tomaž Berčič's "One week in Triglav National Park", by way of ../toubkal.
 
 import * as THREE from 'three';
@@ -12,13 +13,11 @@ import { CSS2DRenderer, CSS2DObject } from '../vendor/three/CSS2DRenderer.js';
 
 // ---------- constants ----------
 const DAY = 864e5, HOUR = 36e5;
-const EX = 2;                   // buildings are drawn twice their height
 const FLOOR = 3.2;              // metres per storey, for the bands of lit windows
 const RATE = 2.4;               // hours of city time per second at 1x
 const MAX_DAYS = 31, PAST_DAYS = 88, AHEAD_DAYS = 7;
 const GOOD = 70, FAIR = 40;     // comfort index thresholds
 const AWAKE = [7, 23];          // hours of the day that are counted
-const ELEV = 5;                 // every place is read at 5 m above sea level
 const WEATHER = 'temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,cloud_cover,wind_speed_10m,wind_direction_10m,wind_gusts_10m,uv_index';
 const MARINE = 'wave_height,wave_direction,wave_period,sea_surface_temperature';
 const AIR = 'pm2_5,pm10,dust';
@@ -34,9 +33,9 @@ const smooth = (v, a, b) => { const k = clamp((v - a) / (b - a)); return k * k *
 const rad = Math.PI / 180;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const store = {
-  get(k, d) { try { const v = localStorage.getItem('alx.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem('alx.' + k, JSON.stringify(v)); } catch (e) { /* private window */ } },
-  del(k) { try { localStorage.removeItem('alx.' + k); } catch (e) { /* private window */ } },
+  get(k, d) { try { const v = localStorage.getItem(S.store + '.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(S.store + '.' + k, JSON.stringify(v)); } catch (e) { /* private window */ } },
+  del(k) { try { localStorage.removeItem(S.store + '.' + k); } catch (e) { /* private window */ } },
 };
 const setText = (el, s) => { if (el && el._t !== s) { el._t = s; el.textContent = s; } };
 const num = (v, d = 0) => (v < 0 ? '−' : '') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -72,12 +71,14 @@ const S = await (await fetch('data/scene.json')).json();
 const [WKM, HKM] = S.km, [LON0, LAT0] = S.center;
 const PTS = S.points, SCORED = PTS.filter(p => p.score), SEA = S.marine;
 const V = (x, y, lift = 0) => new THREE.Vector3(x, lift, -y);        // scene km (x east, y north) -> three
+const EX = S.ex;                // buildings are drawn this many times their height
 const yOf = m => m / 1000 * EX;
 
-// Egypt time: UTC+2, or UTC+3 while summer time is on. The offset is asked of the browser, day by day.
+// Local time moves (summer time in Egypt, Ramadan in Morocco), so the offset is asked of the browser, day by day.
 const tzFmt = (() => { try { return new Intl.DateTimeFormat('en-US', { timeZone: S.tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }); } catch (e) { return null; } })();
 function tzOffset(ms) {
-  if (!tzFmt) return 2;
+  if (S.tz_fixed && ms >= Date.parse(S.tz_fixed[0])) return S.tz_fixed[1];      // a change of clock too recent for every browser to know
+  if (!tzFmt) return S.tz_fallback;
   const p = Object.fromEntries(tzFmt.formatToParts(ms).map(x => [x.type, x.value]));
   return Math.round((Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second) - Math.floor(ms / 1000) * 1000) / HOUR * 4) / 4;
 }
@@ -105,7 +106,9 @@ async function getJSON(url, ms = 15000) {
 async function loadLive() {
   const span = `&timezone=GMT&start_date=${iso(FROM - DAY)}&end_date=${iso(TO)}`;
   const w = `https://api.open-meteo.com/v1/forecast?latitude=${PTS.map(p => p.lat)}&longitude=${PTS.map(p => p.lon)}` +
-    `&elevation=${PTS.map(() => ELEV)}&hourly=${WEATHER}&wind_speed_unit=ms${span}`;
+    // a flat city is read at one height, so that two places in one model cell do not differ by an artefact of the elevation model
+    // on a narrow peninsula the default choice of cell (a land cell) lands on the mainland: there the nearest one is asked for
+    `${S.elev == null ? '' : `&elevation=${PTS.map(() => S.elev)}`}${S.cell_selection ? '&cell_selection=' + S.cell_selection : ''}&hourly=${WEATHER}&wind_speed_unit=ms${span}`;
   const m = `https://marine-api.open-meteo.com/v1/marine?latitude=${SEA.map(p => p.lat)}&longitude=${SEA.map(p => p.lon)}&hourly=${MARINE}${span}`;
   const a = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${S.air.lat}&longitude=${S.air.lon}&hourly=${AIR}${span}`;
   const [weather, marine, air] = await Promise.all([getJSON(w), getJSON(m).catch(() => null), getJSON(a).catch(() => null)]);
@@ -212,7 +215,7 @@ const scene = new THREE.Scene();
 const nightC = new THREE.Color('#050A13'), dayC = new THREE.Color('#14304A');
 scene.background = nightC.clone(); scene.fog = new THREE.Fog(nightC.clone(), 45, 130);
 const camera = new THREE.PerspectiveCamera(34, 1, 0.05, 400);
-const HOME = { target: new THREE.Vector3(-.6, 0, .9), pos: new THREE.Vector3(-4, 7.5, -17) };      // from over the sea, looking at the Corniche
+const HOME = { target: new THREE.Vector3(...S.home.target), pos: new THREE.Vector3(...S.home.pos) };
 camera.position.copy(HOME.pos);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.target.copy(HOME.target); controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.47;
@@ -491,8 +494,8 @@ function leader(from, to, color, opacity) {
 const ARROW = '<svg class="arrow" viewBox="-6 -6 12 12" aria-hidden="true"><path d="M-5 0H4M1-3.2 4.2 0 1 3.2" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 // which way a label hangs off its point (CSS2D centre: 0 = starts at the point, 1 = ends at it), so the
-// places around the Eastern Harbour do not pile up in the opening view
-const ANCHOR = { qaitbay: [1, 1], library: [0, 1], raml: [1, .5], misr: [0, .5], pillar: [1, .5], stanley: [1, 1], sidigaber: [0, .5], smouha: [0, .5], sanstefano: [1, .5], mariout: [.5, 0] };
+// places that stand close together do not pile up in the opening view
+const ANCHOR = S.anchors;
 
 // outdoor comfort: a beam, pulse rings and a callout at each scored place
 const beamGeo = new THREE.CylinderGeometry(.07, .07, 1, 24, 1, true); beamGeo.translate(0, .5, 0);
@@ -581,16 +584,22 @@ const rangeEN = () => {
 const rangeAR = () => `من ${fmtD(FROM, 'ar-EG', { weekday: 'long', day: 'numeric', month: 'long' })} إلى ${fmtD(TO, 'ar-EG', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}`;
 const daysAR = n => n === 1 ? 'يوم واحد' : n === 2 ? 'يومان' : n <= 10 ? `${n} أيام` : `${n} يومًا`;
 const what = isForecast ? 'forecast' : 'weather';
-$('#lede').textContent = `${rangeEN()}, hour by hour: ${num(buildings.N)} buildings and their shadows, outdoor comfort at ${SCORED.length} places, ${what} at ${PTS.length} model points${hasSea ? ', the swell on the Corniche' : ''}${hasAir ? ' and the air' : ''}. The sun shines from its true position.`;
-$('#ledeAr').textContent = `${rangeAR()}، ساعة بساعة: مباني المدينة وظلالها، ومؤشر الراحة في الهواء الطلق في ${SCORED.length} موقعًا، و${isForecast ? 'توقعات الطقس' : 'الطقس'} في ${PTS.length} نقطة من النموذج${hasSea ? '، وأمواج الكورنيش' : ''}${hasAir ? '، وجودة الهواء' : ''}. الشمس تضيء من موقعها الحقيقي.`;
+$('#lede').textContent = `${rangeEN()}, hour by hour: ${num(buildings.N)} buildings and their shadows, outdoor comfort at ${SCORED.length} places, ${what} at ${PTS.length} model points${hasSea ? ', ' + S.sea_phrase : ''}${hasAir ? ' and the air' : ''}. The sun shines from its true position.`;
+$('#ledeAr').textContent = `${rangeAR()}، ساعة بساعة: مباني المدينة وظلالها، ومؤشر الراحة في الهواء الطلق في ${SCORED.length} موقعًا، و${isForecast ? 'توقعات الطقس' : 'الطقس'} في ${PTS.length} نقطة من النموذج${hasSea ? '، ' + S.sea_phrase_ar : ''}${hasAir ? '، وجودة الهواء' : ''}. الشمس تضيء من موقعها الحقيقي.`;
 if (sourceNote) { $('#notice').textContent = sourceNote; $('#notice').hidden = false; }
-document.title = DAYS === 7 ? 'One week in Alexandria' : `${DAYS} days in Alexandria`;
-if (DAYS !== 7) { $('#title h1').textContent = `${DAYS} days in Alexandria`; $('#title .sub span').textContent = `${daysAR(DAYS)} في الإسكندرية`; }
+document.title = DAYS === 7 ? `One week in ${S.name}` : `${DAYS} days in ${S.name}`;
+if (DAYS !== 7) { $('#title h1').textContent = `${DAYS} days in ${S.name}`; $('#title .sub span').textContent = `${daysAR(DAYS)} في ${S.name_ar}`; }
 {
   const st = S.stats, [oh, of, ras, def] = st.by_source, ck = st.check;
-  $('#nBld').textContent = `${num(st.buildings)} footprints of 20 m² or more from Overture Maps. Overture carries a height for only ${num(oh)} of them and a floor count for ${num(of)} more (taken at ${FLOOR} m a storey), so ${num(ras)} heights are read from Google's Open Buildings 2.5D raster for ${S.heights_epoch}, itself a model run on Sentinel-2 imagery: the height kept is the 90th percentile of the 2 m cells under the footprint. ` +
-    (ck.n ? `Against the ${num(ck.n)} buildings where OpenStreetMap gives a height or a floor count, that raster is off by ${num(ck.mae, 1)} m on average, with a bias of ${num(ck.bias, 1)} m. ` : '') +
-    `The ${num(def)} footprints the raster does not see as built, most of them small, are drawn one storey high. Median height ${num(st.median_m)} m, one building in ten above ${num(st.p90_m)} m, the tallest ${num(st.max_m)} m; together about ${num(st.floor_km2)} km² of floor on ${num(st.footprint_km2)} km² of ground.`;
+  const tail = `Median height ${num(st.median_m)} m, one building in ten above ${num(st.p90_m)} m, the tallest ${num(st.max_m)} m; together about ${num(st.floor_km2)} km² of floor on ${num(st.footprint_km2)} km² of ground.`;
+  $('#nBld').textContent = S.heights.source === 'open_buildings'
+    ? `${num(st.buildings)} footprints of 20 m² or more from Overture Maps. Overture carries a height for only ${num(oh)} of them and a floor count for ${num(of)} more (taken at ${FLOOR} m a storey), so ${num(ras)} heights are read from Google's Open Buildings 2.5D raster for ${S.heights.epoch}, itself a model run on Sentinel-2 imagery: the height kept is the 90th percentile of the 2 m cells under the footprint. ` +
+      (ck.n ? `Against the ${num(ck.n)} buildings where OpenStreetMap gives a height or a floor count, that raster is off by ${num(ck.mae, 1)} m on average, with a bias of ${num(ck.bias, 1)} m. ` : '') +
+      `The ${num(def)} footprints the raster does not see as built, most of them small, are drawn one storey high. ${tail}`
+    : `${num(st.buildings)} footprints of 20 m² or more from Overture Maps. OpenStreetMap gives a height for ${num(oh)} of them and a floor count for ${num(of)} more (taken at ${FLOOR} m a storey). Google's height raster has no tiles here, so the other ${num(ras)} take the average building height of their 90 m cell in GHSL (GHS-BUILT-H ${S.heights.epoch}, a European Commission model run on satellite imagery): neighbours in one cell stand equally tall, and towers are flattened into the average. ` +
+      (ck.n ? `Against the ${num(ck.n)} buildings where OpenStreetMap gives a value, GHSL is off by ${num(ck.mae, 1)} m on average, with a bias of ${num(ck.bias, 1)} m; one flat guess for every building would be off by ${num(ck.flat_mae, 1)} m, so GHSL ${ck.mae < ck.flat_mae ? 'adds little' : 'does no better than a guess here'}. ` : '') +
+      `The ${num(def)} footprints GHSL does not see as built are drawn one storey high. ${tail}`;
+  $('#nElev').textContent = S.elev == null ? ', at the height of the ground there' : `, at ${S.elev} m above sea level`;
   $('#nCells').textContent = String(CELLS);
 }
 $('#nRel').textContent = S.overture_release;
@@ -617,7 +626,7 @@ const raceEls = SCORED.map(p => {
 });
 const maxTotal = Math.max(1, ...SCORED.map(p => p.total));
 
-const pHi = PTS.find(p => p.id === 'stanley'), pLo = PTS.find(p => p.id === 'mariout'), sMain = SEA[0];
+const pHi = PTS.find(p => p.id === S.hi), pLo = PTS.find(p => p.id === S.lo), sMain = SEA[0];
 if (!hasSea) $('[data-win="sea"] .body').innerHTML = `<p class="hint">Wave model not reachable right now.${AR('نموذج الأمواج غير متاح الآن.')}</p>`;
 if (!hasAir) $('[data-win="air"] .body').innerHTML = `<p class="hint">Air quality model not reachable right now.${AR('نموذج جودة الهواء غير متاح الآن.')}</p>`;
 
@@ -690,11 +699,11 @@ const beats = [];
 {
   const arg = (a, f) => a.reduce((b, v, i) => v != null && (b < 0 || f(v, a[b])) ? i : b, -1);
   let i = arg(pHi.feel, (a, b) => a > b);
-  if (i >= 0) beats.push({ h: i, t: `Warmest hour on the Corniche: feels like ${deg(pHi.feel[i])}` });
+  if (i >= 0) beats.push({ h: i, t: `Warmest hour at ${pHi.name}: feels like ${deg(pHi.feel[i])}` });
   i = arg(pLo.T, (a, b) => a < b);
-  if (i >= 0) beats.push({ h: i, t: `Coolest hour inland: ${deg(pLo.T[i])} by Lake Mariout` });
+  if (i >= 0) beats.push({ h: i, t: `Coolest hour at ${pLo.name}: ${deg(pLo.T[i])}` });
   i = arg(pHi.gust, (a, b) => a > b);
-  if (i >= 0 && pHi.gust[i] >= 12) beats.push({ h: i, t: `Strongest gust on the seafront: ${num(pHi.gust[i])} m/s, ${num(pHi.gust[i] * 3.6)} km/h` });
+  if (i >= 0 && pHi.gust[i] >= 12) beats.push({ h: i, t: `Strongest gust at ${pHi.name}: ${num(pHi.gust[i])} m/s, ${num(pHi.gust[i] * 3.6)} km/h` });
   i = arg(meanRain, (a, b) => a > b);
   if (i >= 0 && meanRain[i] >= .3) beats.push({ h: i, t: `Wettest hour: ${num(meanRain[i], 1)} mm on average over the city` });
   if (hasSea) { i = arg(sMain.hs, (a, b) => a > b); if (i >= 0 && sMain.hs[i] >= 1) beats.push({ h: i, t: `Highest sea: ${num(sMain.hs[i], 1)} m waves from the ${compass(sMain.dir[i] ?? 0)}` }); }
@@ -726,7 +735,8 @@ tlEl.addEventListener('keydown', e => {
 });
 tlEl.setAttribute('aria-valuemax', String(HOURS));
 
-// legend rows switch layers; "colour by height" starts off
+// legend rows switch layers; "colour by height" starts off; a city without tramway or railway does not list them
+for (const [k, lines] of [['tram', S.tram], ['rail', S.rail]]) if (!lines.length) $(`.lay[data-layer="${k}"]`).hidden = true;
 const hidden = new Set(store.get('hidden', ['heightcol']));
 function applyLayers() {
   for (const b of $$('.lay')) {
@@ -935,7 +945,7 @@ function tick(dt, now) {
       const q = windP[i], [u, v] = windAt(q.x, q.y), sp = Math.hypot(u, v), K = .16;
       q.x += u * K * step; q.y += v * K * step; q.life += step;
       if (q.life > q.max || Math.abs(q.x) > WKM / 2 || Math.abs(q.y) > HKM / 2) { q.x = (Math.random() - .5) * WKM; q.y = (Math.random() - .5) * HKM; q.life = 0; q.max = 4 + Math.random() * 4; }
-      const k = i * 6, tail = (.16 + .07 * sp) / (sp || 1), a = Math.sin(Math.PI * clamp(q.life / q.max)) * clamp(sp / 5, .25, .75);
+      const k = i * 6, tail = (.16 + .07 * sp) / (sp || 1), a = Math.sin(Math.PI * clamp(q.life / q.max)) * clamp(sp / 6, .22, .55) * smooth(Math.hypot(q.x - camera.position.x, q.z - camera.position.y, -q.y - camera.position.z), 1.5, 7);      // streaks close to the eye fade out
       windPos[k] = q.x; windPos[k + 1] = q.z; windPos[k + 2] = -q.y; windPos[k + 3] = q.x - u * tail; windPos[k + 4] = q.z; windPos[k + 5] = -(q.y - v * tail);
       windAl[i * 2] = a; windAl[i * 2 + 1] = 0;
     }
@@ -1025,4 +1035,4 @@ tick(0, performance.now());
 started = true;
 $('#loading').classList.add('done');
 requestAnimationFrame(frame);
-window.__alx = { seek: h => { t = clamp(h, 0, HOURS - .01); }, play: setPlaying, get t() { return t; }, HOURS, camera, controls, renderer, live: DATA.live, cells: CELLS, tris: buildings.tris, flyTo: id => flyTo(PTS.find(p => p.id === id) || SEA.find(p => p.id === id)) };
+window.__city = { seek: h => { t = clamp(h, 0, HOURS - .01); }, play: setPlaying, get t() { return t; }, HOURS, camera, controls, renderer, live: DATA.live, cells: CELLS, tris: buildings.tris, flyTo: id => flyTo(PTS.find(p => p.id === id) || SEA.find(p => p.id === id)) };

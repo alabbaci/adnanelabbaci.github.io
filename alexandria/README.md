@@ -10,12 +10,13 @@ its true position.
 
 ![One week in Alexandria](../images/alexandria_dashboard.jpg)
 
-It follows the workflow of [One week in Toubkal National Park](../toubkal/README.md)
-in this repository, itself after
-[One week in Triglav National Park](https://tomazbercic.github.io/tnp-dashboard/)
-by Tomaž Berčič: a small Python pipeline builds the static layers from open
-data, and a static page (Three.js, no build step, no API keys) reads the
-weather live in the visitor's browser and plays it over the scene.
+One of three city pages on a shared engine: the engine, the pipeline, the
+comfort index and the general limits are described in
+[`../cityweek/README.md`](../cityweek/README.md). This page is configured in
+[`../cityweek/cities/alexandria.json`](../cityweek/cities/alexandria.json).
+It follows the workflow of [One week in Toubkal National Park](../toubkal/README.md),
+itself after [One week in Triglav National Park](https://tomazbercic.github.io/tnp-dashboard/)
+by Tomaž Berčič.
 
 | The Eastern Harbour at 07:30, shadows of the Corniche on the water |
 |---|
@@ -63,8 +64,8 @@ bias of −0.1 m. The 90th percentile was chosen over the median of the cells
 because the median reads 8.8 m too low: the raster averages roofs with the
 ground around them. The result: median height 11 m, one building in ten
 above 23 m, 6,378 buildings of 30 m or more, the tallest 97 m, and about
-122 km² of floor on 24 km² of ground. `01_build_scene.py` prints this check
-and stores it in `scene.json`; the page quotes it under "Sources and notes".
+122 km² of floor on 24 km² of ground. The pipeline prints this check and
+stores it in `scene.json`; the page quotes it under "Sources and notes".
 
 ## Outdoor comfort index
 
@@ -79,7 +80,7 @@ For every hour and place: `100 × felt temperature × wind × rain × air`.
 
 An hour is *comfortable* at 70 or more, *fair* from 40. Only the hours from
 07:00 to 23:00 are counted. The thresholds sit in `comfort()` and in `GOOD`,
-`FAIR` and `AWAKE` at the top of `app.js`.
+`FAIR` and `AWAKE` at the top of `../cityweek/app.js`.
 
 The index is a screening figure from weather models. It knows nothing of
 shade, of the street you stand in or of your health. **It is not a forecast
@@ -111,39 +112,22 @@ and not health advice.**
 
 | File | What it is |
 |---|---|
-| `index.html`, `style.css`, `app.js` | the page |
+| `index.html` | the page, rendered from `../cityweek/template.html` |
 | `data/buildings.bin` | 104,829 footprints and heights: corners on a 0.3 m grid, heights in decimetres (2.5 MB) |
 | `data/ground.jpg` | ground texture: land use, sand, parks, water |
 | `data/lines.webp` | the street network as one grey channel, lit at night |
 | `data/water.png` | red: open sea; green: nearness of the shore; blue: lakes and canals |
 | `data/scene.json` | main roads, tramway, railway, the named places, district names, the numbers quoted in the notes |
 | `data/snapshot.json` | one saved week of the live feeds, shown only if Open-Meteo cannot be reached |
-| `pipeline/01_build_scene.py` | builds everything in `data/` except the snapshot |
-| `pipeline/02_snapshot.py` | refreshes `snapshot.json` |
-| `../vendor/three/` | Three.js 0.170 (MIT), vendored |
 
-## Choosing a period
-
-The page opens on the last 7 full days. The picker on the timeline offers
-14 and 30 days, the next 7 days of forecast, or any range of up to 31 days
-between 88 days back and 7 days ahead. The choice lives in the address:
-`#from=2026-11-01&to=2026-11-14`.
-
-## Rebuilding the static layers
+The engine (`app.js`, `style.css`) and the pipeline live in
+[`../cityweek/`](../cityweek/README.md), which also explains how to choose
+a period and how to rebuild the page:
 
 ```bash
-pip install -r alexandria/pipeline/requirements.txt
-python alexandria/pipeline/01_build_scene.py    # Overture + Open Buildings 2.5D -> data/
-python alexandria/pipeline/02_snapshot.py       # optional: refresh the fallback week
-python -m http.server                           # then http://localhost:8000/alexandria/
+python cityweek/pipeline/01_build_scene.py alexandria
+python cityweek/pipeline/02_snapshot.py alexandria
 ```
-
-The first run downloads the Overture extracts and reads nine height tiles
-over HTTP range requests (the 2 m overview only, a few hundred megabytes of
-memory); both are cached in `pipeline/.cache/`. To move the scene, change
-`WINDOW`, `POINTS` and `MARINE` at the top of `01_build_scene.py`, and the
-manifest name in `OB_MANIFEST` if the new window leaves S2 cell `15` or UTM
-zone 35N.
 
 ## Licence
 

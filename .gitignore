@@ -25,5 +25,5 @@ toubkal/pipeline/.cache/
 # Morocco 4X pipeline downloads (terrain tiles, land cover, Overture extracts)
 morocco4x/pipeline/.cache/
 
-# Alexandria Overture extracts and height raster tiles (re-downloaded by the pipeline)
-alexandria/pipeline/.cache/
+# City pages: Overture extracts and height tiles (re-downloaded by the pipeline)
+cityweek/pipeline/.cache/

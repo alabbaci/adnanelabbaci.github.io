@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>One week in Alexandria</title>
-<meta name="description" content="Animated 3D view of Alexandria (Egypt), hour by hour: 104,829 buildings with their shadows, outdoor comfort at 12 places, model weather at 14 points, the swell on the Corniche and the air, with the sun from its true position.">
+<meta name="description" content="Animated 3D view of Alexandria (Egypt), hour by hour: every building with its shadow, outdoor comfort at 12 places, model weather at 14 points, the swell on the Corniche and the air, with the sun from its true position.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Arabic:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../cityweek/style.css">
 <script type="importmap">
 {"imports": {"three": "../vendor/three/three-0.170.0.module.min.js"}}
 </script>
@@ -65,7 +65,7 @@
       </div>
       <div class="chart"><canvas id="chTemp"></canvas><i class="cur"></i></div>
       <div class="row3"><span>Feels like, humidity · <span class="ar" lang="ar" dir="rtl">المحسوسة، الرطوبة</span></span><b id="feel">–</b></div>
-      <h3>Precipitation, mean of 14 points (mm/h)<span class="ar" lang="ar" dir="rtl">الأمطار، متوسط ١٤ نقطة</span></h3>
+      <h3>Precipitation, mean of 14 points (mm/h)<span class="ar" lang="ar" dir="rtl">الأمطار، متوسط نقاط النموذج</span></h3>
       <div class="chart short"><canvas id="chRain"></canvas><i class="cur"></i></div>
     </div>
   </section>
@@ -134,13 +134,13 @@
 <section id="notes" hidden>
   <button class="close" aria-label="Close">×</button>
   <h2>Sources and notes</h2>
-  <p><b>What is measured and what is modelled.</b> No open station feed, tide gauge or traffic counter is published for Alexandria, so nothing that moves on this page is a field measurement. Weather comes from the Open-Meteo forecast archive (global models, hourly), the sea from its wave models, the air from CAMS, the Copernicus atmosphere model. All three are read live by your browser when the page opens.</p>
+  <p><b>What is measured and what is modelled.</b> No open station feed, tide gauge or traffic counter is published for Alexandria, so nothing that moves on this page is a field measurement. Weather comes from the Open-Meteo forecast archive (weather models, hourly), the sea from its wave models, the air from CAMS, the Copernicus atmosphere model. All three are read live by your browser when the page opens.</p>
   <p><b>Buildings.</b> <span id="nBld"></span></p>
-  <p><b>Model points.</b> Each of the 14 places is read from the nearest cell of the weather model, at 5 m above sea level. The cells are about 6 km wide, so the 14 places fall in <span id="nCells">a handful of</span> cells and neighbours read the same. The wave model has cells of about 9 km and the two sea points sit in different ones. CAMS has one cell of about 40 km for the whole city: the PM2.5 figure is a regional background, not what you breathe beside a road.</p>
+  <p><b>Model points.</b> Each of the 14 places is read from the nearest cell of the weather model<span id="nElev"></span>. The cells are several kilometres wide, so the 14 places fall in <span id="nCells">a handful of</span> cells and neighbours read the same. The wave model's cells are wider still: it gives the open sea off the city, not the surf on a given beach and not sheltered water. CAMS has cells of 10 to 40 km, so one value stands for the whole city: its PM2.5 is a regional background, not what you breathe beside a road.</p>
   <p><b>Outdoor comfort, 0 to 100.</b> A screening index worked out every hour from the models: 100 × felt temperature × wind × rain × air. Felt temperature (Open-Meteo's apparent temperature, which mixes air temperature, humidity, wind and sunshine) counts in full from 20 to 26 °C and falls to nothing at 2 °C and at 40 °C; wind counts in full up to 6 m/s and falls to nothing at 18 m/s; rain falls to nothing at 4 mm/h; PM2.5 above 15 µg/m³ takes off up to half, reached at 75 µg/m³. An hour is “comfortable” at 70 or more, “fair” from 40, and only the hours from 07:00 to 23:00 are counted. Beam height: the mean of the day's counted hours; colour: the hour being played. The index knows nothing of shade, of the street you stand in or of your health. <b>It is not a forecast and not health advice.</b></p>
-  <p><b>Illustrations.</b> Cars, trams, trains, lit windows and street lights are drawn, not counted: they follow a plausible daily rhythm, not data. Wind streaks follow the model wind, spread between the points. Swell lines travel the way the wave model says and grow with its wave height, but they are drawn about seven times longer than real waves so that they can be seen from above. Rain and cloud are drawn over a point when the model has rain there or more than 85% cloud.</p>
-  <p><b>Map.</b> Footprints, roads, tramway, railway, water and land use from Overture Maps (OpenStreetMap, Microsoft and Google data), release <span id="nRel"></span>. The ground is drawn flat, since the city lies between sea level and about 30 m, and buildings are drawn twice their height. Times are Egypt time (UTC+2, or UTC+3 in summer). The sun and its shadows are computed for the centre of the map.</p>
-  <p class="ar" lang="ar" dir="rtl">لا تتوفر للإسكندرية بيانات مفتوحة من محطات الرصد أو عدادات المرور، ولذلك فكل ما يتحرك في هذه الصفحة مصدره النماذج لا القياس الميداني. الطقس من أرشيف توقعات Open-Meteo، والأمواج من نموذج الأمواج، وجودة الهواء من نموذج كامس الأوروبي. ارتفاعات المباني من بيانات Google Open Buildings 2.5D، ومخططاتها من Overture Maps. مؤشر الراحة، من ٠ إلى ١٠٠، يجمع كل ساعة بين الحرارة المحسوسة والرياح والأمطار والجسيمات الدقيقة، وتُعدّ الساعة «مريحة» ابتداءً من ٧٠. هذا المؤشر ليس توقعًا رسميًا ولا نصيحة صحية. السيارات والترام والقطارات وأضواء النوافذ رسوم توضيحية. التوقيت بتوقيت مصر.</p>
+  <p><b>Illustrations.</b> Cars, lit windows and street lights, and trams and trains where the city has them, are drawn, not counted: they follow a plausible daily rhythm, not data. Wind streaks follow the model wind, spread between the points. Swell lines travel the way the wave model says and grow with its wave height, but they are drawn about seven times longer than real waves so that they can be seen from above. Rain and cloud are drawn over a point when the model has rain there or more than 85% cloud.</p>
+  <p><b>Map.</b> Footprints, roads, tramway, railway, water and land use from Overture Maps (OpenStreetMap, Microsoft and Google data), release <span id="nRel"></span>. The ground is drawn flat, since the city lies between sea level and about 30 m, and buildings are drawn 2 times their height. Times are Egypt time (UTC+2, or UTC+3 in summer). The sun and its shadows are computed for the centre of the map.</p>
+  <p class="ar" lang="ar" dir="rtl">لا تتوفر في الإسكندرية بيانات مفتوحة من محطات الرصد أو عدادات المرور، ولذلك فكل ما يتحرك في هذه الصفحة مصدره النماذج لا القياس الميداني. الطقس من أرشيف توقعات Open-Meteo، والأمواج من نموذج الأمواج، وجودة الهواء من نموذج كامس الأوروبي. ارتفاعات المباني من بيانات Google Open Buildings 2.5D، ومخططاتها من Overture Maps. مؤشر الراحة، من ٠ إلى ١٠٠، يجمع كل ساعة بين الحرارة المحسوسة والرياح والأمطار والجسيمات الدقيقة، وتُعدّ الساعة «مريحة» ابتداءً من ٧٠. هذا المؤشر ليس توقعًا رسميًا ولا نصيحة صحية. السيارات والترام والقطارات وأضواء النوافذ رسوم توضيحية. توقيت مصر.</p>
   <p id="nData"></p>
   <p>Independent visualisation, not an official product of the Governorate of Alexandria or the Egyptian Meteorological Authority. Idea and layout after <a href="https://tomazbercic.github.io/tnp-dashboard/" rel="noopener">One week in Triglav National Park</a> by Tomaž Berčič, by way of the <a href="../toubkal/">Toubkal</a> page of this site. Weather, wave and air quality data by <a href="https://open-meteo.com/" rel="noopener">Open-Meteo.com</a> (CC BY 4.0); air quality from CAMS, the Copernicus Atmosphere Monitoring Service. Building heights from <a href="https://sites.research.google/gr/open-buildings/temporal/" rel="noopener">Open Buildings 2.5D Temporal</a>, Google (CC BY 4.0). © Overture Maps Foundation, © OpenStreetMap contributors, Microsoft, Google. Made with the help of Claude (Anthropic). No cookies, no tracking.</p>
 </section>
@@ -171,8 +171,8 @@
   </div>
 </div>
 
-<footer id="credit">Unofficial visualisation · Model data: Open-Meteo, CAMS · Heights: Google Open Buildings 2.5D · © Overture Maps, © OpenStreetMap · after <a href="https://tomazbercic.github.io/tnp-dashboard/" rel="noopener">Triglav NP dashboard</a> by T. Berčič · <a href="https://github.com/alabbaci/adnanelabbaci.github.io/tree/main/alexandria" rel="noopener">source · code</a></footer>
+<footer id="credit">Unofficial visualisation · Model data: Open-Meteo, CAMS · Heights: Google Open Buildings 2.5D · © Overture Maps, © OpenStreetMap · after <a href="https://tomazbercic.github.io/tnp-dashboard/" rel="noopener">Triglav NP dashboard</a> by T. Berčič · <a href="https://github.com/alabbaci/adnanelabbaci.github.io/tree/main/cityweek" rel="noopener">source · code</a></footer>
 
-<script type="module" src="app.js"></script>
+<script type="module" src="../cityweek/app.js"></script>
 </body>
 </html>
