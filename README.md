@@ -15,7 +15,13 @@
 > building heights with stated uncertainty and a heat-exposure index
 > ([viewer](citytwin/index.html)).
 
-> [🌊 Dakhla Watch](dakhla-watch/README.md), a live dashboard for the city, its
+> [🌊 One week in a city](cityweek/README.md), the Toubkal workflow moved to
+> cities: every building with its shadow, outdoor comfort, model weather,
+> the swell at sea and the air, hour by hour, on one shared engine.
+> [Alexandria](alexandria/index.html) · [Rabat](rabat/index.html) ·
+> [Dakhla](dakhla/index.html)
+
+> [🪁 Dakhla Watch](dakhla-watch/README.md), a live dashboard for the city, its
 > peninsula and its bay: wind, Atlantic swell, tide, heat and dust watch,
 > earthquakes and daily satellite imagery, with the widgets and look of
 > Ourika Watch ([dashboard](dakhla-watch/index.html)).
