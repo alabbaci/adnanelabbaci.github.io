@@ -15,6 +15,11 @@
 > building heights with stated uncertainty and a heat-exposure index
 > ([viewer](citytwin/index.html)).
 
+> [🌊 One week in Alexandria](alexandria/README.md), the Toubkal workflow moved
+> to a city: 104,829 buildings with their shadows, outdoor comfort, model
+> weather, the swell on the Corniche and the air, hour by hour
+> ([dashboard](alexandria/index.html)).
+
 > [♜ Morocco 4X](morocco4x/README.md), the whole country drawn as a
 > strategy-game map: hex terrain from satellite land cover and elevation,
 > 166 cities, national yields, 20 data lenses and 134 resources, all from
