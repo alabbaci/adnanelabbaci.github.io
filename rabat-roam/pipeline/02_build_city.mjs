@@ -1,6 +1,6 @@
-// Turns the raw downloads in rabat/pipeline/.cache/raw/ (written by 01_fetch_overture.py) into the compact
-// rabat/data/city.json the game loads.
-// Usage: node rabat/pipeline/02_build_city.mjs
+// Turns the raw downloads in rabat-roam/pipeline/.cache/raw/ (written by 01_fetch_overture.py) into the compact
+// rabat-roam/data/city.json the game loads.
+// Usage: node rabat-roam/pipeline/02_build_city.mjs
 // Coordinates in the output are metres in a local frame: +x east, +z south, origin at the bbox centre.
 //
 // Adapted from tools/build-city.mjs of manhattan-free-roam (MIT, see ../LICENSE).
@@ -920,4 +920,4 @@ console.log("landmarks:", landmarks.map((l) => `${l.id} ${l.out.L}x${l.out.W}x${
 console.log(`tallest: ${Math.max(...buildings.map((b) => b.h))} m`);
 console.log(`styles: ${[0, 1, 2, 3, 4, 5, 6, 7].map((k) => buildings.filter((b) => b.st === k).length).join(', ')}; ${shaped} tall outlines given setbacks, podiums or crowns`);
 console.log(`rails: ${rails.length}; mosques: ${mosques.size}`);
-console.log(`rabat/data/city.json: ${(json.length / 1e6).toFixed(2)} MB`);
+console.log(`rabat-roam/data/city.json: ${(json.length / 1e6).toFixed(2)} MB`);

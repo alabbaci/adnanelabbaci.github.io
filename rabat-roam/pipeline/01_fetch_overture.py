@@ -5,11 +5,11 @@ Downloads the map data for the play area from the Overture Maps Foundation
 release on AWS S3 (GeoParquet, anonymous access) and writes it as plain JSON
 for 02_build_city.mjs:
 
-    rabat/pipeline/.cache/raw/buildings.json   footprints, heights, names
-    rabat/pipeline/.cache/raw/roads.json       streets, paths, bridges
-    rabat/pipeline/.cache/raw/nature.json      water, parks, beaches, piers, trees
-    rabat/pipeline/.cache/raw/extras.json      ramparts, tram and rail lines, named spots
-    rabat/pipeline/.cache/raw/outer.json       the city beyond the play area, much simplified
+    rabat-roam/pipeline/.cache/raw/buildings.json   footprints, heights, names
+    rabat-roam/pipeline/.cache/raw/roads.json       streets, paths, bridges
+    rabat-roam/pipeline/.cache/raw/nature.json      water, parks, beaches, piers, trees
+    rabat-roam/pipeline/.cache/raw/extras.json      ramparts, tram and rail lines, named spots
+    rabat-roam/pipeline/.cache/raw/outer.json       the city beyond the play area, much simplified
 
 The JSON has the shape of an Overpass API answer (elements with OSM-style
 tags and lat/lon geometry) because the city builder this project is adapted
@@ -23,7 +23,7 @@ The rest get an estimate: the median of the known heights around them, pulled
 towards a default for the kind of building. Those are marked est=1 and are
 plausible, not measured.
 
-Usage:  python rabat/pipeline/01_fetch_overture.py [--force]
+Usage:  python rabat-roam/pipeline/01_fetch_overture.py [--force]
 Needs:  pyarrow, s3fs, shapely, numpy   (see requirements.txt)
 """
 

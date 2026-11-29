@@ -492,7 +492,7 @@ function tick(dt, pose, fine = false) {
 async function boot() {
   overlayText.textContent = 'Downloading the city…';
   const res = await fetch('data/city.json');
-  if (!res.ok) throw new Error(`city.json: HTTP ${res.status} (build it with rabat/pipeline first)`);
+  if (!res.ok) throw new Error(`city.json: HTTP ${res.status} (build it with rabat-roam/pipeline first)`);
   city = await res.json();
   $('area').textContent = city.meta.name;
 

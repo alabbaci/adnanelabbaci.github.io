@@ -75,9 +75,9 @@ are not modelled.
 ## Rebuilding the city
 
 ```bash
-pip install -r rabat/pipeline/requirements.txt
-python rabat/pipeline/01_fetch_overture.py    # Overture -> rabat/pipeline/.cache/raw/*.json (a few minutes)
-node rabat/pipeline/02_build_city.mjs         # -> rabat/data/city.json (5.5 MB)
+pip install -r rabat-roam/pipeline/requirements.txt
+python rabat-roam/pipeline/01_fetch_overture.py    # Overture -> rabat-roam/pipeline/.cache/raw/*.json (a few minutes)
+node rabat-roam/pipeline/02_build_city.mjs         # -> rabat-roam/data/city.json (5.5 MB)
 ```
 
 The box, the spawn point, the old-town districts and the direction of the open sea are in
@@ -85,7 +85,7 @@ The box, the spawn point, the old-town districts and the direction of the open s
 the monuments (`LANDMARKS` in `02_build_city.mjs`, the builders in `src/landmarks.js`) and the list of
 well-known places are Rabat's and would need replacing.
 
-To run it locally, serve the repository root with any static server and open `/rabat/`:
+To run it locally, serve the repository root with any static server and open `/rabat-roam/`:
 
 ```bash
 python -m http.server 8000

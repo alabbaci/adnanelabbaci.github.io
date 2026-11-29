@@ -23,4 +23,4 @@ ourika/pipeline/.cache/
 toubkal/pipeline/.cache/
 
 # Rabat free roam: Overture extracts and raw JSON (re-downloaded by the pipeline)
-rabat/pipeline/.cache/
+rabat-roam/pipeline/.cache/

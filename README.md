@@ -15,10 +15,10 @@
 > building heights with stated uncertainty and a heat-exposure index
 > ([viewer](citytwin/index.html)).
 >
-> [🕌 Rabat free roam](rabat/README.md), an open Rabat to fly over, walk and
+> [🕌 Rabat free roam](rabat-roam/README.md), an open Rabat to fly over, walk and
 > drive through in the browser: 20,000 real footprints, the medina, the Kasbah
 > of the Udayas, the Hassan Tower and the Bouregreg, day and night
-> ([open it](rabat/index.html)).
+> ([open it](rabat-roam/index.html)).
 
 # 3D Heat Traps & Pedestrian Exposure in Dakhla
 
