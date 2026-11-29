@@ -24,3 +24,6 @@ toubkal/pipeline/.cache/
 
 # Morocco 4X pipeline downloads (terrain tiles, land cover, Overture extracts)
 morocco4x/pipeline/.cache/
+
+# Dakhla Watch DEM tiles, Overture extracts and climate series (re-downloaded by the pipeline)
+dakhla/pipeline/.cache/

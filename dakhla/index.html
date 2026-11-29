@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#06090a">
+<title>Dakhla Watch · Live city and bay intelligence</title>
+<meta name="description" content="Live situational awareness for the city of Dakhla, its peninsula and its bay: wind, Atlantic swell, tide, heat and dust watch, earthquakes and daily satellite imagery on one map, from open data.">
+<link rel="stylesheet" href="../vendor/maplibre-gl-5.6.2.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map" aria-label="Map of Dakhla, its peninsula and its bay"></div>
+
+<header class="topbar">
+  <a class="brand" href="./" aria-label="Dakhla Watch">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 21c5-9 14-15 24-16-3 8-9 15-18 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 21l6 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M5 28c4-2 6 2 10 0s6-2 12 0" fill="none" stroke="var(--water)" stroke-width="2" stroke-linecap="round"/></svg>
+    <span><b>DAKHLA WATCH</b><i>City &amp; bay intelligence · Oued Ed-Dahab</i></span>
+  </a>
+  <div class="status" role="status">
+    <span class="kv"><i>LOCAL</i><b id="clock-local">--:--:--</b></span>
+    <span class="kv"><i>ZULU</i><b id="clock-utc">--:--:--</b></span>
+    <span class="kv feeds" id="feeds" title="Live feed status"></span>
+    <button id="alert-chip" class="chip lvl-0" title="City and bay watch level">— —</button>
+    <button id="btn-about" class="ghost">? Method</button>
+  </div>
+</header>
+
+<button id="btn-layers" class="drawer-btn left" aria-controls="layers">Layers</button>
+<button id="btn-intel" class="drawer-btn right" aria-controls="intel">Intel</button>
+
+<aside id="layers" class="panel left" aria-label="Map layers">
+  <h2>Layers <span id="layer-total"></span></h2>
+  <div id="layer-list"></div>
+  <div class="satdate" id="satdate">
+    <span>Imagery date</span>
+    <button id="sat-prev" aria-label="Previous day">◀</button>
+    <b id="sat-label"></b>
+    <button id="sat-next" aria-label="Next day">▶</button>
+  </div>
+  <h2>Colour sectors by</h2>
+  <div class="seg" id="metric" role="group" aria-label="Sector colouring">
+    <button data-m="watch" class="on">Watch</button>
+    <button data-m="wind">Wind</button>
+    <button data-m="heat">Heat</button>
+    <button data-m="sea">Sea</button>
+  </div>
+  <div id="legend" class="legend"></div>
+</aside>
+
+<aside id="intel" class="panel right" aria-label="City and bay intelligence">
+  <section id="card-selected" class="card selected" hidden></section>
+  <section class="card" id="card-status">
+    <h3>City &amp; bay watch <small>next 48 h</small></h3>
+    <div id="status-body" class="skeleton">Loading forecast…</div>
+  </section>
+  <section class="card">
+    <h3>Conditions now <small id="now-time"></small></h3>
+    <div id="now-body" class="skeleton">Loading…</div>
+  </section>
+  <section class="card">
+    <h3>Wind <small>bay mean and gusts, km/h</small></h3>
+    <canvas id="chart-wind" height="120"></canvas>
+    <div id="wind-days" class="days"></div>
+    <p id="wind-note" class="note"></p>
+  </section>
+  <section class="card">
+    <h3>Sea state <small>Atlantic side, wave height m</small></h3>
+    <canvas id="chart-sea" height="120"></canvas>
+    <p id="sea-note" class="note"></p>
+  </section>
+  <section class="card">
+    <h3>Tide <small>sea level at the bay mouth, m</small></h3>
+    <canvas id="chart-tide" height="120"></canvas>
+    <p id="tide-note" class="note"></p>
+  </section>
+  <section class="card">
+    <h3>Dust &amp; air <small>PM10 at the city, µg/m³</small></h3>
+    <canvas id="chart-dust" height="120"></canvas>
+    <p id="dust-note" class="note"></p>
+  </section>
+  <section class="card">
+    <h3>Seismic <small id="quake-radius"></small></h3>
+    <div id="quake-body" class="skeleton">Loading…</div>
+  </section>
+  <section class="card">
+    <h3>Wind climate <small id="climate-period"></small></h3>
+    <canvas id="chart-rose" height="170"></canvas>
+    <p id="climate-note" class="note"></p>
+    <canvas id="chart-months" height="92"></canvas>
+  </section>
+  <section class="card">
+    <h3>City &amp; terrain <small>Overture · Copernicus GLO-30</small></h3>
+    <div id="terrain-stats" class="stats"></div>
+    <canvas id="chart-profile" height="110"></canvas>
+    <p class="note">Crest of the peninsula from the tip at Lassarga to the neck. Bars: land area of the peninsula per 5 m band.</p>
+    <canvas id="chart-hyps" height="90"></canvas>
+  </section>
+</aside>
+
+<div class="viewctl" role="group" aria-label="View">
+  <div class="seg" id="dim"><button data-d="2d" class="on">2D</button><button data-d="3d">3D</button></div>
+  <div class="seg" id="basemap"><button data-b="night" class="on">Night</button><button data-b="sat">Sat</button><button data-b="topo">Topo</button></div>
+  <button id="btn-home" class="ghost" title="Fit the peninsula and the bay">⌂ Bay</button>
+  <button id="btn-city" class="ghost" title="Zoom to the city">◉ City</button>
+  <button id="btn-region" class="ghost" title="Zoom out to the seismic region">◎ Region</button>
+</div>
+
+<footer class="ticker">
+  <span id="cursor" class="cursor">— , —</span>
+  <div class="ticker-track"><div id="ticker-items"></div></div>
+  <span class="live"><i></i>LIVE</span>
+</footer>
+
+<dialog id="about">
+  <button class="close" id="about-close" aria-label="Close">×</button>
+  <h2>Dakhla Watch — how it works</h2>
+  <p>A live dashboard for the city of Dakhla, the 40 km peninsula it stands on and the bay behind it: a trade-wind coast where wind, swell, tide and Saharan dust set the day.</p>
+  <h3>What is measured, what is modelled</h3>
+  <ul>
+    <li><b>Peninsula, bay, shoreline, sectors</b> — drawn from the Overture Maps coastline. The watch area covers <span id="about-area"></span> km²; it is cut into <span id="about-sectors"></span> sectors, bands across the long axis split into a peninsula side and a lagoon side.</li>
+    <li><b>Elevation, crest profile</b> — Copernicus GLO-30. It is a surface model with a few metres of error, so low ground is indicative only.</li>
+    <li><b>Wind, temperature, rain</b> — Open-Meteo forecast, one point per sector. Model output, not station readings; neighbouring sectors often share a model cell.</li>
+    <li><b>Waves, sea temperature, tide</b> — Open-Meteo marine forecast. Waves apply to the Atlantic side only: the lagoon is sheltered and the wave model does not resolve it. The tide is a model on an 8 km grid, not a tide table.</li>
+    <li><b>Dust</b> — CAMS global air-quality forecast, one value for the whole area (40 km cells). The model reads very high on this coast, with PM10 well above health guidelines on an ordinary day, so the dust rule is set from the model’s own record, near the 95th and 99th percentile of its daily peaks. It flags unusual dust; it is not a health limit.</li>
+    <li><b>Earthquakes</b> — USGS catalogue, live.</li>
+    <li><b>Satellite</b> — NASA GIBS daily imagery.</li>
+    <li><b>Places, roads, buildings, port and airport works</b> — Overture Maps. “Near the shore” counts buildings within <span id="about-buf"></span> m of the mapped shoreline.</li>
+  </ul>
+  <h3>Watch levels</h3>
+  <p>Each sector is screened on the forecast for the next 48 hours. Its level is the highest that any rule reaches. The last column says how often the WATCH level was reached in the local record<span id="about-record"></span>:</p>
+  <table id="about-thresholds"></table>
+  <p>These are screening thresholds, set against reanalysis and model archives rather than station records. They are <b>not an official warning</b>. For decisions, follow the vigilance bulletins of Morocco’s Direction Générale de la Météorologie and the port authority’s notices to mariners.</p>
+  <p class="muted">Built on the layout of <a href="../ourika/">Ourika Watch</a>, itself inspired by the open-source <a href="https://github.com/simplifaisoul/osiris" rel="noopener">OSIRIS</a> dashboard. Map © MapLibre; basemaps © CARTO, Esri, OpenTopoMap, OpenStreetMap contributors; terrain tiles: Mapzen / AWS. Population: HCP, RGPH 2024.</p>
+</dialog>
+
+<script src="../vendor/maplibre-gl-5.6.2.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
