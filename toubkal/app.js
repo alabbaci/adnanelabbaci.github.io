@@ -10,8 +10,9 @@ import { OrbitControls } from '../vendor/three/OrbitControls.js';
 import { CSS2DRenderer, CSS2DObject } from '../vendor/three/CSS2DRenderer.js';
 
 // ---------- constants ----------
-const TZ_H = 1;                 // Morocco standard time, UTC+1
 const DAY = 864e5, HOUR = 36e5;
+const TZ = 'Africa/Casablanca';
+const TZ_FIXED = [Date.parse('2026-09-20T01:00:00Z'), 0];   // from this instant on Morocco keeps this offset (hours): GMT
 const EX = 1.5;                 // vertical exaggeration
 const Z0 = 600;                 // metres; the base of the block
 const RATE = 2.4;               // hours of park time per second at 1x
@@ -43,7 +44,21 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 
 // Local dates are handled as the UTC midnight of the same calendar date, so Intl can format them with timeZone UTC.
 const fmtD = (ms, loc, opt) => new Intl.DateTimeFormat(loc, { timeZone: 'UTC', ...opt }).format(ms);
-const today = Math.floor((Date.now() + TZ_H * HOUR) / DAY) * DAY;
+
+// Morocco's clock: UTC+1 with a pause during Ramadan until 20 September 2026, GMT since. Dates before the
+// change are asked of the browser's time zone data; from the change on the offset is fixed here, so that
+// browsers whose data predates it (tz database 2026e) are right too.
+const tzFmt = (() => {
+  try { return new Intl.DateTimeFormat('en-US', { timeZone: TZ, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' }); }
+  catch (e) { return null; }
+})();
+function tzOffset(ms) {         // milliseconds to add to a UTC instant to read the clock in Morocco
+  if (ms >= TZ_FIXED[0]) return TZ_FIXED[1] * HOUR;
+  if (!tzFmt) return HOUR;
+  const p = {}; for (const x of tzFmt.formatToParts(ms)) p[x.type] = +x.value;
+  return Date.UTC(p.year, p.month - 1, p.day, p.hour % 24, p.minute, p.second) - Math.floor(ms / 1000) * 1000;
+}
+const today = Math.floor((Date.now() + tzOffset(Date.now())) / DAY) * DAY;
 
 // ---------- period: the last 7 full days, or #from=YYYY-MM-DD&to=YYYY-MM-DD ----------
 function readPeriod() {
@@ -122,7 +137,10 @@ catch (e) {
   sourceNote = `Live data could not be reached, so this is the saved week of ${fmtD(FROM, 'en-GB', { day: 'numeric', month: 'short' })} to ${fmtD(TO, 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}. · Données en direct indisponibles : semaine enregistrée.`;
 }
 DAYS = Math.round((TO - FROM) / DAY) + 1; HOURS = DAYS * 24;
-const msAt = h => FROM + (h - TZ_H) * HOUR;          // UTC instant of local hour h of the period
+// One offset per day of the period, read at midday, so every day keeps 24 hours on the timeline even when
+// the period straddles a clock change (on the day of a change, the night hours before it are one hour off).
+const OFF = [...Array(DAYS)].map((_, d) => tzOffset(FROM + d * DAY + 12 * HOUR));
+const msAt = (h, d = Math.floor(h / 24)) => FROM + h * HOUR - OFF[clamp(d, 0, DAYS - 1)];   // UTC instant of local hour h of the period (d: the day whose clock applies)
 const isForecast = TO >= today;
 
 // hourly series per point, in local hours of the period
@@ -199,9 +217,9 @@ const hasFlow = GAUGES.some(g => g.q.some(v => v != null));
 
 // sunrise and sunset of each day, to the minute
 const sunTimes = [...Array(DAYS)].map((_, d) => {
-  let rise = null, set = null, prev = sunPos(msAt(d * 24), LAT0, LON0)[0];
+  let rise = null, set = null, prev = sunPos(msAt(d * 24, d), LAT0, LON0)[0];
   for (let m = 2; m <= 1440; m += 2) {
-    const e = sunPos(msAt(d * 24 + m / 60), LAT0, LON0)[0];
+    const e = sunPos(msAt(d * 24 + m / 60, d), LAT0, LON0)[0];
     if (prev <= 0 && e > 0) rise = m; if (prev > 0 && e <= 0) set = m; prev = e;
   }
   return { rise, set };
@@ -753,11 +771,11 @@ function drawSunArc(d, hourOfDay) {
   const w = 220, h = 46, y0 = 34, g = sunG; g.clearRect(0, 0, w, h);
   g.strokeStyle = 'rgba(159,176,191,.35)'; g.lineWidth = 1; g.beginPath(); g.moveTo(0, y0 + .5); g.lineTo(w, y0 + .5); g.stroke();
   g.beginPath();
-  for (let m = 0; m <= 1440; m += 20) { const e = sunPos(msAt(d * 24 + m / 60), LAT0, LON0)[0], x = m / 1440 * w, y = y0 - e / 70 * 30; m ? g.lineTo(x, y) : g.moveTo(x, y); }
+  for (let m = 0; m <= 1440; m += 20) { const e = sunPos(msAt(d * 24 + m / 60, d), LAT0, LON0)[0], x = m / 1440 * w, y = y0 - e / 70 * 30; m ? g.lineTo(x, y) : g.moveTo(x, y); }
   g.save(); g.beginPath(); g.rect(0, 0, w, y0); g.clip(); g.beginPath();
-  for (let m = 0; m <= 1440; m += 20) { const e = sunPos(msAt(d * 24 + m / 60), LAT0, LON0)[0], x = m / 1440 * w, y = y0 - e / 70 * 30; m ? g.lineTo(x, y) : g.moveTo(x, y); }
+  for (let m = 0; m <= 1440; m += 20) { const e = sunPos(msAt(d * 24 + m / 60, d), LAT0, LON0)[0], x = m / 1440 * w, y = y0 - e / 70 * 30; m ? g.lineTo(x, y) : g.moveTo(x, y); }
   g.strokeStyle = '#E8B76A'; g.lineWidth = 1.5; g.stroke(); g.restore();
-  const e = sunPos(msAt(d * 24 + hourOfDay), LAT0, LON0)[0], x = hourOfDay / 24 * w, y = y0 - e / 70 * 30;
+  const e = sunPos(msAt(d * 24 + hourOfDay, d), LAT0, LON0)[0], x = hourOfDay / 24 * w, y = y0 - e / 70 * 30;
   g.beginPath(); g.arc(x, clamp(y, 3, h - 3), 3.5, 0, 7); g.fillStyle = e > 0 ? '#FFD98A' : '#51606E'; g.fill();
 }
 

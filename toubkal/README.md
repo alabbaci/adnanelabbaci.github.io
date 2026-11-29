@@ -71,8 +71,13 @@ des Guides in Imlil and follow the Direction Générale de la Météorologie.
   were picked by hand as the neighbour that carries each river (see
   `GAUGES` in `pipeline/01_build_scene.py`).
 - Hikers, cars and sparks are drawn, not counted.
-- Times are Morocco standard time, UTC+1. During Ramadan the country's
-  clocks go back an hour and the page does not follow.
+- Times follow the clock in Morocco: GMT since 20 September 2026, and for
+  earlier dates UTC+1 with the hour back during Ramadan. The page asks the
+  browser's time zone data (`Africa/Casablanca`) for dates before the change
+  and fixes the offset at 0 from it on, so browsers with older data are
+  right too. The offset is read once per day of the period, so every day
+  has 24 hours on the timeline; on the day of a clock change the night
+  hours before the change are one hour off.
 
 ## Files
 

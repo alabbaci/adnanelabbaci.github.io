@@ -6,6 +6,15 @@
  */
 
 const TZ = 'Africa/Casablanca';
+// Morocco has kept GMT since 20 September 2026 (tz database 2026e). The forecast hours are converted by
+// Open-Meteo; only the clock is formatted here, and a browser whose time zone data is older would put it
+// on UTC+1, so such a browser is given UTC instead.
+const CLOCK_TZ = (() => {
+  try {
+    const h = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', hourCycle: 'h23' }).format(Date.UTC(2026, 10, 1, 12));
+    return h === '12' ? TZ : 'UTC';
+  } catch (e) { return 'UTC'; }
+})();
 const CENTER = [-7.745, 31.19];
 const QUAKE_RADIUS_KM = 300;
 const REFRESH = { wx: 15 * 60e3, flood: 3 * 3600e3, quakes: 5 * 60e3 };
@@ -623,7 +632,7 @@ function fillAbout() {
 }
 function clock() {
   const now = new Date(), t = (tz) => now.toLocaleTimeString('en-GB', { timeZone: tz, hour12: false });
-  $('#clock-local').textContent = t(TZ); $('#clock-utc').textContent = t('UTC');
+  $('#clock-local').textContent = t(CLOCK_TZ); $('#clock-utc').textContent = t('UTC');
 }
 function redraw() { if (state.wx) renderWeather(); if (state.flood) renderFlood(); renderTerrain(); }
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(redraw, 150); });

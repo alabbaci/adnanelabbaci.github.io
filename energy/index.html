@@ -257,7 +257,16 @@
 </div>
 
 <script>
-const TZ = "Africa/Casablanca";
+// Morocco has kept GMT since 20 September 2026 (tz database 2026e). A browser whose time zone data is
+// older still puts Africa/Casablanca on UTC+1; the hours shown here are all later than the change, so
+// such a browser is given UTC instead.
+const TZ = (() => {
+  try {
+    const h = new Intl.DateTimeFormat("en-GB", {timeZone: "Africa/Casablanca", hour: "2-digit", hourCycle: "h23"})
+      .format(Date.UTC(2026, 10, 1, 12));
+    return h === "12" ? "Africa/Casablanca" : "UTC";
+  } catch (e) { return "UTC"; }
+})();
 const SLOTS = ["--s1", "--s2", "--s3", "--s4", "--s5"];
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const $ = id => document.getElementById(id);
