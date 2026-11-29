@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One week in {{name}}</title>
+<meta name="description" content="{{description}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Arabic:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../cityweek/style.css">
+<script type="importmap">
+{"imports": {"three": "../vendor/three/three-0.170.0.module.min.js"}}
+</script>
+</head>
+<body>
+
+<div id="stage" role="img" aria-label="Animated 3D view of {{name}} through one week"></div>
+<div id="labels"></div>
+
+<div id="loading"><div class="spin"></div><p id="loadmsg">Loading the city · <span class="ar" lang="ar" dir="rtl">جارٍ تحميل المدينة</span></p></div>
+
+<header id="title" class="win bare" data-win="title">
+  <h1>One week in {{name}}</h1>
+  <div class="sub"><span class="ar" lang="ar" dir="rtl">أسبوع في {{name_ar}}</span><button class="min" aria-label="Minimize" aria-expanded="true">−</button></div>
+  <div class="body">
+    <p id="lede"></p>
+    <p id="ledeAr" class="ar" lang="ar" dir="rtl"></p>
+    <p id="notice" class="notice" hidden></p>
+  </div>
+</header>
+
+<section id="clock" aria-live="off">
+  <div class="date"><b id="cDay">–</b> <span id="cDate"></span></div>
+  <div class="ar" id="cDateAr" lang="ar" dir="rtl"></div>
+  <div class="time" id="cTime"></div>
+  <canvas id="sunarc" width="220" height="46" aria-hidden="true"></canvas>
+  <div class="sun" id="cSun"></div>
+  <div class="ar" id="cSunAr" lang="ar" dir="rtl"></div>
+</section>
+<div id="beatWrap"><div class="beat" id="beat" hidden></div></div>
+
+<aside class="col left">
+  <section class="win" data-win="score">
+    <div class="ph"><div><h2>Comfortable hours outdoors</h2><div class="ar" lang="ar" dir="rtl">ساعات مريحة في الهواء الطلق</div></div><button class="min" aria-label="Minimize" aria-expanded="true">−</button></div>
+    <div class="body">
+      <div class="big"><span id="cum">0</span><small id="cumOf"></small></div>
+      <p class="hint" id="cumSub"></p>
+      <div class="daybars" id="dayBars"></div>
+    </div>
+  </section>
+  <section class="win" data-win="rank">
+    <div class="ph"><div><h2>Most comfortable places in this period</h2><div class="ar" lang="ar" dir="rtl">أكثر الأماكن راحة في هذه الفترة</div></div><button class="min" aria-label="Minimize" aria-expanded="true">−</button></div>
+    <div class="body"><ol class="race" id="race"></ol></div>
+  </section>
+</aside>
+
+<aside class="col right">
+  <section class="win" data-win="temp">
+    <div class="ph"><div><h2>Air temperature, weather model</h2><div class="ar" lang="ar" dir="rtl">درجة حرارة الهواء، نموذج الطقس</div></div><button class="min" aria-label="Minimize" aria-expanded="true">−</button></div>
+    <div class="body">
+      <div class="pair">
+        <div><div class="big hi" id="tHi">–</div><div class="cap">{{hi_caption}}</div></div>
+        <div><div class="big lo" id="tLo">–</div><div class="cap">{{lo_caption}}</div></div>
+      </div>
+      <div class="chart"><canvas id="chTemp"></canvas><i class="cur"></i></div>
+      <div class="row3"><span>Feels like, humidity · <span class="ar" lang="ar" dir="rtl">المحسوسة، الرطوبة</span></span><b id="feel">–</b></div>
+      <h3>Precipitation, mean of {{n_points}} points (mm/h)<span class="ar" lang="ar" dir="rtl">الأمطار، متوسط نقاط النموذج</span></h3>
+      <div class="chart short"><canvas id="chRain"></canvas><i class="cur"></i></div>
+    </div>
+  </section>
+  <section class="win" data-win="sea">
+    <div class="ph"><div><h2>{{sea_title}}, wave model</h2><div class="ar" lang="ar" dir="rtl">{{sea_title_ar}}، نموذج الأمواج</div></div><button class="min" aria-label="Minimize" aria-expanded="true">−</button></div>
+    <div class="body">
+      <div class="big sea"><span id="hsMain">–</span><small>m waves · <span class="ar" lang="ar" dir="rtl">ارتفاع الموج</span></small></div>
+      <div class="chart"><canvas id="chSea"></canvas><i class="cur"></i></div>
+      <div class="row3"><span>Sea surface · <span class="ar" lang="ar" dir="rtl">حرارة سطح البحر</span></span><b id="sst">–</b></div>
+      <div class="row3"><span>Waves from, period · <span class="ar" lang="ar" dir="rtl">اتجاه الموج وزمنه</span></span><b id="wvFrom">–</b></div>
+    </div>
+  </section>
+  <section class="win" data-win="air">
+    <div class="ph"><div><h2>Fine particles PM2.5, CAMS model</h2><div class="ar" lang="ar" dir="rtl">الجسيمات الدقيقة، نموذج كامس</div></div><button class="min" aria-label="Minimize" aria-expanded="true">−</button></div>
+    <div class="body">
+      <div class="big air"><span id="pmMain">–</span><small>µg/m³</small></div>
+      <div class="chart"><canvas id="chAir"></canvas><i class="cur"></i></div>
+      <div class="row3"><span>Desert dust · <span class="ar" lang="ar" dir="rtl">غبار الصحراء</span></span><b id="dust">–</b></div>
+      <div class="row3"><span>UV index · <span class="ar" lang="ar" dir="rtl">مؤشر الأشعة فوق البنفسجية</span></span><b id="uv">–</b></div>
+    </div>
+  </section>
+</aside>
+
+<section class="win" id="legend" data-win="legend" data-start="min">
+  <div class="ph"><div><h2>Legend and layers</h2><div class="ar" lang="ar" dir="rtl">المفتاح والطبقات</div></div><button class="min" aria-label="Minimize" aria-expanded="true">−</button></div>
+  <div class="body">
+    <h3>Outdoors<span class="ar" lang="ar" dir="rtl">في الهواء الطلق</span></h3>
+    <button class="lay" data-layer="beacons" aria-pressed="true"><i class="sw beam"></i><span>Outdoor comfort, 0 to 100<span class="ar" lang="ar" dir="rtl">مؤشر الراحة</span></span></button>
+    <h3>City<span class="ar" lang="ar" dir="rtl">المدينة</span></h3>
+    <button class="lay" data-layer="buildings" aria-pressed="true"><i class="sw bld"></i><span>Buildings and their shadows<span class="ar" lang="ar" dir="rtl">المباني وظلالها</span></span></button>
+    <button class="lay" data-layer="heightcol" aria-pressed="false"><i class="sw ramp"></i><span>Colour by height, 4 to 60 m<span class="ar" lang="ar" dir="rtl">التلوين حسب الارتفاع</span></span></button>
+    <button class="lay" data-layer="lights" aria-pressed="true"><i class="sw lit"></i><span>Lit windows and streets at night<span class="ar" lang="ar" dir="rtl">أضواء الليل</span></span></button>
+    <h3>Weather<span class="ar" lang="ar" dir="rtl">الطقس</span></h3>
+    <button class="lay" data-layer="weather" aria-pressed="true"><i class="sw wx">°C</i><span>Model point: °C, wind<span class="ar" lang="ar" dir="rtl">نقطة من النموذج</span></span></button>
+    <button class="lay" data-layer="wind" aria-pressed="true"><i class="sw wind"></i><span>Wind streaks<span class="ar" lang="ar" dir="rtl">الرياح</span></span></button>
+    <button class="lay" data-layer="precip" aria-pressed="true"><i class="sw rain"></i><span>Rain and clouds<span class="ar" lang="ar" dir="rtl">الأمطار والسحب</span></span></button>
+    <h3>Sea<span class="ar" lang="ar" dir="rtl">البحر</span></h3>
+    <button class="lay" data-layer="swell" aria-pressed="true"><i class="sw swell"></i><span>Swell and surf<span class="ar" lang="ar" dir="rtl">الأمواج</span></span></button>
+    <button class="lay" data-layer="buoys" aria-pressed="true"><i class="sw buoy"></i><span>Sea model point<span class="ar" lang="ar" dir="rtl">نقطة نموذج البحر</span></span></button>
+    <h3>Getting around<span class="ar" lang="ar" dir="rtl">التنقل</span></h3>
+    <button class="lay" data-layer="roads" aria-pressed="true"><i class="sw road"></i><span>Main roads, cars<span class="ar" lang="ar" dir="rtl">الطرق الرئيسية</span></span></button>
+    <button class="lay" data-layer="tram" aria-pressed="true"><i class="sw tram"></i><span>Tramway, trams<span class="ar" lang="ar" dir="rtl">الترام</span></span></button>
+    <button class="lay" data-layer="rail" aria-pressed="true"><i class="sw rail"></i><span>Railway, trains<span class="ar" lang="ar" dir="rtl">السكة الحديد</span></span></button>
+    <h3>Map<span class="ar" lang="ar" dir="rtl">الخريطة</span></h3>
+    <button class="lay" data-layer="labels" aria-pressed="true"><i class="sw aa">Aa</i><span>Labels<span class="ar" lang="ar" dir="rtl">الأسماء</span></span></button>
+    <button class="lay" data-layer="sky" aria-pressed="true"><i class="sw star"></i><span>Stars and sun<span class="ar" lang="ar" dir="rtl">النجوم والشمس</span></span></button>
+    <p class="hint"><b>Click a row to hide or show it.</b><span class="ar" lang="ar" dir="rtl">انقر على السطر لإخفاء الطبقة أو إظهارها.</span></p>
+  </div>
+</section>
+
+<div id="compass" aria-hidden="true">
+  <svg id="north" width="30" height="30" viewBox="-15 -15 30 30"><circle r="13" fill="rgba(8,14,24,.7)" stroke="rgba(159,176,191,.4)"/><g id="needle"><path d="M0-10 4 2H-4Z" fill="#EAF2F8"/><path d="M0 9 3 2H-3Z" fill="#51606E"/></g></svg>
+  <div id="scale"><i></i><span>2 km</span></div>
+</div>
+
+<div id="chips">
+  <button id="tgLegend" class="chip" aria-expanded="false" aria-controls="legend">Legend<span class="x"> and layers</span></button>
+  <button id="tgNotes" class="chip">Sources<span class="x"> and notes</span></button>
+</div>
+<div id="tools">
+  <button id="tgReset">Reset windows</button>
+  <button id="tgMin">Minimize all</button>
+  <button id="tgOrbit" aria-pressed="true">Auto orbit</button>
+</div>
+
+<section id="notes" hidden>
+  <button class="close" aria-label="Close">×</button>
+  <h2>Sources and notes</h2>
+  <p><b>What is measured and what is modelled.</b> No open station feed, tide gauge or traffic counter is published for {{name}}, so nothing that moves on this page is a field measurement. Weather comes from the Open-Meteo forecast archive (weather models, hourly), the sea from its wave models, the air from CAMS, the Copernicus atmosphere model. All three are read live by your browser when the page opens.</p>
+  <p><b>Buildings.</b> <span id="nBld"></span></p>
+  <p><b>Model points.</b> Each of the {{n_points}} places is read from the nearest cell of the weather model<span id="nElev"></span>. The cells are several kilometres wide, so the {{n_points}} places fall in <span id="nCells">a handful of</span> cells and neighbours read the same. The wave model's cells are wider still: it gives the open sea off the city, not the surf on a given beach and not sheltered water. CAMS has cells of 10 to 40 km, so one value stands for the whole city: its PM2.5 is a regional background, not what you breathe beside a road.</p>
+  <p><b>Outdoor comfort, 0 to 100.</b> A screening index worked out every hour from the models: 100 × felt temperature × wind × rain × air. Felt temperature (Open-Meteo's apparent temperature, which mixes air temperature, humidity, wind and sunshine) counts in full from 20 to 26 °C and falls to nothing at 2 °C and at 40 °C; wind counts in full up to 6 m/s and falls to nothing at 18 m/s; rain falls to nothing at 4 mm/h; PM2.5 above 15 µg/m³ takes off up to half, reached at 75 µg/m³. An hour is “comfortable” at 70 or more, “fair” from 40, and only the hours from 07:00 to 23:00 are counted. Beam height: the mean of the day's counted hours; colour: the hour being played. The index knows nothing of shade, of the street you stand in or of your health. <b>It is not a forecast and not health advice.</b></p>
+  <p><b>Illustrations.</b> Cars, lit windows and street lights, and trams and trains where the city has them, are drawn, not counted: they follow a plausible daily rhythm, not data. Wind streaks follow the model wind, spread between the points. Swell lines travel the way the wave model says and grow with its wave height, but they are drawn about seven times longer than real waves so that they can be seen from above. Rain and cloud are drawn over a point when the model has rain there or more than 85% cloud.</p>
+  <p><b>Map.</b> Footprints, roads, tramway, railway, water and land use from Overture Maps (OpenStreetMap, Microsoft and Google data), release <span id="nRel"></span>. The ground is drawn flat, {{flat_note}}, and buildings are drawn {{ex}} times their height. Times are {{tz_note}}. The sun and its shadows are computed for the centre of the map.</p>
+  <p class="ar" lang="ar" dir="rtl">لا تتوفر في {{name_ar}} بيانات مفتوحة من محطات الرصد أو عدادات المرور، ولذلك فكل ما يتحرك في هذه الصفحة مصدره النماذج لا القياس الميداني. الطقس من أرشيف توقعات Open-Meteo، والأمواج من نموذج الأمواج، وجودة الهواء من نموذج كامس الأوروبي. ارتفاعات المباني من {{heights_ar}}، ومخططاتها من Overture Maps. مؤشر الراحة، من ٠ إلى ١٠٠، يجمع كل ساعة بين الحرارة المحسوسة والرياح والأمطار والجسيمات الدقيقة، وتُعدّ الساعة «مريحة» ابتداءً من ٧٠. هذا المؤشر ليس توقعًا رسميًا ولا نصيحة صحية. السيارات والترام والقطارات وأضواء النوافذ رسوم توضيحية. {{tz_ar}}.</p>
+  <p id="nData"></p>
+  <p>Independent visualisation, not an official product of {{official}}. Idea and layout after <a href="https://tomazbercic.github.io/tnp-dashboard/" rel="noopener">One week in Triglav National Park</a> by Tomaž Berčič, by way of the <a href="../toubkal/">Toubkal</a> page of this site. Weather, wave and air quality data by <a href="https://open-meteo.com/" rel="noopener">Open-Meteo.com</a> (CC BY 4.0); air quality from CAMS, the Copernicus Atmosphere Monitoring Service. {{heights_credit}} © Overture Maps Foundation, © OpenStreetMap contributors, Microsoft, Google. Made with the help of Claude (Anthropic). No cookies, no tracking.</p>
+</section>
+
+<div id="dock">
+  <button id="play" class="primary">Pause</button>
+  <button id="speed" aria-label="Playback speed">1×</button>
+  <div class="picker">
+    <button id="period" aria-haspopup="true" aria-expanded="false">–</button>
+    <div id="pickerBox" hidden>
+      <h3>Period · <span class="ar" lang="ar" dir="rtl">الفترة</span></h3>
+      <div class="presets">
+        <button data-preset="7">Last 7 days<span class="ar" lang="ar" dir="rtl">آخر ٧ أيام</span></button>
+        <button data-preset="14">Last 14 days<span class="ar" lang="ar" dir="rtl">آخر ١٤ يومًا</span></button>
+        <button data-preset="30">Last 30 days<span class="ar" lang="ar" dir="rtl">آخر ٣٠ يومًا</span></button>
+        <button data-preset="next">Next 7 days, forecast<span class="ar" lang="ar" dir="rtl">الأيام السبعة القادمة</span></button>
+      </div>
+      <div class="range">
+        <label>From · <span class="ar" lang="ar" dir="rtl">من</span> <input type="date" id="dFrom"></label>
+        <label>To · <span class="ar" lang="ar" dir="rtl">إلى</span> <input type="date" id="dTo"></label>
+      </div>
+      <button id="apply" class="primary">Show period · <span class="ar" lang="ar" dir="rtl">عرض</span></button>
+      <p class="hint" id="pickHint"></p>
+    </div>
+  </div>
+  <div id="timeline" role="slider" tabindex="0" aria-label="Time in the period" aria-valuemin="0" aria-valuenow="0">
+    <canvas id="tl"></canvas><i id="tlHead"></i>
+  </div>
+</div>
+
+<footer id="credit">Unofficial visualisation · Model data: Open-Meteo, CAMS · Heights: {{heights_short}} · © Overture Maps, © OpenStreetMap · after <a href="https://tomazbercic.github.io/tnp-dashboard/" rel="noopener">Triglav NP dashboard</a> by T. Berčič · <a href="https://github.com/alabbaci/adnanelabbaci.github.io/tree/main/cityweek" rel="noopener">source · code</a></footer>
+
+<script type="module" src="../cityweek/app.js"></script>
+</body>
+</html>

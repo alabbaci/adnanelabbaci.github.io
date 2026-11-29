@@ -20,6 +20,17 @@
 > of the Udayas, the Hassan Tower and the Bouregreg, day and night
 > ([open it](rabat-roam/index.html)).
 
+> [🌊 One week in a city](cityweek/README.md), the Toubkal workflow moved to
+> cities: every building with its shadow, outdoor comfort, model weather,
+> the swell at sea and the air, hour by hour, on one shared engine.
+> [Alexandria](alexandria/index.html) · [Rabat](rabat/index.html) ·
+> [Dakhla](dakhla/index.html)
+
+> [♜ Morocco 4X](morocco4x/README.md), the whole country drawn as a
+> strategy-game map: hex terrain from satellite land cover and elevation,
+> 166 cities, national yields, 20 data lenses and 134 resources, all from
+> public data ([map](morocco4x/index.html)).
+
 # 3D Heat Traps & Pedestrian Exposure in Dakhla
 
 A spatial analysis pipeline that maps Dakhla's 3D urban geometry to find

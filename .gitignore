@@ -24,3 +24,9 @@ toubkal/pipeline/.cache/
 
 # Rabat free roam: Overture extracts and raw JSON (re-downloaded by the pipeline)
 rabat-roam/pipeline/.cache/
+
+# Morocco 4X pipeline downloads (terrain tiles, land cover, Overture extracts)
+morocco4x/pipeline/.cache/
+
+# City pages: Overture extracts and height tiles (re-downloaded by the pipeline)
+cityweek/pipeline/.cache/
