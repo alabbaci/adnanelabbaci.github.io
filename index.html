@@ -78,7 +78,7 @@
     Density-based temperature proxy — not measured temperature.
     Population modelled from RGPH&nbsp;2024 total + building volume.<br>
     Data © <a href="https://overturemaps.org">Overture Maps</a> /
-    © OpenStreetMap contributors · Basemap © <a href="https://carto.com/attributions">CARTO</a> ·
+    © OpenStreetMap contributors · Basemap © Esri, TomTom, Garmin ·
     <a href="https://github.com/alabbaci/adnanelabbaci.github.io">Pipeline source</a>, adapted from
     <a href="https://github.com/fereshtehsabeghi/Torino-3d-heat-mapping">Torino-3d-heat-mapping</a>.
   </div>
@@ -120,18 +120,23 @@ const DATA = "data/processed/";
 const state = {heat: true, bld: true, walk: true, pop: false};
 let heatGrid, buildings, network, demoGrid, popMax = 1;
 
-const basemap = new TileLayer({
-  id: "basemap",
-  data: "https://basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png",
-  minZoom: 0, maxZoom: 19, tileSize: 256,
+// Esri Dark Gray Canvas: keyless, tiles exist up to z16, URL order is {z}/{y}/{x}.
+const esriTiles = (id, service) => new TileLayer({
+  id,
+  data: `https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/${service}/MapServer/tile/{z}/{y}/{x}`,
+  minZoom: 0, maxZoom: 16, tileSize: 256,
   renderSubLayers: p => new BitmapLayer(p, {
     data: null, image: p.data,
     bounds: [p.tile.bbox.west, p.tile.bbox.south, p.tile.bbox.east, p.tile.bbox.north],
   }),
 });
+const basemap = [
+  esriTiles("basemap", "World_Dark_Gray_Base"),
+  esriTiles("basemap-labels", "World_Dark_Gray_Reference"),
+];
 
 function layers() {
-  const out = [basemap];
+  const out = [...basemap];
   if (state.heat && heatGrid) out.push(new GeoJsonLayer({
     id: "heat", data: heatGrid,
     getFillColor: f => [...tempColor(f.properties.temperature_proxy), 115],

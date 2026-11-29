@@ -137,7 +137,7 @@ python -m http.server   # then http://localhost:8000
 
 Layers: translucent heat grid, buildings extruded ×4 and colored charcoal,
 walkable network as thin cyan lines, and an optional population-column
-overlay. deck.gl is vendored (`vendor/`), so only the CARTO basemap needs
+overlay. deck.gl is vendored (`vendor/`), so only the Esri basemap needs
 the network.
 
 **Option B — Kepler.gl.** Drag the generated GeoJSONs into

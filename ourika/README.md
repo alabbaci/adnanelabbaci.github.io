@@ -100,6 +100,7 @@ and Space GmbH 2014–2018, provided under COPERNICUS by the European Union
 and ESA. Places, roads, buildings: © Overture Maps Foundation and
 OpenStreetMap contributors. Weather and discharge: Open-Meteo (CC BY 4.0),
 GloFAS / Copernicus Emergency Management Service. Earthquakes: USGS.
-Imagery: NASA GIBS; Esri World Imagery. Basemaps: CARTO, OpenTopoMap.
+Imagery: NASA GIBS; Esri World Imagery. Basemaps: Esri Dark Gray Canvas
+(Esri, TomTom, Garmin, OpenStreetMap contributors), OpenTopoMap.
 Map engine: [MapLibre GL JS](https://maplibre.org) (BSD-3-Clause, vendored
 in `/vendor`).

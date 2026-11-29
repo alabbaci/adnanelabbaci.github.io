@@ -78,9 +78,10 @@ const GIBS = {
 };
 const gibsTiles = (g) => [`https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/${g.layer}/default/${isoDay(state.satDate)}/${g.set}/{z}/{y}/{x}.${g.ext}`];
 const TERRAIN_TILES = ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'];
+const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services';
 const BASEMAPS = {
-  night: { tiles: ['a', 'b', 'c', 'd'].map((s) => `https://${s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png`), maxzoom: 19, attribution: '© <a href="https://carto.com/attributions">CARTO</a> © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' },
-  sat: { tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'], maxzoom: 18, attribution: 'Imagery © Esri, Maxar, Earthstar Geographics' },
+  night: { tiles: [`${ESRI}/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}`], maxzoom: 16, attribution: '© Esri, TomTom, Garmin, © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' },
+  sat: { tiles: [`${ESRI}/World_Imagery/MapServer/tile/{z}/{y}/{x}`], maxzoom: 18, attribution: 'Imagery © Esri, Maxar, Earthstar Geographics' },
   topo: { tiles: ['a', 'b', 'c'].map((s) => `https://${s}.tile.opentopomap.org/{z}/{x}/{y}.png`), maxzoom: 17, attribution: '© <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA) © OpenStreetMap' },
 };
 
@@ -89,6 +90,7 @@ const style = {
   version: 8,
   sources: {
     ...Object.fromEntries(Object.entries(BASEMAPS).map(([k, b]) => [`bm-${k}`, { type: 'raster', tiles: b.tiles, tileSize: 256, maxzoom: b.maxzoom, attribution: b.attribution }])),
+    'bm-night-labels': { type: 'raster', tiles: [`${ESRI}/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}`], tileSize: 256, maxzoom: 16 },
     dem: { type: 'raster-dem', tiles: TERRAIN_TILES, tileSize: 256, maxzoom: 14, encoding: 'terrarium', attribution: 'Terrain: Mapzen / AWS' },
     'dem-shade': { type: 'raster-dem', tiles: TERRAIN_TILES, tileSize: 256, maxzoom: 14, encoding: 'terrarium' },
     ...Object.fromEntries(Object.entries(GIBS).map(([k, g]) => [k, { type: 'raster', tiles: gibsTiles(g), tileSize: 256, maxzoom: g.maxzoom, attribution: 'NASA GIBS / MODIS' }])),
@@ -97,6 +99,7 @@ const style = {
   layers: [
     { id: 'bg', type: 'background', paint: { 'background-color': '#06090a' } },
     { id: 'bm-night', type: 'raster', source: 'bm-night', paint: { 'raster-opacity': 0.9 } },
+    { id: 'bm-night-labels', type: 'raster', source: 'bm-night-labels' },
     { id: 'bm-sat', type: 'raster', source: 'bm-sat', layout: { visibility: 'none' }, paint: { 'raster-saturation': -0.15, 'raster-brightness-max': 0.85 } },
     { id: 'bm-topo', type: 'raster', source: 'bm-topo', layout: { visibility: 'none' }, paint: { 'raster-brightness-max': 0.75, 'raster-saturation': -0.3 } },
     { id: 'gibs-true', type: 'raster', source: 'gibs-true', layout: { visibility: 'none' } },
@@ -281,7 +284,7 @@ function paintSubs() {
 
 /* ----------------------------------------------------------------- charts */
 function setup(canvas) {
-  const dpr = devicePixelRatio || 1, w = canvas.clientWidth || 300, h = +canvas.getAttribute('height');
+  const dpr = devicePixelRatio || 1, w = canvas.clientWidth || 300, h = +(canvas.dataset.h ??= canvas.getAttribute('height'));
   canvas.width = w * dpr; canvas.height = h * dpr; canvas.style.height = `${h}px`;
   const c = canvas.getContext('2d');
   c.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -592,7 +595,7 @@ const segment = (sel, attr, fn) => document.querySelectorAll(`${sel} button`).fo
   fn(b.dataset[attr]);
 }));
 segment('#metric', 'm', (m) => { state.metric = m; paintSubs(); });
-segment('#basemap', 'b', (b) => { state.basemap = b; for (const k of Object.keys(BASEMAPS)) map.setLayoutProperty(`bm-${k}`, 'visibility', k === b ? 'visible' : 'none'); });
+segment('#basemap', 'b', (b) => { state.basemap = b; for (const k of Object.keys(BASEMAPS)) map.setLayoutProperty(`bm-${k}`, 'visibility', k === b ? 'visible' : 'none'); map.setLayoutProperty('bm-night-labels', 'visibility', b === 'night' ? 'visible' : 'none'); });
 segment('#dim', 'd', (d) => {
   if (d === '3d') { map.setTerrain({ source: 'dem', exaggeration: 1.35 }); map.easeTo({ pitch: 62, bearing: 168, duration: 1200 }); }
   else { map.easeTo({ pitch: 0, bearing: 0, duration: 800 }); map.once('moveend', () => map.setTerrain(null)); }
