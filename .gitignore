@@ -24,3 +24,6 @@ toubkal/pipeline/.cache/
 
 # Morocco 4X pipeline downloads (terrain tiles, land cover, Overture extracts)
 morocco4x/pipeline/.cache/
+
+# DailyWildfireMAR downloads, samples and training runs (rebuilt by the pipeline)
+wildfire/pipeline/.cache/

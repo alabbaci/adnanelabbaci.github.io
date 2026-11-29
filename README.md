@@ -19,6 +19,11 @@
 > strategy-game map: hex terrain from satellite land cover and elevation,
 > 166 cities, national yields, 20 data lenses and 134 resources, all from
 > public data ([map](morocco4x/index.html)).
+>
+> [🔥 DailyWildfireMAR](wildfire/README.md), a next-day wildfire-spread dataset
+> and model for Morocco, built from public satellite data on the recipe of
+> DailyWildfireCAN: fire events, burn scars, day-of-burn maps, a U-Net and its
+> scores on held-out fires ([page](wildfire/index.html)).
 
 # 3D Heat Traps & Pedestrian Exposure in Dakhla
 

@@ -11,6 +11,7 @@ on:
       - 'ourika/**'
       - 'toubkal/**'
       - 'morocco4x/**'
+      - 'wildfire/**'
       - 'vendor/**'
       - '.github/workflows/africa-weather.yml'
 permissions:
@@ -54,7 +55,7 @@ jobs:
       - name: Package existing site and Weather Explorer together
         run: |
           mkdir -p _public
-          rsync -a --exclude='.git/' --exclude='.github/' --exclude='.claude/' --exclude='_public/' --exclude='weather-source/' --exclude='ourika/pipeline/' --exclude='toubkal/pipeline/' --exclude='morocco4x/pipeline/' --exclude='.cache/' --exclude='__pycache__/' ./ _public/
+          rsync -a --exclude='.git/' --exclude='.github/' --exclude='.claude/' --exclude='_public/' --exclude='weather-source/' --exclude='ourika/pipeline/' --exclude='toubkal/pipeline/' --exclude='morocco4x/pipeline/' --exclude='wildfire/pipeline/' --exclude='.cache/' --exclude='__pycache__/' ./ _public/
           touch _public/.nojekyll
           test -f _public/index.html
           test -f _public/weather/index.html
@@ -65,6 +66,8 @@ jobs:
           test -f _public/toubkal/data/scene.json
           test -f _public/morocco4x/index.html
           test -f _public/morocco4x/data/world.json
+          test -f _public/wildfire/index.html
+          test -f _public/wildfire/data/site.json
           test -f _public/vendor/three/three-0.170.0.module.min.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

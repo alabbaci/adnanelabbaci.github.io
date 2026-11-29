@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DailyWildfireMAR: next-day wildfire spread in Morocco</title>
+<meta name="description" content="A dataset and a model for next-day wildfire spread in Morocco, built from public satellite data on the recipe of DailyWildfireCAN.">
+<link rel="preload" href="fonts/sofia-sans-condensed-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-text">
+    <p class="project">DailyWildfireMAR</p>
+    <h1>Where will a Moroccan wildfire burn tomorrow?</h1>
+    <p class="lede" id="lede">A dataset and a model for next-day wildfire spread in Morocco, built from public
+      satellite data on the recipe of DailyWildfireCAN.</p>
+    <nav class="jump" aria-label="Sections">
+      <a href="#fires">The fires</a>
+      <a href="#forecast">A forecast</a>
+      <a href="#scores">The scores</a>
+      <a href="#method">How it was built</a>
+    </nav>
+  </div>
+  <figure class="plate hero-plate">
+    <canvas id="hero-canvas" role="img" aria-label="Day-by-day spread of the largest fire in the dataset"></canvas>
+    <figcaption id="hero-caption">Loading the fires</figcaption>
+    <ol class="daykey" id="hero-key" aria-label="Burn day"></ol>
+  </figure>
+</header>
+
+<main>
+
+<section id="fires">
+  <div class="section-head">
+    <h2>The fires</h2>
+    <p>Every dot is a fire that burned forest, scrub or grassland on at least two days, found in VIIRS satellite
+      detections and outlined from Sentinel-2 images taken before and after. Pick one to see how it spread.</p>
+  </div>
+  <div class="fires-grid">
+    <div class="map-col">
+      <figure class="plate map-plate">
+        <svg id="map" role="img" aria-label="Map of northern Morocco with one dot per fire"></svg>
+        <ul class="legend" id="map-legend"></ul>
+      </figure>
+      <figure class="year-chart">
+        <figcaption>Hectares burned per year in these fires</figcaption>
+        <div id="year-bars"></div>
+      </figure>
+    </div>
+    <div class="fire-panel">
+      <div class="fire-pick">
+        <label for="fire-select">Fire</label>
+        <select id="fire-select"></select>
+      </div>
+      <h3 id="fire-title"></h3>
+      <p class="fire-facts" id="fire-facts"></p>
+      <figure class="plate">
+        <canvas id="fire-canvas" role="img" aria-label="Day-of-burn map of the selected fire"></canvas>
+        <div class="stepper">
+          <button type="button" id="fire-play">Play</button>
+          <input type="range" id="fire-day" min="0" max="0" value="0" aria-label="Day of the fire">
+          <output id="fire-day-label" for="fire-day"></output>
+        </div>
+      </figure>
+      <div id="fire-bars" class="bars" aria-label="Hectares burned per day"></div>
+    </div>
+  </div>
+</section>
+
+<section id="forecast">
+  <div class="section-head">
+    <h2>A day the model never saw</h2>
+    <p>For a held-out day the model receives the area burned so far, the day's weather, the terrain, the land cover
+      and the latest clear Sentinel-2 image. It marks where the fire should grow by the next afternoon.</p>
+  </div>
+  <div class="controls">
+    <div class="control">
+      <label for="day-select">Test day</label>
+      <select id="day-select"></select>
+    </div>
+    <div class="control">
+      <button type="button" id="day-prev" aria-label="Previous test day">Previous</button>
+      <button type="button" id="day-next" aria-label="Next test day">Next</button>
+    </div>
+    <fieldset class="control" id="model-pick">
+      <legend>Trained on</legend>
+    </fieldset>
+  </div>
+  <div class="triptych">
+    <figure class="plate">
+      <canvas id="c-before" role="img"></canvas>
+      <figcaption id="cap-before"></figcaption>
+    </figure>
+    <figure class="plate">
+      <canvas id="c-forecast" role="img"></canvas>
+      <figcaption id="cap-forecast"></figcaption>
+    </figure>
+    <figure class="plate">
+      <canvas id="c-truth" role="img"></canvas>
+      <figcaption id="cap-truth"></figcaption>
+    </figure>
+  </div>
+  <ul class="legend" id="forecast-legend"></ul>
+  <p class="day-read" id="day-read"></p>
+</section>
+
+<section id="scores">
+  <div class="section-head">
+    <h2>The scores</h2>
+    <p id="scores-intro"></p>
+  </div>
+  <div class="table-wrap">
+    <table id="bench"></table>
+  </div>
+  <div class="notes" id="score-notes"></div>
+</section>
+
+<section id="method">
+  <div class="section-head">
+    <h2>How it was built</h2>
+    <p>The Canadian dataset starts from a national inventory of fire growth. Morocco has none, so the pipeline
+      rebuilds one from open satellite data and then follows the same steps.</p>
+  </div>
+  <ol class="steps">
+    <li><h3>Find the fires</h3>
+      <p>375 m active-fire detections from VIIRS (NASA FIRMS, Suomi NPP and NOAA-20) are filtered for static heat
+        sources and grouped in space and time. A group is kept when it burns wildland on two days or more.</p></li>
+    <li><h3>Outline the burn scar</h3>
+      <p>The drop in Normalized Burn Ratio between the last clear Sentinel-2 image before the fire and the first one
+        after gives the scar, grown outward from the detections.</p></li>
+    <li><h3>Date every pixel</h3>
+      <p>Each burned pixel takes the day of the earliest detection whose footprint covers it, or else a
+        distance-weighted mix of the nearest ones. This is the Canadian Fire Spread Dataset recipe.</p></li>
+    <li><h3>Gather the inputs</h3>
+      <p>On 256 by 256 tiles of 90 m pixels: ERA5-Land and ERA5 weather, MODIS greenness, six Sentinel-2 bands,
+        Copernicus elevation, slope and aspect, ESA WorldCover land cover and tree cover, built-up density, and
+        years since the last mapped burn.</p></li>
+    <li><h3>Split by place and time</h3>
+      <p>Two regions and the two latest seasons are held out. A ring of tiles around the held-out regions is
+        removed from training so no test fire has a training neighbour.</p></li>
+    <li><h3>Train and score</h3>
+      <p>A U-Net learns to mark next-day growth with a Focal and Dice loss, three times with different seeds, and is
+        compared with three simple rules on the held-out days.</p></li>
+  </ol>
+  <div class="two-col">
+    <div>
+      <h3>What differs from the Canadian original</h3>
+      <table class="plain">
+        <thead><tr><th>DailyWildfireCAN</th><th>Here</th></tr></thead>
+        <tbody>
+          <tr><td>Fire growth from the Canadian Fire Spread Dataset, inside national fire perimeters</td>
+              <td>Fire growth rebuilt from VIIRS detections inside Sentinel-2 burn scars</td></tr>
+          <tr><td>Forest inventory: biomass, height, conifer and broadleaf share, eight species</td>
+              <td>Tree-cover share only. Morocco has no open equivalent of the rest</td></tr>
+          <tr><td>Canadian land cover, human influence index, yearly disturbance map</td>
+              <td>ESA WorldCover, built-up density, years since the last MODIS-mapped burn</td></tr>
+          <tr><td>ERA5-Land for all weather inputs</td>
+              <td>ERA5-Land for temperature and humidity, ERA5 for wind and rain</td></tr>
+          <tr><td>U-Net with 64 to 512 filters on tens of thousands of samples</td>
+              <td>The same U-Net at half width, on a few hundred samples</td></tr>
+          <tr><td>One held-out year, a buffer of two tiles</td>
+              <td>Two held-out years, a buffer of one tile</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h3>What to keep in mind</h3>
+      <ul class="limits" id="limits"></ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>Method after <a href="https://arxiv.org/abs/2611.14207">DailyWildfireCAN</a> (Ettahri, Abdelwahed, Olutayo,
+    Aloise and Caron, 2026); the code here is written separately for this site.
+    Data: NASA FIRMS, Copernicus Sentinel-2 and Copernicus DEM, ECMWF ERA5 and ERA5-Land through Open-Meteo,
+    NASA MODIS, ESA WorldCover.</p>
+  <p><a href="README.md">Read how to rebuild it</a> or go back to the <a href="../index.html">site index</a>.</p>
+</footer>
+
+<div id="tip" role="status" aria-live="polite"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
