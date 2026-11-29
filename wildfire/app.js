@@ -410,12 +410,22 @@ function prose(site) {
   $("scores-intro").textContent = `Each method marks where a fire will grow the next day, and the marks are compared pixel by pixel with what burned on the held-out days. AP is average precision, the area under the precision-recall curve: once for each fire-day and then averaged over days, and once with all pixels of a test set pooled. Precision and recall are read at a 50% threshold. ${runs > 1 ? `The U-Net rows are the mean of ${runs} training runs, with the spread between runs after the ± sign.` : "The U-Net rows are a single training run each."}`;
   const notes = $("score-notes");
   const share = Object.entries(s.positive_share).map(([k, v]) => `${(v * 100).toFixed(2)}% in ${SPLIT_NAME[k]}`).join(", ");
+  const main = models.find((b) => b.id === site.main_model) ?? models[0];
+  const rules = site.bench.filter((b) => b.kind === "baseline");
+  const ahead = Object.keys(SPLIT_NAME).filter((sp) => main.scores[sp].ap_day[0] > Math.max(...rules.map((b) => b.scores[sp].ap_day[0])));
+  const behind = Object.keys(SPLIT_NAME).filter((sp) => !ahead.includes(sp));
+  const list = (keys) => keys.map((k) => SPLIT_NAME[k]).join(" and ");
+  const verdict = !behind.length ? `On the per-day average the U-Net trained on the pooled fires is ahead of the simple rules in every test set.`
+    : !ahead.length ? `On the per-day average the U-Net stays behind the one-pixel ring in every test set.`
+    : `On the per-day average the U-Net trained on the pooled fires is ahead of the simple rules in ${list(ahead)}, and behind the one-pixel ring in ${list(behind)}.`;
   [
+    verdict,
     `Growth is rare: the pixels that burn the next day are ${share} of each test set. Marking pixels at random would score an average precision equal to that share.`,
     `The test sets are small. Morocco gives ${s.samples_morocco} usable fire-days in nine years, against tens of thousands in Canada. With all pixels pooled, one or two large fire-days decide the score, which is why the per-day average is shown first.`,
-    `Training uses ${c.train.samples} Moroccan fire-days. The first row adds ${c.train_extra.samples} from ${c.train_extra.fires} large fires in northern Algeria and Tunisia, the nearest forests of the same kind. All validation and test days are Moroccan.`,
-    `The held-out years, 2024 and 2025, had small fires. The U-Net, trained mostly on large ones, expects them not to grow and marks almost nothing above 50%, so its precision and recall there read as zero.`,
-  ].forEach((txt) => notes.append(el("p", {}, txt)));
+    `Training on Morocco alone uses ${c.train.samples} fire-days. The pooled model adds ${c.train_extra.samples} from ${c.train_extra.fires} large fires in northern Algeria and Tunisia, the nearest forests of the same kind. All validation and test days are Moroccan.`,
+    `The held-out years, 2024 and 2025, had small fires. The U-Net, trained mostly on large ones, expects them not to grow. On Test-Easy it marks almost nothing above 50%, so its recall there is close to zero.`,
+    site.finetune && !site.finetune.improved ? `A second pass over the Moroccan fire-days alone, starting from the pooled model, did not lower the validation loss in any of ${site.finetune.runs} runs. It gives the same model, so it has no row in the table.` : null,
+  ].filter(Boolean).forEach((txt) => notes.append(el("p", {}, txt)));
   const limits = $("limits");
   [
     `Burn days come from satellite overpasses about twice a day per satellite. Smoke and cloud hide detections, so a day's growth can be dated a day late.`,

@@ -129,11 +129,14 @@ def main():
             return {sp: np.concatenate([torch.sigmoid(net(xs[sp][k:k + 16]).squeeze(1)).numpy()
                                         for k in range(0, len(xs[sp]), 16)]) for sp in TESTS}
 
-    preds, per_seed = {}, {}
+    preds, per_seed, finetune = {}, {}, None
     for name, _ in MODELS:
         run = C.RUNS / name
         seeds = sorted(int(p.name[4:]) for p in run.glob("seed*") if (p / "log.json").exists())
         if not seeds:
+            continue
+        if name == "finetune" and all(K.load_json(run / f"seed{s}" / "log.json")["best_epoch"] == 0 for s in seeds):
+            finetune = {"runs": len(seeds), "improved": 0}      # every run kept its starting weights: same model as "maghreb"
             continue
         per_seed[name] = {s: forecasts(run, s) for s in seeds}
         preds[name] = {sp: np.mean([per_seed[name][s][sp] for s in seeds], axis=0) for sp in TESTS}
@@ -229,7 +232,7 @@ def main():
         "positive_share": {sp: round(float(s[s.split == sp].growth_px.sum()) / max(1, (s.split == sp).sum() * C.GRID ** 2), 5) for sp in TESTS},
     }
     site = {"generated": date.today().isoformat(), "crs": C.CRS, "summary": summary, "counts": counts, "main_model": main_model,
-            "bench": bench, "curves": curves, "fires": site_fires, "days": site_days}
+            "finetune": finetune, "bench": bench, "curves": curves, "fires": site_fires, "days": site_days}
     (out_dir / "site.json").write_text(json.dumps(site, separators=(",", ":")))
     shutil.copy(ROOT / "energy" / "data" / "regions.geojson", out_dir / "morocco.geojson")
 
