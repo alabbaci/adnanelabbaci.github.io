@@ -55,7 +55,7 @@ jobs:
       - name: Package existing site and Weather Explorer together
         run: |
           mkdir -p _public
-          rsync -a --exclude='.git/' --exclude='.github/' --exclude='.claude/' --exclude='_public/' --exclude='weather-source/' --exclude='ourika/pipeline/' --exclude='toubkal/pipeline/' --exclude='morocco4x/pipeline/' --exclude='wildfire/pipeline/' --exclude='.cache/' --exclude='__pycache__/' ./ _public/
+          rsync -a --exclude='.git/' --exclude='.github/' --exclude='.claude/' --exclude='_public/' --exclude='weather-source/' --exclude='ourika/pipeline/' --exclude='toubkal/pipeline/' --exclude='morocco4x/pipeline/' --exclude='wildfire/pipeline/' --exclude='wildfire/model/' --exclude='.cache/' --exclude='__pycache__/' ./ _public/
           touch _public/.nojekyll
           test -f _public/index.html
           test -f _public/weather/index.html

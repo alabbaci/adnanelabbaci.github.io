@@ -4,21 +4,26 @@
                         model's forecast, the benchmark table and the dataset counts
   ../data/img/*.jpg     Sentinel-2 true-colour crops behind each test day
   ../data/morocco.geojson  region outlines for the overview map
+  ../model/unet.pt      weights of the best run of the main model, in half precision
 """
 import json
 import shutil
 from datetime import date, timedelta
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import torch
 from PIL import Image
+from sklearn.metrics import average_precision_score
 
 import common as K
 import config as C
+from model import Scores, UNet, cellular_automaton, dilation, persistence
 
 ROOT = C.HERE.parent.parent
-MODELS = [("maghreb", "U-Net, Moroccan + Algerian and Tunisian fires"), ("morocco", "U-Net, Moroccan fires only")]
+MODELS = [("maghreb", "U-Net, Moroccan + Algerian and Tunisian fires"),
+          ("finetune", "U-Net, the same, then fine-tuned on Moroccan fires"),
+          ("morocco", "U-Net, Moroccan fires only")]
 TESTS = ["test_easy", "test_medium", "test_hard"]
 COMPASS = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]
 
@@ -112,8 +117,6 @@ def main():
 
     # ---- test days with forecasts -----------------------------------------------
     rows = {sp: [r for r in meta["samples"] if r["split"] == sp] for sp in TESTS}
-    import torch
-    from model import Scores, UNet, cellular_automaton, dilation, persistence
     xs = {sp: torch.from_numpy(np.stack([np.load(C.SAMPLES / r["file"])["x"] for r in rows[sp]])) for sp in TESTS}
 
     def forecasts(run, seed):
@@ -134,7 +137,14 @@ def main():
             continue
         per_seed[name] = {s: forecasts(run, s) for s in seeds}
         preds[name] = {sp: np.mean([per_seed[name][s][sp] for s in seeds], axis=0) for sp in TESTS}
-    main_model = next(n for n, _ in MODELS if n in preds)
+    # the model shown by default and whose weights are shipped: lowest validation loss, never a test score
+    best_val = {n: float(np.mean([min(e["val_loss"] for e in K.load_json(C.RUNS / n / f"seed{k}" / "log.json")["epochs"])
+                                  for k in per_seed[n]])) for n in preds}
+    if "finetune" in best_val:           # fine-tuning keeps its starting weights when it does not beat them
+        best_val["finetune"] = float(np.mean([torch.load(C.RUNS / "finetune" / f"seed{k}" / "best.pt", map_location="cpu")["val_loss"]
+                                              for k in per_seed["finetune"]]))
+    main_model = min(best_val, key=best_val.get)
+    K.log("validation loss:", {n: round(v, 4) for n, v in best_val.items()}, "-> main model", main_model)
     site_days = []
     for sp in TESTS:
         for i, r in enumerate(rows[sp]):
@@ -167,13 +177,17 @@ def main():
     site_days.sort(key=lambda d: -d["growth_ha"])
 
     # ---- benchmark: every score computed here from the checkpoints -------------------
-    KEYS = ("ap", "auc_pr", "precision", "recall", "f1", "iou")
+    KEYS = ("ap", "ap_day", "auc_pr", "precision", "recall", "f1", "iou")
     truth = {sp: np.stack([np.load(C.SAMPLES / r["file"])["y"] for r in rows[sp]]) for sp in TESTS}
 
     def score(prob, sp):
+        """Pooled pixel scores of a test set, plus `ap_day`: average precision of each
+        fire-day on its own, averaged over days, so that one large fire cannot decide it."""
         sc = Scores()
         sc.update(prob, truth[sp])
-        return sc.result()
+        out = sc.result()
+        out["ap_day"] = float(np.mean([average_precision_score(t.ravel() > 0, p.ravel()) for p, t in zip(prob, truth[sp])]))
+        return out
 
     bench, curves = [], {}
     for name, label in MODELS:
@@ -184,7 +198,7 @@ def main():
         ck = torch.load(C.RUNS / name / f"seed{seeds[0]}" / "best.pt", map_location="cpu")
         per = {sp: [score(per_seed[name][s][sp], sp) for s in seeds] for sp in TESTS}
         bench.append({"id": name, "label": label, "kind": "model", "seeds": len(seeds), "epochs": len(logs[seeds[0]]["epochs"]),
-                      "best_epochs": [logs[s]["best_epoch"] for s in seeds], "hidden": ck["hidden"],
+                      "best_epochs": [logs[s]["best_epoch"] for s in seeds], "hidden": ck["hidden"], "val_loss": round(best_val[name], 4),
                       "parameters": int(sum(v.numel() for k, v in ck["state"].items() if "num_batches" not in k and "running" not in k)),
                       "scores": {sp: {k: [round(float(np.mean([r[k] for r in per[sp]])), 4), round(float(np.std([r[k] for r in per[sp]])), 4)]
                                       for k in KEYS} for sp in TESTS}})
@@ -218,6 +232,17 @@ def main():
             "bench": bench, "curves": curves, "fires": site_fires, "days": site_days}
     (out_dir / "site.json").write_text(json.dumps(site, separators=(",", ":")))
     shutil.copy(ROOT / "energy" / "data" / "regions.geojson", out_dir / "morocco.geojson")
+
+    # ---- weights of the run with the lowest validation loss ------------------------
+    run = C.RUNS / main_model
+    seed = min(per_seed[main_model], key=lambda k: torch.load(run / f"seed{k}" / "best.pt", map_location="cpu")["val_loss"])
+    ck = torch.load(run / f"seed{seed}" / "best.pt", map_location="cpu")
+    ck["state"] = {k: (v.half() if v.is_floating_point() else v) for k, v in ck["state"].items()}
+    ck.update({"seed": seed, "trained_on": main_model, "pixel_m": C.PIXEL, "grid": C.GRID})
+    model_dir = C.HERE.parent / "model"
+    model_dir.mkdir(exist_ok=True)
+    torch.save(ck, model_dir / "unet.pt")
+    K.log(f"weights: {main_model} seed {seed}, epoch {ck['epoch']}, {(model_dir / 'unet.pt').stat().st_size / 1e6:.1f} MB")
     size = sum(p.stat().st_size for p in out_dir.rglob("*") if p.is_file()) / 1e6
     K.log(f"{len(site_fires)} fires, {len(site_days)} test days, {len(bench)} benchmark rows -> {out_dir} ({size:.1f} MB)")
 

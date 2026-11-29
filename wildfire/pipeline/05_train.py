@@ -2,6 +2,8 @@
 
   python 05_train.py --name morocco              Moroccan fires only, three runs (seeds 1, 2, 3)
   python 05_train.py --name maghreb --extra      plus the Algerian and Tunisian training fires
+  python 05_train.py --name finetune --init maghreb --epochs 15 --lr 1e-4
+                                                 start from the pooled runs, continue on Moroccan fires
   python 05_train.py --hidden 64 128 256 512     the reference U-Net widths (slow without a GPU)
 
 Hyper-parameters are those of DailyWildfireCAN (Appendix B): AdamW, learning rate
@@ -79,7 +81,16 @@ def evaluate(predict, data, batch=16):
     return sc.result(), (np.concatenate(maps) if maps else np.zeros((0, C.GRID, C.GRID), np.float32))
 
 
-def train_one(seed, meta, sets, hidden, epochs, augment, out, device):
+def val_loss(net, loss_fn, data, device):
+    tot, n = 0.0, 0
+    with torch.no_grad():
+        for k in range(0, len(data), C.BATCH_SIZE):
+            tot += loss_fn(net(data.x[k:k + C.BATCH_SIZE].to(device)).squeeze(1), data.y[k:k + C.BATCH_SIZE].to(device)).item()
+            n += 1
+    return tot / max(n, 1)
+
+
+def train_one(seed, meta, sets, hidden, epochs, augment, out, device, lr=C.LR, init=None):
     if (out / "log.json").exists() and (out / "predictions.npz").exists():
         K.log(f"seed {seed}: already trained, reusing {out}")
         return K.load_json(out / "log.json")["scores"]
@@ -88,9 +99,13 @@ def train_one(seed, meta, sets, hidden, epochs, augment, out, device):
     sets["train"].augment = augment
     loader = DataLoader(sets["train"], batch_size=C.BATCH_SIZE, shuffle=True, drop_last=False,
                         generator=torch.Generator().manual_seed(seed))
+    start = torch.load(init / f"seed{seed}" / "best.pt", map_location=device) if init else None
+    hidden = start["hidden"] if start else hidden
     net = UNet(len(meta["channels"]), hidden).to(device).to(memory_format=torch.channels_last)
+    if start:
+        net.load_state_dict(start["state"])
     loss_fn = FocalDiceLoss(C.FOCAL_ALPHA, C.FOCAL_GAMMA)
-    opt = torch.optim.AdamW(net.parameters(), lr=C.LR, weight_decay=C.WEIGHT_DECAY)
+    opt = torch.optim.AdamW(net.parameters(), lr=lr, weight_decay=C.WEIGHT_DECAY)
     steps, warm = epochs * len(loader), max(1, min(1, epochs - 1) * len(loader))
     sched = torch.optim.lr_scheduler.SequentialLR(opt, [
         torch.optim.lr_scheduler.LinearLR(opt, start_factor=0.1, end_factor=1.0, total_iters=warm),
@@ -98,6 +113,16 @@ def train_one(seed, meta, sets, hidden, epochs, augment, out, device):
     best, log = float("inf"), []
     fast = device.type == "cpu" and cpu_bf16()
     out.mkdir(parents=True, exist_ok=True)
+
+    def keep(ep, vl):
+        torch.save({"state": net.state_dict(), "epoch": ep, "val_loss": vl, "hidden": list(hidden),
+                    "channels": meta["channels"], "stats": meta["stats"]}, out / "best.pt")
+
+    if start:                                    # the starting weights stay unless fine-tuning beats them
+        net.eval()
+        best = val_loss(net, loss_fn, sets["val"], device)
+        keep(0, best)
+        K.log(f"seed {seed} starts from {init.name} with val {best:.4f}")
     for ep in range(1, epochs + 1):
         net.train()
         t0, tot = time.time(), 0.0
@@ -112,19 +137,12 @@ def train_one(seed, meta, sets, hidden, epochs, augment, out, device):
             sched.step()
             tot += loss.item()
         net.eval()
-        vl, n = 0.0, 0
-        with torch.no_grad():
-            for k in range(0, len(sets["val"]), C.BATCH_SIZE):
-                xb, yb = sets["val"].x[k:k + C.BATCH_SIZE], sets["val"].y[k:k + C.BATCH_SIZE]
-                vl += loss_fn(net(xb.to(device)).squeeze(1), yb.to(device)).item()
-                n += 1
-        vl /= max(n, 1)
+        vl = val_loss(net, loss_fn, sets["val"], device)
         log.append({"epoch": ep, "train_loss": tot / len(loader), "val_loss": vl, "seconds": round(time.time() - t0, 1)})
         K.log(f"seed {seed} epoch {ep:2d}/{epochs} train {tot / len(loader):.4f} val {vl:.4f} ({time.time() - t0:.0f}s)")
         if vl < best:
             best = vl
-            torch.save({"state": net.state_dict(), "epoch": ep, "val_loss": vl, "hidden": list(hidden),
-                        "channels": meta["channels"], "stats": meta["stats"]}, out / "best.pt")
+            keep(ep, vl)
     ck = torch.load(out / "best.pt", map_location=device)
     net.load_state_dict(ck["state"])
     net.eval()
@@ -144,6 +162,8 @@ def main():
     ap.add_argument("--hidden", type=int, nargs="+", default=C.HIDDEN)
     ap.add_argument("--epochs", type=int, default=C.EPOCHS)
     ap.add_argument("--extra", action="store_true", help="add the neighbouring countries' fires to the training set")
+    ap.add_argument("--init", help="name of a finished run to start from, seed by seed (fine-tuning)")
+    ap.add_argument("--lr", type=float, default=C.LR)
     ap.add_argument("--augment", action="store_true", help="random mirroring (not used in the reference)")
     a = ap.parse_args()
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -160,13 +180,14 @@ def main():
         K.log(n, {sp: round(v["auc_pr"], 4) for sp, v in r.items()})
 
     out = C.RUNS / a.name
-    runs = {s: train_one(s, meta, sets, a.hidden, a.epochs, a.augment, out / f"seed{s}", device) for s in a.seeds}
+    runs = {s: train_one(s, meta, sets, a.hidden, a.epochs, a.augment, out / f"seed{s}", device,
+                         lr=a.lr, init=C.RUNS / a.init if a.init else None) for s in a.seeds}
     summary = {}
     for sp in TESTS + ["val"]:
         summary[sp] = {m: {"mean": float(np.mean([runs[s][sp][m] for s in a.seeds])),
                            "std": float(np.std([runs[s][sp][m] for s in a.seeds]))}
                        for m in ["auc_pr", "precision", "recall", "f1", "iou"]}
-    metrics.update({"model": {"name": a.name, "hidden": a.hidden, "epochs": a.epochs, "augment": a.augment, "extra": a.extra,
+    metrics.update({"model": {"name": a.name, "hidden": a.hidden, "epochs": a.epochs, "augment": a.augment, "extra": a.extra, "init": a.init, "lr": a.lr,
                               "seeds": a.seeds, "parameters": sum(p.numel() for p in UNet(len(ch), a.hidden).parameters())},
                     "runs": {str(s): r for s, r in runs.items()}, "summary": summary,
                     "samples": {sp: len(d) for sp, d in sets.items()}})

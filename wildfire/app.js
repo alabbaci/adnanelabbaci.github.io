@@ -263,11 +263,11 @@ function forecast(site) {
     if (group.children.length) sel.append(group);
   }
   const pick = $("model-pick");
-  const short = { maghreb: "Morocco, Algeria and Tunisia", morocco: "Morocco only" };
-  models.forEach((m, i) => {
+  const short = { maghreb: "Morocco, Algeria and Tunisia", finetune: "the same, then fine-tuned on Morocco", morocco: "Morocco only" };
+  models.forEach((m) => {
     const lab = el("label");
     const r = el("input", { type: "radio", name: "model", value: m.id });
-    r.checked = i === 0;
+    r.checked = m.id === site.main_model;
     r.addEventListener("change", draw);
     lab.append(r, short[m.id] ?? m.label);
     pick.append(lab);
@@ -289,7 +289,7 @@ function forecast(site) {
 
   async function draw() {
     const d = site.days.find((x) => x.id === sel.value) ?? site.days[0];
-    const model = document.querySelector("input[name=model]:checked")?.value ?? models[0].id;
+    const model = document.querySelector("input[name=model]:checked")?.value ?? site.main_model;
     const n = d.side, N = n * n;
     const burned = unrle(d.burned, N), growth = unrle(d.growth, N), prob = unrle(d.prob[model], N);
     const im = await image(d);
@@ -354,6 +354,7 @@ function forecast(site) {
       : `Of the area the model marked above 50%, ${pct(s.precision)} burned; it caught ${pct(s.recall)} of what burned.`;
     $("day-read").innerHTML = `${SPLIT_NAME[d.split]} (${SPLIT_TEXT[d.split]}). At midday it was up to ${w.tmax} °C with ${w.rh}% humidity and a ${w.ws} km/h wind blowing ${arrow} ${towards}. ${marked} The satellite image is ${d.s2_age === 0 ? "from the same day" : d.s2_age < 0 ? "missing" : `${d.s2_age} day${d.s2_age === 1 ? "" : "s"} old`}.`;
   }
+  sel.value = (site.days.find((d) => d.split === "test_medium") ?? site.days[0]).id;   // largest day of the largest test set
   sel.addEventListener("change", draw);
   const move = (k) => { const o = [...sel.options]; sel.selectedIndex = (sel.selectedIndex + k + o.length) % o.length; draw(); };
   $("day-prev").addEventListener("click", () => move(-1));
@@ -364,30 +365,37 @@ function forecast(site) {
 // ---- benchmark table --------------------------------------------------------------
 function bench(site) {
   const splits = Object.keys(SPLIT_NAME), t = $("bench");
+  const cols = [["ap_day", "AP per day"], ["ap", "AP, all pixels"], ["precision", "Precision"], ["recall", "Recall"]];
   const head = el("thead"), r1 = el("tr"), r2 = el("tr");
   r1.append(el("th", {}, ""));
   r2.append(el("th", {}, "Method"));
   splits.forEach((sp, i) => {
-    const th = el("th", { colspan: 3, class: i ? "gap" : "" }, SPLIT_NAME[sp]);
+    const th = el("th", { colspan: cols.length, class: i ? "gap" : "" }, SPLIT_NAME[sp]);
     th.append(el("small", {}, `${SPLIT_TEXT[sp]}, ${site.counts[sp].samples} days`));
     r1.append(th);
-    ["Average precision", "Precision", "Recall"].forEach((m, j) => r2.append(el("th", { class: i && !j ? "gap" : "" }, m)));
+    cols.forEach(([, name], j) => r2.append(el("th", { class: i && !j ? "gap" : "" }, name)));
   });
   head.append(r1, r2);
   const body = el("tbody");
-  const best = Object.fromEntries(splits.map((sp) => [sp, Math.max(...site.bench.map((b) => b.scores[sp].ap[0]))]));
+  const best = (sp, k) => Math.max(...site.bench.map((b) => b.scores[sp][k][0]));
   for (const b of site.bench) {
     const tr = el("tr", { class: b.kind });
     tr.append(el("td", {}, b.label));
     splits.forEach((sp, i) => {
       const s = b.scores[sp];
-      const a = el("td", { class: `${i ? "gap" : ""}${s.ap[0] === best[sp] ? " best" : ""}` }, s.ap[0].toFixed(3));
-      if (b.kind === "model") a.append(el("small", {}, ` ±${s.ap[1].toFixed(3)}`));
-      const bar = el("span", { class: "cell-bar" }), fill = el("i");
-      fill.style.width = `${Math.min(100, (s.ap[0] / Math.max(best[sp], 1e-9)) * 100)}%`;
-      bar.append(fill);
-      a.append(bar);
-      tr.append(a, el("td", {}, s.precision[0].toFixed(3)), el("td", {}, s.recall[0].toFixed(3)));
+      cols.forEach(([k], j) => {
+        const td = el("td", { class: `${i && !j ? "gap" : ""}` }, s[k][0].toFixed(3));
+        if (j < 2) {
+          const top = best(sp, k);
+          if (s[k][0] === top) td.classList.add("best");
+          if (b.kind === "model" && b.seeds > 1) td.append(el("small", {}, ` ±${s[k][1].toFixed(3)}`));
+          const bar = el("span", { class: "cell-bar" }), fill = el("i");
+          fill.style.width = `${Math.min(100, (s[k][0] / Math.max(top, 1e-9)) * 100)}%`;
+          bar.append(fill);
+          td.append(bar);
+        }
+        tr.append(td);
+      });
     });
     body.append(tr);
   }
@@ -398,14 +406,15 @@ function prose(site) {
   const s = site.summary, c = site.counts;
   $("lede").textContent = `A dataset and a model for next-day wildfire spread in Morocco, built from public satellite data on the recipe of DailyWildfireCAN. It follows ${s.fires} fires and ${nf.format(s.area_ha)} hectares burned between ${s.years[0]} and ${s.years[1]}, day by day.`;
   const models = site.bench.filter((b) => b.kind === "model");
-  $("scores-intro").textContent = `Each method marks where a fire will grow the next day; the marks are compared pixel by pixel with what burned on the held-out days. Average precision is the area under the precision-recall curve, so it covers every threshold; precision and recall are read at 50%. ${(models[0]?.seeds ?? 1) > 1 ? `The U-Net rows are the mean of ${models[0].seeds} training runs, with the spread between runs after the ± sign.` : "The U-Net row is a single training run."}`;
+  const runs = models[0]?.seeds ?? 1;
+  $("scores-intro").textContent = `Each method marks where a fire will grow the next day, and the marks are compared pixel by pixel with what burned on the held-out days. AP is average precision, the area under the precision-recall curve: once for each fire-day and then averaged over days, and once with all pixels of a test set pooled. Precision and recall are read at a 50% threshold. ${runs > 1 ? `The U-Net rows are the mean of ${runs} training runs, with the spread between runs after the ± sign.` : "The U-Net rows are a single training run each."}`;
   const notes = $("score-notes");
   const share = Object.entries(s.positive_share).map(([k, v]) => `${(v * 100).toFixed(2)}% in ${SPLIT_NAME[k]}`).join(", ");
   [
-    `Growth is rare: the pixels that burn the next day are ${share} of each test set. A method that marked pixels at random would score an average precision equal to that share, so even low scores sit far above chance.`,
-    `The test sets are small. Morocco gives ${s.samples_morocco} usable fire-days in nine years, against tens of thousands in Canada, and a handful of large fires can move every number in a column.`,
-    `Training uses ${c.train.samples} Moroccan fire-days. The first row adds ${c.train_extra.samples} from ${s.neighbour_fires} large fires in northern Algeria and Tunisia, the nearest forests of the same kind; all validation and test days are Moroccan.`,
-    `Precision and recall for the simple rules look alike because they mark a thin ring around the fire: most of the ring does not burn, and most of the growth lies beyond it.`,
+    `Growth is rare: the pixels that burn the next day are ${share} of each test set. Marking pixels at random would score an average precision equal to that share.`,
+    `The test sets are small. Morocco gives ${s.samples_morocco} usable fire-days in nine years, against tens of thousands in Canada. With all pixels pooled, one or two large fire-days decide the score, which is why the per-day average is shown first.`,
+    `Training uses ${c.train.samples} Moroccan fire-days. The first row adds ${c.train_extra.samples} from ${c.train_extra.fires} large fires in northern Algeria and Tunisia, the nearest forests of the same kind. All validation and test days are Moroccan.`,
+    `The held-out years, 2024 and 2025, had small fires. The U-Net, trained mostly on large ones, expects them not to grow and marks almost nothing above 50%, so its precision and recall there read as zero.`,
   ].forEach((txt) => notes.append(el("p", {}, txt)));
   const limits = $("limits");
   [
