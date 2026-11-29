@@ -6,10 +6,10 @@ Overture Maps coastline and the Copernicus GLO-30 elevation model (both on
 public AWS S3, anonymous access) and exports everything the live dashboard
 needs:
 
-    dakhla/data/area.geojson      watch area: peninsula + bay + a 3 km margin
-    dakhla/data/sectors.geojson   12 sectors with their forecast and sea points
-    dakhla/data/shore.geojson     shoreline, split into lagoon / Atlantic / island
-    dakhla/data/bay.json          stats, hypsometry, crest profile of the peninsula
+    dakhla-watch/data/area.geojson      watch area: peninsula + bay + a 3 km margin
+    dakhla-watch/data/sectors.geojson   12 sectors with their forecast and sea points
+    dakhla-watch/data/shore.geojson     shoreline, split into lagoon / Atlantic / island
+    dakhla-watch/data/bay.json          stats, hypsometry, crest profile of the peninsula
 
 Method: the bay is the part of the ocean polygon behind a closing line drawn
 from the tip of the peninsula to the El Argoub cape. The peninsula is the

@@ -26,4 +26,4 @@ toubkal/pipeline/.cache/
 morocco4x/pipeline/.cache/
 
 # Dakhla Watch DEM tiles, Overture extracts and climate series (re-downloaded by the pipeline)
-dakhla/pipeline/.cache/
+dakhla-watch/pipeline/.cache/

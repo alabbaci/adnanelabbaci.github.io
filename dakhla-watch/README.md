@@ -5,7 +5,7 @@ stands on and the bay behind it: wind, Atlantic swell, tide, heat, dust and
 rain watch, earthquakes and daily satellite imagery on one map.
 
 **▶ Dashboard: [`index.html`](index.html)** — served by GitHub Pages at
-`/dakhla/`.
+`/dakhla-watch/`.
 
 ![Dakhla Watch](../images/dakhla_watch.jpg)
 
@@ -15,6 +15,10 @@ The layout, the widgets and the look are those of
 live layers over a GPU-rendered map, a heads-up display, a click-through
 intel panel, a ticker. It is rebuilt here for a coastal city, as a static
 site with no server, no build step and no API keys.
+
+It sits beside the other Dakhla pages of this repository: the
+[3D heat map](../README.md), the [digital twin](../citytwin/README.md) and
+[One week in Dakhla](../dakhla/README.md).
 
 ## Why Dakhla
 
@@ -130,12 +134,12 @@ Météorologie and the port authority's notices to mariners.
 ## Rebuilding the static layers
 
 ```bash
-pip install -r dakhla/pipeline/requirements.txt
-cd dakhla/pipeline
+pip install -r dakhla-watch/pipeline/requirements.txt
+cd dakhla-watch/pipeline
 python 01_build_bay.py                 # coastline + DEM → watch area, sectors, shoreline, terrain
 python 02_fetch_overture_context.py    # Overture → places, roads, buildings, exposure, habitats, port and airport
 python 03_climate.py                   # Open-Meteo archives → wind rose, normals, threshold frequencies
-cd ../.. && python -m http.server      # then http://localhost:8000/dakhla/
+cd ../.. && python -m http.server      # then http://localhost:8000/dakhla-watch/
 ```
 
 `01` reads the Overture ocean polygons and three Copernicus tiles (~50 MB,

@@ -15,10 +15,10 @@
 > building heights with stated uncertainty and a heat-exposure index
 > ([viewer](citytwin/index.html)).
 
-> [🌊 Dakhla Watch](dakhla/README.md), a live dashboard for the city, its
+> [🌊 Dakhla Watch](dakhla-watch/README.md), a live dashboard for the city, its
 > peninsula and its bay: wind, Atlantic swell, tide, heat and dust watch,
 > earthquakes and daily satellite imagery, with the widgets and look of
-> Ourika Watch ([dashboard](dakhla/index.html)).
+> Ourika Watch ([dashboard](dakhla-watch/index.html)).
 
 > [♜ Morocco 4X](morocco4x/README.md), the whole country drawn as a
 > strategy-game map: hex terrain from satellite land cover and elevation,

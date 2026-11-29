@@ -4,14 +4,14 @@
 Pulls the human geography of Dakhla and its bay from Overture Maps
 (GeoParquet on AWS S3, anonymous access) and exports:
 
-    dakhla/data/places.geojson      town, villages, districts and named coast features
-    dakhla/data/pois.geojson        points of interest inside the watch area
-    dakhla/data/roads.geojson       roads and streets
-    dakhla/data/buildings.geojson   building footprints with a usable height
-    dakhla/data/exposure.geojson    buildings within SHORE_BUFFER_M of the shoreline
-    dakhla/data/habitats.geojson    beaches, wetlands and reefs
-    dakhla/data/infra.geojson       airport, port works, power and water
-    dakhla/data/context.json        counts and a name per sector
+    dakhla-watch/data/places.geojson      town, villages, districts and named coast features
+    dakhla-watch/data/pois.geojson        points of interest inside the watch area
+    dakhla-watch/data/roads.geojson       roads and streets
+    dakhla-watch/data/buildings.geojson   building footprints with a usable height
+    dakhla-watch/data/exposure.geojson    buildings within SHORE_BUFFER_M of the shoreline
+    dakhla-watch/data/habitats.geojson    beaches, wetlands and reefs
+    dakhla-watch/data/infra.geojson       airport, port works, power and water
+    dakhla-watch/data/context.json        counts and a name per sector
 
 Run 01_build_bay.py first: the watch area, sector and shoreline layers it
 writes are used here to clip and to measure exposure.

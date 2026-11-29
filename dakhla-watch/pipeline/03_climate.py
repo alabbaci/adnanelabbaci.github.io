@@ -8,7 +8,7 @@ Open-Meteo historical APIs (no key):
     sea       wave model off the Atlantic shore of the city, hourly
     air       CAMS global PM10 and dust at the city, hourly
 
-and writes dakhla/data/climate.json: monthly normals, a wind rose, and for
+and writes dakhla-watch/data/climate.json: monthly normals, a wind rose, and for
 each hazard the distribution of its daily maximum, so the page can say how
 many days a year any threshold is reached.
 

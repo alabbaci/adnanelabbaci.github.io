@@ -1,6 +1,6 @@
 /* Dakhla Watch — live city and bay dashboard (static, no build step, no API keys).
  *
- * Static layers come from dakhla/data/ (see dakhla/pipeline/). Live feeds are
+ * Static layers come from dakhla-watch/data/ (see dakhla-watch/pipeline/). Live feeds are
  * fetched straight from the browser: Open-Meteo (weather, marine and air
  * quality forecasts), USGS (earthquakes) and NASA GIBS (daily satellite tiles).
  */
