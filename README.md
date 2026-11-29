@@ -14,6 +14,11 @@
 > city: Overture footprints to a LoD1 model (CityJSON, 3D Tiles, OGC API),
 > building heights with stated uncertainty and a heat-exposure index
 > ([viewer](citytwin/index.html)).
+>
+> [🕌 Rabat free roam](rabat-roam/README.md), an open Rabat to fly over, walk and
+> drive through in the browser: 20,000 real footprints, the medina, the Kasbah
+> of the Udayas, the Hassan Tower and the Bouregreg, day and night
+> ([open it](rabat-roam/index.html)).
 
 > [🌊 One week in a city](cityweek/README.md), the Toubkal workflow moved to
 > cities: every building with its shadow, outdoor comfort, model weather,
