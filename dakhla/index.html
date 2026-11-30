@@ -100,6 +100,13 @@
 <div id="toast" role="status" aria-live="polite"></div>
 
 <noscript><p class="noscript">The twin needs JavaScript and WebGL to draw the city.</p></noscript>
+<script>
+  // If the program itself fails to load or start, say so instead of leaving the loading screen up.
+  addEventListener('error', function (e) {
+    var m = document.getElementById('loadmsg'), l = document.getElementById('loading');
+    if (m && l && !l.classList.contains('gone')) m.textContent = 'The twin could not start' + (e.message ? ': ' + e.message : '. A script did not load.');
+  }, true);
+</script>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>

@@ -7,6 +7,7 @@
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 
 :root {
+  color-scheme: dark;
   --deep: #061b24; --panel: rgba(8, 31, 41, .88); --panel-2: rgba(243, 236, 220, .06);
   --ink: #f3ecdc; --ink-2: #c5d0cc; --ink-3: #93a7a6; --line: rgba(243, 236, 220, .14);
   --lagoon: #3fd0bb; --ochre: #eaa63f; --coral: #ef6a4e; --sky: #7fc4ea;
