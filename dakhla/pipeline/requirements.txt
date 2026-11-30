@@ -1,0 +1,6 @@
+numpy>=2.0
+scipy>=1.13
+shapely>=2.0
+pyarrow>=16.0
+s3fs>=2024.6
+pillow>=10.0

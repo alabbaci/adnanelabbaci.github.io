@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dakhla city twin</title>
+<meta name="description" content="A browser-native 3D digital twin of Dakhla: traffic, air quality, weather and sea readings and community indicators on one view, each figure with its source.">
+<meta name="theme-color" content="#0a2732">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a2732'/%3E%3Cpath d='M7 25V15h4v10zM14 25V7h4v18zM21 25V12h4v13z' fill='%23f3ecdc'/%3E%3Cpath d='M14 25V7h4v18z' fill='%233fd0bb'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{"imports": {"three": "../vendor/three/three-0.170.0.module.min.js"}}
+</script>
+</head>
+<body>
+
+<div id="stage" role="img" aria-label="3D view of Dakhla on the Río de Oro peninsula, with moving traffic, the sun at its true position and the current weather"></div>
+<div id="labels" aria-hidden="true"></div>
+
+<div id="loading">
+  <div class="mark" aria-hidden="true"><i></i><i></i><i></i></div>
+  <p id="loadmsg">Building the city</p>
+</div>
+
+<header id="top">
+  <div class="brand">
+    <h1>Dakhla city twin</h1>
+    <p id="clockline"><b id="cTime">--:--</b> <span id="cDate"></span></p>
+  </div>
+  <div class="status">
+    <button id="statusBtn" class="pill" type="button" aria-describedby="statusHelp"><i class="dot" aria-hidden="true"></i><span id="statusTxt">Connecting</span></button>
+    <span id="statusHelp" class="vh">Shows whether the readings are live, a saved snapshot, or another moment you chose on the timeline.</span>
+    <button id="sourcesBtn" class="pill ghost" type="button">Sources</button>
+    <button id="aboutBtn" class="pill ghost" type="button">About</button>
+  </div>
+</header>
+
+<aside id="left" aria-label="Scene controls">
+  <button id="leftToggle" class="sheetbtn" type="button" aria-expanded="false" aria-controls="leftBody">Layers and views</button>
+  <div id="leftBody">
+    <section class="card" aria-labelledby="hLayers">
+      <h2 id="hLayers">Layers</h2>
+      <div id="layers" class="layers"></div>
+      <label class="range" for="exag"><span>Building height</span><output id="exagOut">×1.5</output>
+        <input id="exag" type="range" min="1" max="3" step="0.25" value="1.5">
+      </label>
+    </section>
+    <section class="card" aria-labelledby="hViews">
+      <h2 id="hViews">Views</h2>
+      <div id="views" class="chips"></div>
+      <button id="tourBtn" class="btn wide" type="button" aria-pressed="false">Play the tour</button>
+    </section>
+    <section class="card" id="inspector" aria-live="polite" aria-labelledby="hInspect">
+      <h2 id="hInspect">Selected</h2>
+      <div id="inspBody"><p class="hint">Click a building, street, grid cell or reading in the scene.</p></div>
+    </section>
+  </div>
+</aside>
+
+<aside id="right" aria-label="City readings">
+  <div id="tabs" class="tabs" role="tablist" aria-label="Themes"></div>
+  <div id="panels"></div>
+</aside>
+
+<footer id="timeline" aria-label="Time">
+  <button id="playBtn" class="round" type="button" aria-label="Play 48 hours" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="ic-play" d="M6 4l11 6-11 6z"/><path class="ic-pause" d="M5 4h4v12H5zM11 4h4v12h-4z"/></svg></button>
+  <div class="track">
+    <canvas id="tlCanvas" aria-hidden="true"></canvas>
+    <input id="tlRange" type="range" min="0" max="2880" step="5" value="1440" aria-label="Moment shown, from 24 hours ago to 24 hours ahead">
+    <div id="tlHead" aria-hidden="true"><b id="tlLabel"></b></div>
+  </div>
+  <button id="nowBtn" class="btn" type="button">Now</button>
+</footer>
+
+<dialog id="sourcesDlg" aria-labelledby="hSources">
+  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  <h2 id="hSources">Where every figure comes from</h2>
+  <p class="lede">Each number in the twin belongs to one of these sources. The tag says what kind of evidence it is: a census count, a model, a simulation, an assumption or something computed here.</p>
+  <div id="sourcesList"></div>
+</dialog>
+
+<dialog id="aboutDlg" aria-labelledby="hAbout">
+  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  <h2 id="hAbout">One picture of Dakhla</h2>
+  <div class="about">
+    <p>This is a digital twin of the city of Dakhla, on the Río de Oro peninsula between the Atlantic and Dakhla Bay. It puts traffic, air quality, weather and sea readings and community indicators on the same view, so leadership, planners and technical teams can discuss the same facts.</p>
+    <p>It runs in a web browser: nothing to install, no account, no training. Drag to turn the city, scroll to zoom, right-drag to move. The timeline at the bottom replays the last 24 hours and plays the next 24.</p>
+    <p>Every figure names its source and says whether it was counted, modelled, simulated or assumed. The page is a folder of static files: the geometry and the indicators are served from wherever you host it, and the only outside requests are the live weather, air and sea feeds. Your own sensors can be added in <code>data/sensors.json</code> without sending them anywhere.</p>
+    <h3>What is not real here</h3>
+    <ul>
+      <li>Traffic is a simulation on the real street network, sized from the 2024 census. Dakhla publishes no traffic counts.</li>
+      <li>Air quality and weather are model values for the grid cell that contains the city, not readings from instruments in the street.</li>
+      <li>Three buildings in four have no recorded height and are drawn at two storeys.</li>
+    </ul>
+    <p id="aboutMeta" class="hint"></p>
+  </div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<noscript><p class="noscript">The twin needs JavaScript and WebGL to draw the city.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

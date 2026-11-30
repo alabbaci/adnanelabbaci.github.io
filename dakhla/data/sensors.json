@@ -1,0 +1,14 @@
+{
+  "about": "Sensors you host yourself. Each entry is read by the visitor's browser straight from 'url' (which must allow cross-origin requests); 'path' is the dotted path to the number in the JSON answer. Nothing is sent anywhere else.",
+  "example": {
+    "id": "port-wind",
+    "name": "Port anemometer",
+    "lon": -15.9258,
+    "lat": 23.6822,
+    "unit": "km/h",
+    "url": "https://example.org/dakhla/port-wind.json",
+    "path": "latest.wind_kmh",
+    "source": "Your organisation, 10-minute mean"
+  },
+  "sensors": []
+}
