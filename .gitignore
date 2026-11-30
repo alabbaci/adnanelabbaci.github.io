@@ -30,3 +30,6 @@ morocco4x/pipeline/.cache/
 
 # City pages: Overture extracts and height tiles (re-downloaded by the pipeline)
 cityweek/pipeline/.cache/
+
+# Dakhla Watch DEM tiles, Overture extracts and climate series (re-downloaded by the pipeline)
+dakhla-watch/pipeline/.cache/

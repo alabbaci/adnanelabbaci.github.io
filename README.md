@@ -26,6 +26,11 @@
 > [Alexandria](alexandria/index.html) · [Rabat](rabat/index.html) ·
 > [Dakhla](dakhla/index.html)
 
+> [🪁 Dakhla Watch](dakhla-watch/README.md), a live dashboard for the city, its
+> peninsula and its bay: wind, Atlantic swell, tide, heat and dust watch,
+> earthquakes and daily satellite imagery, with the widgets and look of
+> Ourika Watch ([dashboard](dakhla-watch/index.html)).
+
 > [♜ Morocco 4X](morocco4x/README.md), the whole country drawn as a
 > strategy-game map: hex terrain from satellite land cover and elevation,
 > 166 cities, national yields, 20 data lenses and 134 resources, all from
