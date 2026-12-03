@@ -1,3 +1,5 @@
+**▶ All projects on one page: [`projects/index.html`](projects/index.html)**
+
 > **Also in this repo:** [⚡ Morocco Energy Forecasts](energy/README.md), a
 > zero-cost daily forecasting platform for electricity load, solar PV and
 > weather in Morocco ([dashboard](energy/index.html)).

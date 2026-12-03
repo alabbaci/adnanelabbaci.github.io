@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adnane Labbaci · Maps and forecasts from public data</title>
+<meta name="description" content="Twelve browser pages on Dakhla, Rabat, the High Atlas, Morocco, Alexandria and Africa: 3D city scenes, live watch dashboards, daily forecasts and a strategy-game map, all built from public data.">
+<meta name="theme-color" content="#1e2124">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%232b5945' d='M12 3l9 6-9 6-9-6z'/%3E%3Cpath fill='%232b5945' d='M5.2 12.6L12 17.1l6.8-4.5L21 14l-9 6-9-6z'/%3E%3C/svg%3E">
+<link rel="preload" href="../vendor/fonts/inter/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 16 16"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5"/></symbol>
+  <symbol id="mark" viewBox="0 0 24 24"><path d="M12 3l9 6-9 6-9-6z"/><path d="M5.2 12.6 12 17.1l6.8-4.5L21 14l-9 6-9-6z"/></symbol>
+</svg>
+
+<a class="skip" href="#index">Skip to the index</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Adnane Labbaci, top of page">
+      <svg aria-hidden="true"><use href="#mark"/></svg>
+      <span>Adnane Labbaci</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#index">Index</a>
+      <a href="#views">Views</a>
+      <a href="#method">Method</a>
+    </nav>
+    <a class="btn btn-sm btn-outlined-dark" href="https://github.com/alabbaci/adnanelabbaci.github.io">GitHub</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <img class="hero-art" src="img/hero.jpg" alt="" width="2400" height="1200">
+    <div class="wrap">
+      <h1>Maps and forecasts of Morocco, built from public data.</h1>
+      <p class="hero-lede">Twelve pages that run in the browser: 3D city scenes, live watch
+      dashboards, daily forecasts and a strategy-game map. Most cover Morocco. One plays a
+      week in Alexandria and one follows the weather across Africa.</p>
+      <div class="hero-actions">
+        <a class="btn btn-on-dark" href="#index">Browse the index <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="btn btn-outlined-dark" href="#method">How they are built</a>
+      </div>
+      <dl class="hero-meta caption-mono">
+        <div><dt>Index</dt><dd><b>12 pages, 5 areas</b></dd></div>
+        <div><dt>Data</dt><dd><b>Overture Maps, OpenStreetMap, Open-Meteo, GloFAS, Copernicus, ECMWF</b></dd></div>
+        <div><dt>Hosting</dt><dd><b>Static files on GitHub Pages</b></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="index" aria-labelledby="index-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker caption-uc">/0.1 &nbsp; Index</p>
+        <h2 id="index-h">Every page, by place</h2>
+        <p class="count" id="count" aria-live="polite">12 pages</p>
+      </div>
+
+      <div class="filters" id="filters" role="group" aria-label="Filter by place" hidden>
+        <button class="pill" type="button" data-place="all" aria-pressed="true">All</button>
+        <button class="pill" type="button" data-place="dakhla" aria-pressed="false">Dakhla</button>
+        <button class="pill" type="button" data-place="rabat" aria-pressed="false">Rabat</button>
+        <button class="pill" type="button" data-place="atlas" aria-pressed="false">High Atlas</button>
+        <button class="pill" type="button" data-place="morocco" aria-pressed="false">Morocco</button>
+        <button class="pill" type="button" data-place="beyond" aria-pressed="false">Beyond Morocco</button>
+      </div>
+
+      <ol class="index" id="rows">
+        <li class="row" data-place="dakhla"><a href="../index.html">
+          <span class="row-cat caption-uc"><i class="dot"></i>3D analysis</span>
+          <span class="row-main">
+            <span class="row-title">Dakhla 3D heat traps and pedestrian exposure <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
+            <span class="row-desc">3D building geometry, a density-based heat proxy, the walkable street network and a population estimate in one scene, to show where people on foot meet the densest blocks.</span>
+          </span>
+          <span class="row-tag"><span class="tag caption-uc">Dakhla</span></span>
+          <span class="row-idx">/0.1</span>
+        </a></li>
+        <li class="row" data-place="dakhla"><a href="../citytwin/index.html">
+          <span class="row-cat caption-uc"><i class="dot"></i>Digital twin</span>
+          <span class="row-main">
+            <span class="row-title">citytwin · Dakhla <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
+            <span class="row-desc">An auditable city model: open building footprints to LoD1, building heights with stated uncertainty and a heat-exposure index, published as CityJSON, 3D Tiles and an OGC API.</span>
+          </span>
+          <span class="row-tag"><span class="tag caption-uc">Dakhla</span></span>
+          <span class="row-idx">/0.2</span>
+        </a></li>
+        <li class="row" data-place="dakhla"><a href="../dakhla/index.html">
+          <span class="row-cat caption-uc"><i class="dot"></i>3D scene</span>
+          <span class="row-main">
+            <span class="row-title">One week in Dakhla <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
+            <span class="row-desc">The city and its bay played hour by hour: 3,639 buildings with their shadows, outdoor comfort at 8 places, model weather at 9 points and the swell at sea.</span>
+          </span>
+          <span class="row-tag"><span class="tag caption-uc">Dakhla</span></span>
+          <span class="row-idx">/0.3</span>
+        </a></li>
+        <li class="row" data-place="dakhla"><a href="../dakhla-watch/index.html">
+          <span class="row-cat caption-uc"><i class="dot"></i>Live watch</span>
+          <span class="row-main">
+            <span class="row-title">Dakhla Watch <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
+            <span class="row-desc">Wind, Atlantic swell, tide, heat, dust and rain watch, earthquakes and daily satellite imagery for the city, its peninsula and its bay, on one map.</span>
+          </span>
+          <span class="row-tag"><span class="tag caption-uc">Dakhla</span></span>
+          <span class="row-idx">/0.4</span>
+        </a></li>
+        <li class="row" data-place="rabat"><a href="../rabat-roam/index.html">
+          <span class="row-cat caption-uc"><i class="dot"></i>3D scene</span>
+          <span class="row-main">
+            <span class="row-title">Rabat free roam <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
+            <span class="row-desc">Fly over Rabat, walk its streets and drive through it: 20,000 real footprints, the medina, the Kasbah of the Udayas, the Hassan Tower and the Bouregreg, by day and by night.</span>
+          </span>
+          <span class="row-tag"><span class="tag caption-uc">Rabat</span></span>
+          <span class="row-idx">/0.5</span>
+        </a></li>
+        <li class="row" data-place="rabat"><a href="../rabat/index.html">
+          <span class="row-cat caption-uc"><i class="dot"></i>3D scene</span>
+          <span class="row-main">
+            <span class="row-title">One week in Rabat <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
+            <span class="row-desc">Rabat and Salé hour by hour: 93,945 buildings with their shadows, outdoor comfort at 12 places, model weather, the swell at sea and the air.</span>
+          </span>
+          <span class="row-tag"><span class="tag caption-uc">Rabat</span></span>
+          <span class="row-idx">/0.6</span>
+        </a></li>
+        <li class="row" data-place="atlas"><a href="../toubkal/index.html">
+          <span class="row-cat caption-uc"><i class="dot"></i>3D scene</span>
+          <span class="row-main">
+            <span class="row-title">One week in Toubkal National Park <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
+            <span class="row-desc">The park played hour by hour: walking conditions at 12 places, model weather at 14 points, river flow at 4, snow on the ground, and the sun from its true position.</span>
+          </span>
+          <span class="row-tag"><span class="tag caption-uc">High Atlas</span></span>
+          <span class="row-idx">/0.7</span>
+        </a></li>
+        <li class="row" data-place="atlas"><a href="../ourika/index.html">
+          <span class="row-cat caption-uc"><i class="dot"></i>Live watch</span>
+          <span class="row-main">
+            <span class="row-title">Ourika Watch <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
+            <span class="row-desc">Flash-flood watch, rain and snow forecasts, river discharge, earthquakes and daily satellite imagery for one watershed, on a 3D terrain map.</span>
+          </span>
+          <span class="row-tag"><span class="tag caption-uc">High Atlas</span></span>
+          <span class="row-idx">/0.8</span>
+        </a></li>
+        <li class="row" data-place="morocco"><a href="../energy/index.html">
+          <span class="row-cat caption-uc"><i class="dot"></i>Forecast</span>
+          <span class="row-main">
+            <span class="row-title">Morocco Energy Forecasts <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
+            <span class="row-desc">Day-ahead electricity demand, solar PV, wind output and weather for the 12 regions, refreshed every morning by GitHub Actions.</span>
+          </span>
+          <span class="row-tag"><span class="tag caption-uc">Morocco</span></span>
+          <span class="row-idx">/0.9</span>
+        </a></li>
+        <li class="row" data-place="morocco"><a href="../morocco4x/index.html">
+          <span class="row-cat caption-uc"><i class="dot"></i>Strategy map</span>
+          <span class="row-main">
+            <span class="row-title">Morocco 4X <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
+            <span class="row-desc">The country drawn as a strategy-game board: hex terrain from satellite land cover and elevation, 166 cities, national yields, 20 data lenses and 134 resources.</span>
+          </span>
+          <span class="row-tag"><span class="tag caption-uc">Morocco</span></span>
+          <span class="row-idx">/1.0</span>
+        </a></li>
+        <li class="row" data-place="beyond"><a href="../alexandria/index.html">
+          <span class="row-cat caption-uc"><i class="dot"></i>3D scene</span>
+          <span class="row-main">
+            <span class="row-title">One week in Alexandria <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
+            <span class="row-desc">104,829 buildings with their shadows, outdoor comfort at 12 places, model weather, the swell at sea and the air, hour by hour.</span>
+          </span>
+          <span class="row-tag"><span class="tag caption-uc">Egypt</span></span>
+          <span class="row-idx">/1.1</span>
+        </a></li>
+        <li class="row" data-place="beyond"><a href="../weather/index.html">
+          <span class="row-cat caption-uc"><i class="dot"></i>Forecast</span>
+          <span class="row-main">
+            <span class="row-title">Africa Weather Explorer <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
+            <span class="row-desc">Animated forecast scenes for the continent's notable weather: heat, rain, wind and dust, picked from ECMWF open data and checked twice a day.</span>
+          </span>
+          <span class="row-tag"><span class="tag caption-uc">Africa</span></span>
+          <span class="row-idx">/1.2</span>
+        </a></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band-dark" aria-label="Places covered">
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Dakhla / Rabat / Toubkal / Ourika / Alexandria /</span>
+        <span>Dakhla / Rabat / Toubkal / Ourika / Alexandria /</span>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="mark-card">
+        <span class="label caption-mono">Coverage: 5 areas</span>
+        <p>A desert peninsula, a capital, two High Atlas valleys, a Mediterranean port and a continent's weather, each drawn from data anyone can download.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="views" aria-labelledby="views-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker caption-uc">/0.2 &nbsp; Views</p>
+        <h2 id="views-h">Six to open first</h2>
+      </div>
+      <div class="cards">
+        <a class="card" href="../toubkal/index.html">
+          <img src="img/toubkal.jpg" alt="3D terrain of Toubkal National Park with place cards and weather charts" width="1200" height="750" loading="lazy">
+          <span class="caption-uc"><i class="dot"></i>3D scene · High Atlas</span>
+          <h3>One week in Toubkal National Park</h3>
+          <p>Walking conditions, weather, river flow and the sun over the park, hour by hour.</p>
+          <span class="more">Open <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a>
+        <a class="card" href="../dakhla-watch/index.html">
+          <img src="img/dakhla-watch.jpg" alt="Dakhla Watch dashboard: the bay with wind arrows and sector readings" width="1200" height="750" loading="lazy">
+          <span class="caption-uc"><i class="dot"></i>Live watch · Dakhla</span>
+          <h3>Dakhla Watch</h3>
+          <p>Wind, swell, tide, heat and dust for the city and the bay behind it.</p>
+          <span class="more">Open <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a>
+        <a class="card" href="../rabat-roam/index.html">
+          <img src="img/rabat-roam.jpg" alt="Rabat seen from above the Bouregreg river in the free-roam scene" width="1200" height="750" loading="lazy">
+          <span class="caption-uc"><i class="dot"></i>3D scene · Rabat</span>
+          <h3>Rabat free roam</h3>
+          <p>An open Rabat to fly over, walk and drive through, by day and by night.</p>
+          <span class="more">Open <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a>
+        <a class="card" href="../morocco4x/index.html">
+          <img src="img/morocco4x.jpg" alt="Morocco drawn as a hex strategy map with city banners and national yields" width="1200" height="750" loading="lazy">
+          <span class="caption-uc"><i class="dot"></i>Strategy map · Morocco</span>
+          <h3>Morocco 4X</h3>
+          <p>The whole country as a strategy-game board, with every hex and number from a public source.</p>
+          <span class="more">Open <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a>
+        <a class="card" href="../energy/index.html">
+          <img src="img/energy.jpg" alt="Morocco Energy Forecasts dashboard with a regional demand map and an hourly load chart" width="1200" height="750" loading="lazy">
+          <span class="caption-uc"><i class="dot"></i>Forecast · Morocco</span>
+          <h3>Morocco Energy Forecasts</h3>
+          <p>Day-ahead demand, solar PV, wind and weather for the 12 regions, refreshed each morning.</p>
+          <span class="more">Open <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a>
+        <a class="card" href="../alexandria/index.html">
+          <img src="img/alexandria.jpg" alt="One week in Alexandria dashboard over a 3D model of the city" width="1200" height="750" loading="lazy">
+          <span class="caption-uc"><i class="dot"></i>3D scene · Egypt</span>
+          <h3>One week in Alexandria</h3>
+          <p>104,829 buildings and their shadows, with comfort, weather, swell and air, hour by hour.</p>
+          <span class="more">Open <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft" id="method" aria-labelledby="method-h">
+    <div class="wrap method">
+      <div>
+        <p class="kicker caption-uc">/0.3 &nbsp; Method</p>
+        <h2 id="method-h">How they are built</h2>
+        <p class="manifesto">Each page starts from a dataset anyone can download and ends as
+        static files. The steps in between are kept in the repository.</p>
+      </div>
+      <ol class="principles">
+        <li><div><strong>Public sources</strong><span>Overture Maps and OpenStreetMap for buildings and streets, Open-Meteo and ECMWF for weather, GloFAS for river flow, Copernicus for terrain, census totals for population.</span></div><i>01</i></li>
+        <li><div><strong>The pipeline is in the repository</strong><span>Each project keeps the scripts that produced its data alongside the page, with a README that says how to run them.</span></div><i>02</i></li>
+        <li><div><strong>No server</strong><span>The site is static files on GitHub Pages. Scheduled GitHub Actions refresh the forecasts, and the watch dashboards read their live feeds in the browser.</span></div><i>03</i></li>
+        <li><div><strong>Modelled values are labelled</strong><span>A density-based heat proxy is not a measured temperature, and a reference load is not a metered one. The pages say which is which.</span></div><i>04</i></li>
+        <li><div><strong>Adapted work is credited</strong><span>Several projects follow open-source originals. Each README names the project it builds on and what changed.</span></div><i>05</i></li>
+      </ol>
+    </div>
+  </section>
+
+  <nav class="split" aria-label="Next steps">
+    <a class="light" href="https://github.com/alabbaci/adnanelabbaci.github.io">Read the source <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+    <a class="dark" href="../index.html">Open the Dakhla heat map <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </nav>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-cols caption-mono">
+      <div>
+        <h3>Dakhla</h3>
+        <ul>
+          <li><a href="../index.html">3D heat traps</a></li>
+          <li><a href="../citytwin/index.html">citytwin</a></li>
+          <li><a href="../dakhla/index.html">One week in Dakhla</a></li>
+          <li><a href="../dakhla-watch/index.html">Dakhla Watch</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Rabat and the High Atlas</h3>
+        <ul>
+          <li><a href="../rabat-roam/index.html">Rabat free roam</a></li>
+          <li><a href="../rabat/index.html">One week in Rabat</a></li>
+          <li><a href="../toubkal/index.html">One week in Toubkal</a></li>
+          <li><a href="../ourika/index.html">Ourika Watch</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Morocco and beyond</h3>
+        <ul>
+          <li><a href="../energy/index.html">Energy forecasts</a></li>
+          <li><a href="../morocco4x/index.html">Morocco 4X</a></li>
+          <li><a href="../alexandria/index.html">One week in Alexandria</a></li>
+          <li><a href="../weather/index.html">Africa Weather Explorer</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Source</h3>
+        <a class="github-pill" href="https://github.com/alabbaci/adnanelabbaci.github.io">GitHub <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-base caption-mono">
+      <svg aria-hidden="true"><use href="#mark"/></svg>
+      <span>Adnane Labbaci · Code under the MIT licence · Data © its sources, credited on each page</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var filters = document.getElementById('filters');
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#rows .row'));
+  var count = document.getElementById('count');
+  filters.hidden = false;
+  filters.addEventListener('click', function (ev) {
+    var pill = ev.target.closest('.pill');
+    if (!pill) return;
+    var place = pill.dataset.place, shown = 0;
+    filters.querySelectorAll('.pill').forEach(function (p) {
+      p.setAttribute('aria-pressed', String(p === pill));
+    });
+    rows.forEach(function (row) {
+      row.hidden = place !== 'all' && row.dataset.place !== place;
+      if (!row.hidden) shown++;
+    });
+    count.textContent = place === 'all'
+      ? rows.length + ' pages'
+      : shown + ' of ' + rows.length + ' pages';
+  });
+})();
+</script>
+</body>
+</html>

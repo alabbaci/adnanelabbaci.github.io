@@ -12,6 +12,7 @@ on:
       - 'toubkal/**'
       - 'morocco4x/**'
       - 'dakhla-watch/**'
+      - 'projects/**'
       - 'vendor/**'
       - '.github/workflows/africa-weather.yml'
 permissions:
@@ -68,6 +69,8 @@ jobs:
           test -f _public/morocco4x/data/world.json
           test -f _public/dakhla-watch/index.html
           test -f _public/dakhla-watch/data/sectors.geojson
+          test -f _public/projects/index.html
+          test -f _public/vendor/fonts/inter/inter-latin-opsz-normal.woff2
           test -f _public/vendor/three/three-0.170.0.module.min.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
