@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#06090a">
+<title>Kenitra Flood Simulator · Oued Sebou on GEM-15 at 15 m</title>
+<meta name="description" content="An interactive flood simulator for Kenitra, Morocco. The Oued Sebou is filled into Google's GEM-15 terrain at 15 m with the bank rule described for MRRpy, and a flood is routed live in the browser with the same local-inertial scheme as MRRpy's 2D solver.">
+<link rel="stylesheet" href="../vendor/maplibre-gl-5.6.2.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map" aria-label="Map of Kenitra and the lower Sebou"></div>
+
+<header class="topbar">
+  <a class="brand" href="./" aria-label="Kenitra Flood Simulator">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 20c3-6 6-6 9 0s6 6 9 0 5-6 8-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M3 26c3-4 6-4 9 0s6 4 9 0 5-4 8-1" fill="none" stroke="var(--water)" stroke-width="2" stroke-linecap="round"/><path d="M9 12l5-7 4 5 3-3 4 5" fill="none" stroke="var(--ink-3)" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    <span><b>KENITRA FLOOD SIMULATOR</b><i>Oued Sebou · GEM-15 terrain · MRRpy scheme</i></span>
+  </a>
+  <div class="status" role="status">
+    <span class="kv"><i>FLOOD CLOCK</i><b id="clock">T+00:00</b></span>
+    <span class="kv"><i>INFLOW</i><b id="st-q">–</b></span>
+    <span class="kv hide-s"><i>SEA</i><b id="st-sea">–</b></span>
+    <span class="kv hide-s"><i>SPEED</i><b id="st-speed">–</b></span>
+    <span class="kv hide-s" id="st-engine-wrap" title="Solver and grid"><i>ENGINE</i><b id="st-engine">–</b></span>
+    <button id="btn-about" class="ghost">? Method</button>
+  </div>
+</header>
+
+<button id="btn-scenario" class="drawer-btn left" aria-controls="scenario">Scenario</button>
+<button id="btn-results" class="drawer-btn right" aria-controls="results">Results</button>
+
+<aside id="scenario" class="panel left" aria-label="Flood scenario">
+  <h2>Scenario</h2>
+  <div class="presets" id="presets" role="group" aria-label="Scenario presets"></div>
+  <p class="note" id="preset-note"></p>
+
+  <h2>River inflow <span>Oued Sebou, north edge</span></h2>
+  <label class="ctl"><span>Peak flow</span><output id="o-peak"></output><input id="i-peak" type="range" min="300" max="8000" step="50"></label>
+  <label class="ctl"><span>Flow before and after</span><output id="o-base"></output><input id="i-base" type="range" min="50" max="2000" step="10"></label>
+  <label class="ctl"><span>Rise</span><output id="o-rise"></output><input id="i-rise" type="range" min="1" max="72" step="1"></label>
+  <label class="ctl"><span>Peak lasts</span><output id="o-hold"></output><input id="i-hold" type="range" min="0" max="120" step="1"></label>
+  <label class="ctl"><span>Fall</span><output id="o-fall"></output><input id="i-fall" type="range" min="1" max="96" step="1"></label>
+  <div class="chart" id="chart-hydro-wrap"><canvas id="chart-hydro" height="92" tabindex="0" aria-label="Flow of the Sebou over the scenario: entering at the north edge, and passing the Oulad Berjal bridge"></canvas>
+    <div class="keys"><span><i style="--c:var(--s1)"></i>In at the north edge</span><span><i style="--c:var(--s2)"></i>Passing the Oulad Berjal bridge</span></div></div>
+
+  <h2>Sea at Mehdia</h2>
+  <label class="ctl"><span>Mean level</span><output id="o-sea"></output><input id="i-sea" type="range" min="-1" max="3" step="0.05"></label>
+  <label class="ctl"><span>Tide range</span><output id="o-tide"></output><input id="i-tide" type="range" min="0" max="3.4" step="0.1"></label>
+
+  <h2>Rain on the city and plain</h2>
+  <label class="ctl"><span>Intensity</span><output id="o-rain"></output><input id="i-rain" type="range" min="0" max="80" step="1"></label>
+  <label class="ctl"><span>Lasts</span><output id="o-rainh"></output><input id="i-rainh" type="range" min="1" max="24" step="1"></label>
+
+  <h2>Model</h2>
+  <div class="row"><span>Terrain</span>
+    <div class="seg" id="seg-dem" role="group" aria-label="Terrain model">
+      <button data-v="gem15" class="on" title="Google GEM-15, rivers filled with the bank rule">GEM-15</button>
+      <button data-v="glo30" title="Copernicus GLO-30, as a comparison">Copernicus 30 m</button>
+    </div>
+  </div>
+  <div class="row"><span>Grid</span>
+    <div class="seg" id="seg-res" role="group" aria-label="Grid size">
+      <button data-v="60" title="Fastest">60 m</button>
+      <button data-v="30" class="on">30 m</button>
+      <button data-v="15" title="GEM-15 as it is. Needs a strong graphics card.">15 m</button>
+    </div>
+  </div>
+  <label class="ctl"><span>Channel depth below low water</span><output id="o-depth"></output><input id="i-depth" type="range" min="0" max="14" step="0.5"></label>
+  <p class="note">GEM-15 sees the water surface, not the river bed. Depth 0 keeps the filled surface as the bed. A change here restarts the run.</p>
+</aside>
+
+<aside id="results" class="panel right" aria-label="Results">
+  <section class="card" id="card-run">
+    <div class="runbar">
+      <button id="btn-run" class="primary" aria-pressed="false">▶ Run flood</button>
+      <button id="btn-reset" class="ghost" title="Back to the start of the scenario">↺ Reset</button>
+      <div class="seg small" id="seg-speed" role="group" aria-label="Simulation speed">
+        <button data-v="600" title="10 minutes of flood per second">×600</button>
+        <button data-v="3600" title="1 hour of flood per second">×3 600</button>
+        <button data-v="0" class="on" title="As fast as this device allows">Max</button>
+      </div>
+    </div>
+    <div class="progress" id="progress" role="progressbar" aria-label="Scenario progress" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+    <p class="note" id="run-note">Pick a scenario, then run it. Everything can be changed while it runs.</p>
+  </section>
+
+  <section class="card">
+    <h3>Flood now <small id="now-time"></small></h3>
+    <div class="tiles">
+      <div class="tile"><b id="t-area">0</b><span>km² of land under water</span></div>
+      <div class="tile"><b id="t-bld">0</b><span>buildings in 30 cm or more</span></div>
+      <div class="tile"><b id="t-vol">0</b><span>million m³ on the land</span></div>
+      <div class="tile"><b id="t-deep">0</b><span>m, deepest flood on land</span></div>
+    </div>
+    <div class="sub" id="t-ever"></div>
+    <div class="chart"><canvas id="chart-area" height="96" tabindex="0" aria-label="Flooded land over time"></canvas></div>
+  </section>
+
+  <section class="card" id="card-probe" hidden></section>
+
+  <section class="card">
+    <h3>River level <small>m above mean sea level</small></h3>
+    <div id="gauges" class="gauges"></div>
+    <div class="sub">Flow passing the Oulad Berjal bridge: <b id="bridge-q">–</b></div>
+  </section>
+</aside>
+
+<div class="dock" id="dock">
+  <div class="seg" id="seg-mode" role="group" aria-label="What the map shows">
+    <button data-v="0" class="on">Depth now</button>
+    <button data-v="1">Deepest so far</button>
+    <button data-v="2">Hazard</button>
+    <button data-v="3">Speed</button>
+    <button data-v="4">Arrival</button>
+  </div>
+  <div class="legend" id="legend"></div>
+  <div class="seg" id="seg-base" role="group" aria-label="Background map">
+    <button data-v="terrain" class="on" title="The GEM-15 terrain the model runs on">Terrain</button>
+    <button data-v="sat">Satellite</button>
+    <button data-v="dark">Streets</button>
+  </div>
+  <label class="check"><input type="checkbox" id="c-places" checked> Places</label>
+</div>
+
+<div id="tip" class="tip" hidden></div>
+
+<dialog id="about" class="about">
+  <form method="dialog"><button class="ghost close" aria-label="Close">✕</button></form>
+  <h1>How this simulator works</h1>
+  <p class="lead">A flood on the Oued Sebou, routed live in your browser over Google's GEM-15 terrain, following the recipe published for <a href="https://github.com/SauravBhattarai19/MRRpy" target="_blank" rel="noopener">MRRpy</a>'s 15 m flood maps.</p>
+
+  <h2>1 · The ground: GEM-15 at 15 m, with the river filled back in</h2>
+  <p>GEM-15 is a near-global terrain model at 15 m from sub-metre stereo satellite images. Under water it has no data, so the Sebou, the canals of the Gharb and the merjas are holes. They are filled using only GEM-15's own banks. The rule is written here from its description by MRRpy's author, whose own code for it is not yet released:</p>
+  <ol>
+    <li>fit the largest circle at each place in the river;</li>
+    <li>water cannot stand above the lowest bank that circle touches;</li>
+    <li>and it must run downhill, all the way to the sea.</li>
+  </ol>
+  <p id="about-fill"></p>
+  <div class="chart wide">
+    <div class="chart-head"><b>Water surface of the Sebou, mouth to the north edge of the model</b>
+      <span class="keys"><i style="--c:var(--s1)"></i>Filled from GEM-15 banks <i style="--c:var(--s2)"></i>Median of the banks touched <i style="--c:var(--s3)"></i>Copernicus GLO-30</span></div>
+    <canvas id="chart-profile" height="190" tabindex="0" aria-label="Long profile of the Sebou water surface"></canvas>
+  </div>
+  <details><summary>Table view</summary><div id="profile-table" class="tablewrap"></div></details>
+
+  <h2>2 · The flow: the scheme of MRRpy's 2D flood solver</h2>
+  <p>Water moves with the local-inertial shallow-water equations (Bates et al., 2010), cell by cell, with the choices MRRpy makes: plain face flux, a time step of half the wave-speed limit, a Froude cap, and no cell giving more water than it holds. The solver runs on your graphics card when the browser allows it. Its plain JavaScript twin was run against MRRpy's own <code>Flood2D</code> on a piece of this terrain:</p>
+  <p id="about-check" class="callout"></p>
+
+  <h2>3 · The flood: what you set</h2>
+  <ul>
+    <li><b>River inflow</b> enters where the Sebou crosses the north edge of the model and has <span id="about-km"></span> km of meanders to travel to the sea.</li>
+    <li><b>Sea</b>: a water level held at the mouth. The spring tide range at Mehdia reaches 3.4 m over 12 h 25 min.</li>
+    <li><b>Rain</b> falls everywhere at the rate you set; nothing soaks in.</li>
+    <li><b>Channel depth</b>: the satellite sees the water surface, never the bed, so how much water the Sebou carries below that surface has to be assumed. This is the setting the result depends on most.</li>
+  </ul>
+  <p>The February 2010 flood peaked at 3,500 m³/s at the Oulad Berjal bridge (Lebunetel, Farnole &amp; Lazrak, 2014). That study found no flooding from the mouth to the port, first overflows on the right bank beside the bridge, then water spreading into the low ground behind it. Its hazard classes are the ones used here: low under 0.5 m and 0.5 m/s, high above 1 m or 1 m/s.</p>
+
+  <h2>What this is not</h2>
+  <ul>
+    <li>Not a forecast and not a regulatory flood map. Nothing here has been checked against a surveyed flood extent.</li>
+    <li>No river bed survey, no dikes or culverts other than what 15 m terrain shows, no drains, no infiltration, no dam operation upstream.</li>
+    <li>Buildings are counted when the 15 m cell they stand in holds 30 cm of water; the model does not know floor levels.</li>
+  </ul>
+
+  <h2>Sources</h2>
+  <ul class="sources" id="about-sources"></ul>
+</dialog>
+
+<script src="../vendor/maplibre-gl-5.6.2.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
