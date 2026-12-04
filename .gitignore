@@ -33,3 +33,6 @@ cityweek/pipeline/.cache/
 
 # Dakhla Watch DEM tiles, Overture extracts and climate series (re-downloaded by the pipeline)
 dakhla-watch/pipeline/.cache/
+
+# Kenitra flood simulator: GEM-15, GLO-30, WorldCover and Overture downloads (re-downloaded by the pipeline)
+kenitra-flood/pipeline/.cache/

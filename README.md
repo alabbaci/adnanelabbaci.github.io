@@ -36,6 +36,11 @@
 > 166 cities, national yields, 20 data lenses and 134 resources, all from
 > public data ([map](morocco4x/index.html)).
 
+> [🌊 Kenitra Flood Simulator](kenitra-flood/README.md), a flood on the Oued
+> Sebou routed live in the browser: Google's GEM-15 terrain at 15 m with the
+> river filled back in from its own banks, and the flow scheme of MRRpy's 2D
+> solver on the graphics card ([simulator](kenitra-flood/index.html)).
+
 # 3D Heat Traps & Pedestrian Exposure in Dakhla
 
 A spatial analysis pipeline that maps Dakhla's 3D urban geometry to find

@@ -1,0 +1,24 @@
+{
+ "case": {
+  "cells": 115600,
+  "cell_m": 15.0,
+  "inflow_m3s": 3500.0,
+  "hours": 3.0,
+  "channel_depth_m": 4.0
+ },
+ "mrrpy_version": "1.0.0",
+ "steps": {
+  "mrrpy": 12620,
+  "simcore": 12620
+ },
+ "max_depth_difference_m": 4.1744385725905886e-14,
+ "mean_depth_difference_wet_m": 2.4469420874637975e-15,
+ "flooded_cells": {
+  "mrrpy": 49886,
+  "simcore": 49886
+ },
+ "mass_error": {
+  "mrrpy": -2.0696057213677177e-15,
+  "simcore": -3.94210613593851e-16
+ }
+}
