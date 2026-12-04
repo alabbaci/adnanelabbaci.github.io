@@ -206,11 +206,13 @@ function frame(now) {
   if (state.running) {
     const t0 = performance.now(), s0 = sim.t;
     const cap = V.speed ? sim.t + (V.speed * dtFrame) / 1000 : Infinity;
-    const n = sim.advance(Math.min(state.end, cap), forceAt, Math.max(1, Math.round(state.stepsPerFrame)));
+    // never more than half an hour of flood between two looks at the deepest water (it sets the time step)
+    const most = Math.max(1, Math.min(Math.round(state.stepsPerFrame), Math.floor(1800 / sim.timeStep())));
+    const n = sim.advance(Math.min(state.end, cap), forceAt, most);
     state.lastStats = sim.stats();                // one small read-back: also waits for the GPU
     const ms = performance.now() - t0;
     // keep each frame near 24 ms of solver work
-    if (n >= Math.round(state.stepsPerFrame)) state.stepsPerFrame = Math.min(4000, Math.max(1, state.stepsPerFrame * Math.min(1.5, Math.max(0.5, 24 / Math.max(ms, 1)))));
+    if (n >= most) state.stepsPerFrame = Math.min(4000, Math.max(1, state.stepsPerFrame * Math.min(1.5, Math.max(0.5, 24 / Math.max(ms, 1)))));
     rateSim += sim.t - s0;
     if (now - rateT > 500) { state.simRate = rateSim / ((now - rateT) / 1000); rateT = now; rateSim = 0; }
     record();

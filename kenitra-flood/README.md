@@ -51,9 +51,10 @@ Runs at 60 m with a 6 m channel (the default), using the same kernels as MRRpy:
 | 1,500 m³/s for a day | 1,030 m³/s | 2.1 m | 12.8 km² | 220 |
 | 3,500 m³/s for a day | 1,340 m³/s | 2.8 m | 53.8 km² | 980 |
 
-The same 3,500 m³/s flood on the 30 m grid, 24 hours in: 1,350 m³/s at the
-bridge against 1,260 at 60 m, 28 km² under water against 31, the bridge level
-2.5 m against 2.6. The grid moves the numbers by about a tenth.
+The grid matters. The same 3,500 m³/s flood on the 30 m grid, 42 hours in:
+40 km² under water against 46 at 60 m, 745 buildings against 980, 2.6 m at the
+bridge against 2.75 m, 1,380 m³/s passing it against 1,340. The coarser grid
+floods more land. The 15 m grid was not run to the end for this note.
 
 In both runs the river holds its low flow of 300 m³/s, the first water leaves
 the channel in the Gharb plain near the north edge, and near Kenitra it goes

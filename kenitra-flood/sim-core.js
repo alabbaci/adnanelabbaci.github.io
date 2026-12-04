@@ -247,14 +247,17 @@ export class FloodCPU {
   /** One step.  force: {q: inflow [m³/s], sea: level [m], rain: [m/s]}. */
   step(dt, force) {
     const { nx, ny, N, dx, z, n, h, qE, qS, qEn, qSn, qOut, f, sea, hDry, frMax, frHmin } = this;
-    // 1. face fluxes
+    // 1. face fluxes (a face between two dry cells carries nothing: skip the arithmetic;
+    //    half the dry depth keeps the skip clear of rounding in _face)
+    const skip = 0.5 * hDry;
     for (let r = 0; r < ny; r++) {
       for (let c = 0, i = r * nx; c < nx; c++, i++) {
+        const dry = h[i] <= skip;
         let q = 0;
-        if (c < nx - 1 && !(sea[i] && sea[i + 1])) q = this._face(i, i + 1, qE[i], dt);
+        if (c < nx - 1 && !(dry && h[i + 1] <= skip) && !(sea[i] && sea[i + 1])) q = this._face(i, i + 1, qE[i], dt);
         qEn[i] = q;
         q = 0;
-        if (r < ny - 1 && !(sea[i] && sea[i + nx])) q = this._face(i, i + nx, qS[i], dt);
+        if (r < ny - 1 && !(dry && h[i + nx] <= skip) && !(sea[i] && sea[i + nx])) q = this._face(i, i + nx, qS[i], dt);
         qSn[i] = q;
       }
     }
