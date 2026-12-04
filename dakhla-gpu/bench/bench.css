@@ -1,0 +1,62 @@
+/* Layout of the Geo Bench page. The kit is in ../shared/dash.css. */
+
+.dash { height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr); padding: 0 14px 14px; }
+main {
+  display: grid; gap: 14px; padding-top: 12px; min-height: 0;
+  grid-template-columns: 286px minmax(0, 1fr) 332px;
+}
+.rack, .console { min-height: 0; overflow-y: auto; scrollbar-color: #1b0809 transparent; padding-right: 2px; }
+.rack h2 { margin: 2px 0 8px; }
+.fine { margin: 8px 0 0; font-size: 13px; color: var(--ivory-dim); }
+
+/* layers: one black strip each, newest on top */
+#layers { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.layer {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 9px; align-items: center;
+  padding: 7px 8px 7px 7px; background: var(--glass); border: 2px solid var(--seam); border-radius: 6px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .03), 0 1px 0 rgba(255, 255, 255, .08);
+}
+.layer.active { border-color: var(--ivory); }
+.layer .eye {
+  width: 26px; height: 26px; border-radius: 3px; border: 1px solid #000; cursor: pointer; padding: 0;
+  background: var(--chip, #444); box-shadow: inset 0 0 0 2px var(--glass), 0 0 7px color-mix(in srgb, var(--chip) 55%, transparent);
+}
+.layer .eye[aria-pressed="false"] { background: transparent; box-shadow: inset 0 0 0 2px var(--glass), inset 0 0 0 3px #29403b; }
+.layer .pick { min-width: 0; text-align: left; background: none; border: 0; padding: 0; cursor: pointer; color: inherit; }
+.layer .name { display: block; font-weight: 500; font-size: 15px; line-height: 1.2; color: var(--vfd); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.layer .sum { display: block; font-size: 13px; color: var(--vfd-mid); line-height: 1.25; }
+.layer .tools { display: flex; gap: 4px; }
+.layer .tools button {
+  width: 26px; height: 26px; padding: 0; border-radius: 3px; cursor: pointer; font-size: 14px; line-height: 1;
+  background: #101c1a; color: var(--vfd-mid); border: 1px solid #000;
+}
+.layer .tools button:hover { color: var(--vfd); }
+
+/* the console */
+.presets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+.presets .key { padding: 12px 2px 14px; }
+#form { display: grid; gap: 11px; margin: 12px 0 14px; }
+.what { margin: 0; font-size: 15px; color: var(--ivory); max-width: 44ch; }
+.op { display: grid; gap: 10px; }
+.row3 { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .9fr) minmax(0, 1.2fr); gap: 7px; }
+.op > [data-how] { display: grid; gap: 10px; }
+#run { min-height: 42px; font-size: 11px; }
+.readout .time { margin: 8px 0 4px; display: flex; align-items: baseline; }
+.readout #result { font-size: 15px; line-height: 1.3; }
+.readout .hint { font-size: 13px; }
+
+#box { position: absolute; z-index: 2; border: 1px dashed var(--amber); background: rgba(255, 178, 36, .08); pointer-events: none; }
+.map.drawing canvas { cursor: cell; }
+
+@media (max-width: 1080px) {
+  .dash { height: auto; }
+  main { grid-template-columns: minmax(0, 1fr) 320px; grid-template-areas: "map console" "rack console"; }
+  .map { grid-area: map; height: 58svh; min-height: 380px; }
+  .console { grid-area: console; overflow: visible; }
+  .rack { grid-area: rack; overflow: visible; }
+}
+@media (max-width: 720px) {
+  .dash { padding: 0 10px 12px; }
+  .strip p { order: 3; flex-basis: 100%; }
+  main { grid-template-columns: minmax(0, 1fr); grid-template-areas: "map" "console" "rack"; }
+}

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dakhla Sightline: what a car sees from an intersection</title>
+<meta name="description" content="Pick any of 3,191 intersections in Dakhla and see what a car's sensor can and cannot see from it, ray traced in your browser against Overture Maps building footprints.">
+<link rel="preload" href="shared/fonts/michroma-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="shared/dash.css">
+<link rel="stylesheet" href="sightline.css">
+</head>
+<body>
+<div class="dash">
+  <header class="strip">
+    <h1>Dakhla Sightline</h1>
+    <p>What a car can see from an intersection, ray traced on your graphics card.</p>
+    <span class="spacer"></span>
+    <nav aria-label="Pages">
+      <a class="key" href="./" aria-current="page">Sightline</a>
+      <a class="key" href="bench/">Geo bench</a>
+      <button class="key plain" id="about-open" type="button">About</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="glass map" aria-label="Map of Dakhla">
+      <canvas id="view" tabindex="0" aria-label="Map. Click an intersection to put the car there. Arrow keys drive: up moves to the next intersection, left and right turn."></canvas>
+      <div class="corner tl">
+        <p class="place vfd" id="place"></p>
+        <p class="hint" id="coords"></p>
+      </div>
+      <div class="corner tr">
+        <button class="key plain sq" id="zoom-in" type="button" aria-label="Zoom in">+</button>
+        <button class="key plain sq" id="zoom-out" type="button" aria-label="Zoom out">−</button>
+        <button class="key sq" id="tilt" type="button" aria-pressed="true" aria-label="Tilted view">3D</button>
+        <button class="key plain sq" id="recentre" type="button" aria-label="Centre on the car">◎</button>
+      </div>
+      <div class="corner bl">
+        <div class="north" id="north" aria-hidden="true">
+          <svg viewBox="0 0 30 30"><path d="M15 2 21 20 15 16 9 20Z" fill="#45f7d3"/><text x="15" y="29" text-anchor="middle" font-size="8" fill="#1d9480" font-family="Michroma, sans-serif">N</text></svg>
+        </div>
+        <div class="scale" id="scale"><i></i><span></span></div>
+      </div>
+      <div class="status vfd" id="status" role="status">Loading Dakhla…</div>
+    </section>
+
+    <section class="controls" aria-label="Sensor">
+      <div class="lever">
+        <label class="legend" for="height">Sensor height</label>
+        <output class="seg small" id="height-out" for="height" data-ghost="88.8"><span>1.9</span></output>
+        <input type="range" id="height" min="0" max="100" step="1" value="19">
+        <div class="stops"><span id="height-band">car roof</span><span>metres above the road</span></div>
+      </div>
+      <div class="lever">
+        <label class="legend" for="range">Range</label>
+        <output class="seg small" id="range-out" for="range" data-ghost="888"><span>120</span></output>
+        <input type="range" id="range" min="30" max="300" step="5" value="120">
+        <div class="stops"><span>30 m</span><span>300 m</span></div>
+      </div>
+      <div class="lever">
+        <label class="legend" for="fov">Field of view</label>
+        <output class="seg small" id="fov-out" for="fov" data-ghost="888"><span>360</span></output>
+        <input type="range" id="fov" min="30" max="360" step="10" value="360">
+        <div class="stops"><span>30° camera</span><span>360° lidar</span></div>
+      </div>
+      <div class="drive" role="group" aria-label="Drive">
+        <span class="legend">Drive</span>
+        <div class="pad">
+          <button class="key plain sq" id="turn-left" type="button" aria-label="Turn to the street on the left">◀</button>
+          <button class="key plain sq" id="go" type="button" aria-label="Drive to the next intersection">▲</button>
+          <button class="key plain sq" id="turn-right" type="button" aria-label="Turn to the street on the right">▶</button>
+        </div>
+        <span class="hint">or the arrow keys</span>
+      </div>
+    </section>
+
+    <aside class="cluster" aria-label="Readings">
+      <section class="glass pad inview" aria-live="polite">
+        <h2>In view</h2>
+        <div class="headline">
+          <span class="seg big" id="share" data-ghost="888"><span>0</span></span>
+          <p>% of the open ground<br>within range</p>
+        </div>
+        <dl>
+          <div><dt>Ground</dt><dd><span id="area">0</span></dd></div>
+          <div><dt>Road</dt><dd><span id="road">0</span></dd></div>
+          <div><dt>Buildings</dt><dd><span id="blds">0</span></dd></div>
+          <div><dt>Places</dt><dd><span id="places">0</span></dd></div>
+        </dl>
+      </section>
+
+      <section class="glass pad">
+        <h2>Down each street</h2>
+        <ol class="arms" id="arms"></ol>
+        <p class="hint" id="arms-note">The tick is the distance a car coming at the street's speed needs to stop.</p>
+      </section>
+
+      <section class="glass pad">
+        <h2>What the sensor gets back</h2>
+        <canvas id="strip" width="2048" height="64" aria-label="Range image of the scan, unrolled across the field of view"></canvas>
+        <div class="strip-ends hint"><span id="strip-l">behind</span><span>ahead</span><span id="strip-r">behind</span></div>
+      </section>
+
+      <section class="glass pad" id="places-box">
+        <h2>Places in view</h2>
+        <ul class="places" id="place-list"></ul>
+      </section>
+
+      <div class="lamps" aria-live="polite">
+        <span class="lamp" id="lamp-heights">Heights assumed</span>
+        <span class="lamp" id="lamp-inside">Car inside a footprint</span>
+        <span class="lamp" id="lamp-soft">No graphics card</span>
+      </div>
+      <p class="fine" id="timing"></p>
+    </aside>
+  </main>
+</div>
+
+<dialog class="sheet" id="about" aria-labelledby="about-title">
+  <header><h2 id="about-title">About Dakhla Sightline</h2><button class="key plain" id="about-close" type="button">Close</button></header>
+  <div class="body">
+    <h3>What it shows</h3>
+    <p>Put a car on any intersection in Dakhla. The page builds a surface model of the buildings around it and casts rays from the sensor: the lit ground and walls are what the sensor can see, the amber road is road within range that a building hides.</p>
+    <p>For each street leaving the intersection it measures how far down the street the sensor sees, and compares that with the distance a car coming at the street's speed needs to stop.</p>
+    <h3>How it is computed</h3>
+    <ul>
+      <li>Footprints within 320 m are drawn into a height raster with cells of 0.6 m.</li>
+      <li>A shader marches a ray to every ground cell and to every beam of a 2,048 by 64 scan. All of it runs on your graphics card and is redone each time you move a lever.</li>
+      <li>Stopping distance uses a 2.5 s reaction time and braking at 3.4 m/s². Speed is the mapped limit, or 60, 50, 40 or 20 km/h by road class where none is mapped.</li>
+    </ul>
+    <h3>What it leaves out</h3>
+    <ul>
+      <li>Only buildings block the view. Walls, parked cars, trees, signs and people are not in the data, so the real view is smaller.</li>
+      <li>The ground is taken as flat.</li>
+      <li id="about-heights"></li>
+      <li>Footprints are coarse here: a whole block is often drawn as one building and some districts have none, which shows as open ground.</li>
+      <li>There is no lidar survey of Dakhla. The scan is simulated against the model, not measured.</li>
+    </ul>
+    <h3>Data</h3>
+    <p id="about-data"></p>
+    <p>Inspired by a field-of-view demo built on NVIDIA cuGeo with USGS lidar. This page does not use cuGeo: it needs an NVIDIA card on a server, and this site is static, so the same idea runs in WebGL on the card in your device.</p>
+  </div>
+</dialog>
+
+<script type="module" src="sightline.js"></script>
+</body>
+</html>

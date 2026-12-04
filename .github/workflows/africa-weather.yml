@@ -12,6 +12,7 @@ on:
       - 'toubkal/**'
       - 'morocco4x/**'
       - 'dakhla-watch/**'
+      - 'dakhla-gpu/**'
       - 'vendor/**'
       - '.github/workflows/africa-weather.yml'
 permissions:
@@ -55,7 +56,7 @@ jobs:
       - name: Package existing site and Weather Explorer together
         run: |
           mkdir -p _public
-          rsync -a --exclude='.git/' --exclude='.github/' --exclude='.claude/' --exclude='_public/' --exclude='weather-source/' --exclude='ourika/pipeline/' --exclude='toubkal/pipeline/' --exclude='morocco4x/pipeline/' --exclude='dakhla-watch/pipeline/' --exclude='.cache/' --exclude='__pycache__/' ./ _public/
+          rsync -a --exclude='.git/' --exclude='.github/' --exclude='.claude/' --exclude='_public/' --exclude='weather-source/' --exclude='ourika/pipeline/' --exclude='toubkal/pipeline/' --exclude='morocco4x/pipeline/' --exclude='dakhla-watch/pipeline/' --exclude='dakhla-gpu/pipeline/' --exclude='.cache/' --exclude='__pycache__/' ./ _public/
           touch _public/.nojekyll
           test -f _public/index.html
           test -f _public/weather/index.html
@@ -68,6 +69,9 @@ jobs:
           test -f _public/morocco4x/data/world.json
           test -f _public/dakhla-watch/index.html
           test -f _public/dakhla-watch/data/sectors.geojson
+          test -f _public/dakhla-gpu/index.html
+          test -f _public/dakhla-gpu/bench/index.html
+          test -f _public/dakhla-gpu/data/dakhla.json
           test -f _public/vendor/three/three-0.170.0.module.min.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
