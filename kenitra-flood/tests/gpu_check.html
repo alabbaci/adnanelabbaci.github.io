@@ -1,0 +1,32 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>GPU solver against the reference solver</title>
+<canvas id="c"></canvas>
+<script type="module">
+import { FloodCPU } from '../sim-core.js';
+import { FloodGPU } from '../sim-gpu.js';
+const dir = '../pipeline/.cache/mrrpy_case/';
+const bin = async (n) => (await fetch(dir + n)).arrayBuffer();
+window.run = async (steps) => {
+  const c = await (await fetch(dir + 'case.json')).json();
+  const z = new Float64Array(await bin('z.f64')), n = new Float64Array(await bin('n.f64'));
+  const h0 = new Float64Array(await bin('h0.f64')), code = new Uint8Array(await bin('code.u8'));
+  const args = { nx: c.nx, ny: c.ny, dx: c.dx, z, n, code, h0, params: { outSlope: c.out_slope } };
+  const cpu = new FloodCPU(args), gpu = new FloodGPU(document.getElementById('c'), args);
+  const force = { q: c.q, sea: 0, rain: 0 };
+  const t0 = performance.now();
+  for (let i = 0; i < steps; i++) { const dt = cpu.timeStep(); cpu.step(dt, force); gpu.step(dt, force); }
+  const s = gpu.readState(), t1 = performance.now();
+  let dmax = 0, dsum = 0, wet = 0, fc = 0, fg = 0;
+  for (let i = 0; i < cpu.N; i++) {
+    const d = Math.abs(s[4 * i] - cpu.h[i]);
+    if (d > dmax) dmax = d;
+    if (cpu.h[i] > 0.1 || s[4 * i] > 0.1) { dsum += d; wet++; }
+    if ((code[i] & 7) === 0) { if (cpu.h[i] >= 0.1) fc++; if (s[4 * i] >= 0.1) fg++; }
+  }
+  const st = gpu.stats();
+  gpu.view.terrain = 1; gpu.render();
+  return { steps, sim_seconds: cpu.t, max_diff_m: dmax, mean_diff_wet_m: dsum / wet, flooded_cpu: fc, flooded_gpu: fg,
+           gpu_stats_area_cells: st.area / (c.dx * c.dx), hTop_cpu: cpu.hTop, hTop_gpu: st.hTop, ms: t1 - t0 };
+};
+</script>

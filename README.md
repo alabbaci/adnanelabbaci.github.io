@@ -36,6 +36,11 @@
 > 166 cities, national yields, 20 data lenses and 134 resources, all from
 > public data ([map](morocco4x/index.html)).
 
+> [🌊 Kenitra Flood Simulator](kenitra-flood/README.md), a flood on the Oued
+> Sebou routed live in the browser: Google's GEM-15 terrain at 15 m with the
+> river filled back in from its own banks, and the flow scheme of MRRpy's 2D
+> solver on the graphics card ([simulator](kenitra-flood/index.html)).
+
 > [🚘 Dakhla on the GPU](dakhla-gpu/README.md), two pages that run on the
 > visitor's graphics card: what a car at an intersection can see, ray traced
 > against the buildings ([Sightline](dakhla-gpu/index.html)), and select,
