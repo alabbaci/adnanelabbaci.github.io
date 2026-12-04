@@ -46,7 +46,24 @@ Nothing here has been compared with a surveyed flood extent or a gauge record.
 
 Runs at 60 m with a 6 m channel (the default), using the same kernels as MRRpy:
 
-RESULTS_PLACEHOLDER
+| Flood sent in at the north edge | Peak passing the Oulad Berjal bridge | Highest level at the bridge | Land wet at some point | Most buildings in 30 cm or more |
+|---|---|---|---|---|
+| 1,500 m³/s for a day | 1,030 m³/s | 2.1 m | 12.8 km² | 220 |
+| 3,500 m³/s for a day | 1,340 m³/s | 2.8 m | 53.8 km² | 980 |
+
+The same 3,500 m³/s flood on the 30 m grid, 24 hours in: 1,350 m³/s at the
+bridge against 1,260 at 60 m, 28 km² under water against 31, the bridge level
+2.5 m against 2.6. The grid moves the numbers by about a tenth.
+
+In both runs the river holds its low flow of 300 m³/s, the first water leaves
+the channel in the Gharb plain near the north edge, and near Kenitra it goes
+onto the right bank in the meander loops around the Oulad Berjal bridge. The
+city, on the higher left bank, stays almost dry. That is the pattern the 2010 study
+describes (no flooding from the mouth to the port, first overflows on the
+right bank by the bridge), but it is a likeness, not a validation.
+Of the 1,150 buildings that stand in 30 cm of water at some point in the
+3,500 m³/s run, about 830 are nearest Mograne and 250 nearest Mnasra, in the
+plain; 7 are in Kenitra itself (Bab Fès).
 
 The peak of February 2010, 3,500 m³/s, was measured at the Oulad Berjal bridge
 (Lebunetel, Farnole & Lazrak, 2014). In the model that flow enters 46 km of

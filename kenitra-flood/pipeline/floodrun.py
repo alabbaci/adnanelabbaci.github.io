@@ -168,8 +168,18 @@ class Run:
         self.h_top = float(m.h[~self.sea].max())
         m.h_max[:] = m.h
 
+    def _start(self, s):
+        """The sea filled to its level, and the river no lower than the sea it joins (as startDepth in sim-core.js)."""
+        f, level = self.f, sea_at(s, 0.0)
+        wet = self.sea | (self.m["kind"] == 1)
+        f.h[wet] = np.maximum(f.h[wet], (level - f.z[wet]).astype(f.h.dtype))
+        f.h_max[:] = f.h
+        self.h_top = float(f.h[~self.sea].max())
+
     def advance(self, t_end, s):
         f, dx = self.f, self.m["res"]
+        if self.steps == 0:
+            self._start(s)
         one_t, q = np.array([0.0]), np.zeros((1, self.src_r.size))
         while self.t < t_end - 1e-9:
             dt = min(f.dt_max, f.alpha * dx / math.sqrt(G * self.h_top)) if self.h_top > f.h_dry else f.dt_max

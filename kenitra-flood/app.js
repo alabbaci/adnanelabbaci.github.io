@@ -6,7 +6,7 @@
  * charts to it.
  */
 
-import { decodeTerrain, buildGrid, buildModel, inflowAt, seaAt, rainAt, scenarioEnd, KIND } from './sim-core.js';
+import { decodeTerrain, buildGrid, buildModel, startDepth, inflowAt, seaAt, rainAt, scenarioEnd, KIND } from './sim-core.js';
 import { FloodGPU } from './sim-gpu.js';
 import { FloodCPUView } from './sim-cpu-view.js';
 
@@ -125,7 +125,8 @@ function rebuild() {
   if (M.dem === 'glo30' && M.res === 15) M.res = 30;
   state.grid = buildGrid(state.meta, state.src, M);
   state.model = buildModel(state.meta, state.grid, M);
-  const g = state.grid, args = { nx: g.nx, ny: g.ny, dx: g.dx, z: state.model.z, n: g.n, code: state.model.code, h0: state.model.h0, bld: g.bld };
+  state.h0 = startDepth(state.model, seaAt(S, 0));
+  const g = state.grid, args = { nx: g.nx, ny: g.ny, dx: g.dx, z: state.model.z, n: g.n, code: state.model.code, h0: state.h0, bld: g.bld };
   state.sim?.dispose();
   state.sim = null;
   if (state.engine === 'gpu') {
@@ -152,12 +153,16 @@ function msPerStep() {
   const t0 = performance.now();
   sim.advance(1e9, forceAt, 30); sim.stats();
   const ms = (performance.now() - t0) / 30;
-  sim.reset(state.model.h0);
+  sim.reset(state.h0);
+  seaTrack.level = null; seaTrack.t = 0;
   return ms;
 }
 
 function resetRun() {
-  state.sim.reset(state.model.h0);
+  state.h0 = startDepth(state.model, seaAt(S, 0));
+  state.sim.reset(state.h0);
+  seaTrack.level = null; seaTrack.t = 0;
+  state.restart = false;
   state.running = false;
   state.history = [];
   state.lastHist = -1e9;
@@ -170,7 +175,16 @@ function resetRun() {
   refresh(true);
 }
 
-const forceAt = (t) => ({ q: inflowAt(S, t), sea: seaAt(S, t), rain: rainAt(S, t) });
+// The sea follows its setting at no more than 1 m in 10 minutes, so that moving
+// the slider in the middle of a run does not send a wall of water up the estuary.
+const seaTrack = { level: null, t: 0 };
+function forceAt(t) {
+  const target = seaAt(S, t), k = seaTrack;
+  if (k.level === null) k.level = target;
+  else if (t > k.t) { const lim = (t - k.t) / 600; k.level += Math.max(-lim, Math.min(lim, target - k.level)); }
+  k.t = Math.max(k.t, t);
+  return { q: inflowAt(S, t), sea: k.level, rain: rainAt(S, t) };
+}
 
 function setRunning(on) {
   state.running = on;
@@ -412,8 +426,8 @@ function lineChart(canvas, o) {
     g.beginPath(); g.moveTo(pad.l, h - pad.b + 0.5); g.lineTo(w - pad.r, h - pad.b + 0.5); g.stroke();
     if (!o.noX) {
       g.textBaseline = 'top';
-      const ticks = o.xTicks || niceTicks(o.xmin, o.xmax, 5);
-      ticks.forEach((v, i) => { g.textAlign = i === 0 ? 'left' : X(v) > w - 24 ? 'right' : 'center'; g.fillStyle = css('--ink-3'); g.fillText(o.xfmt ? o.xfmt(v) : fmt(v), X(v), h - pad.b + 5); });
+      const ticks = (o.xTicks || niceTicks(o.xmin, o.xmax, 5)).filter((v) => X(v) <= w - 26);      // no label squeezed against the right edge
+      ticks.forEach((v, i) => { g.textAlign = i === 0 ? 'left' : 'center'; g.fillStyle = css('--ink-3'); g.fillText(o.xfmt ? o.xfmt(v) : fmt(v), X(v), h - pad.b + 5); });
     }
   }
   for (const s of o.series) {
@@ -512,7 +526,7 @@ function drawGauges() {
   }
   G.forEach((q, k) => {
     const row = wrap.children[k], i = state.gaugeCells[k];
-    const stage = state.model.z[i] + sim.probe(i).h, low = state.model.z[i] + state.model.h0[i];
+    const stage = state.model.z[i] + sim.probe(i).h, low = state.model.z[i] + state.h0[i];
     const val = row.querySelector('.val');
     val.replaceChildren(document.createTextNode(`${fmt(stage, 2)} m`), el('small', {}, `${stage - low >= 0 ? '+' : '−'}${fmt(Math.abs(stage - low), 2)} m`));
     state.gaugeMarks[k].textContent = `${fmt(stage, 1)} m`;
@@ -611,6 +625,7 @@ function initControls() {
       S[key] = +e.target.value;
       if (key === 'base' && S.base > S.peak) S.peak = S.base;
       if (key === 'peak' && S.peak < S.base) S.base = S.peak;
+      if (key === 'sea' && state.sim.t === 0) state.restart = true;       // the river must start level with the new sea
       for (const o of box.children) o.classList.remove('on');
       $('#preset-note').textContent = 'Your own scenario. Changes apply to the flood as it runs.';
       syncScenarioUI();
@@ -627,6 +642,7 @@ function initControls() {
   seg('#seg-base', (v) => { V.base = v; applyView(); });
   $('#c-places').addEventListener('change', (e) => document.body.classList.toggle('no-places', !e.target.checked));
   $('#btn-run').onclick = () => {
+    if (!state.running && state.restart && state.sim.t === 0) resetRun();
     if (!state.running && state.sim.t >= state.end - 1) { S.tail = (S.tail ?? 12) + 12; state.end = scenarioEnd(S); }
     setRunning(!state.running);
     $('#run-note').textContent = state.running ? 'Running. Click the map to follow one point.' : 'Paused.';

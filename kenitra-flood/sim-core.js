@@ -138,6 +138,20 @@ export function buildGrid(meta, src, opts) {
 }
 
 /**
+ * Water to start from at a given sea level: the sea filled to it, and the
+ * river standing no lower than the sea it joins.  (Starting with the sea empty
+ * or a step at the mouth sends a shock up the estuary.)
+ */
+export function startDepth(model, seaLevel = 0) {
+  const h = Float32Array.from(model.h0);
+  for (let i = 0; i < h.length; i++) {
+    const k = model.code[i] & 7;
+    if (k === KIND.SEA || k === KIND.RIVER) h[i] = Math.max(h[i], seaLevel - model.z[i]);
+  }
+  return h;
+}
+
+/**
  * Bed, starting water and boundary flags for a grid.
  * Returns {z, h0, code, inflowCells} : code = kind | FLAG_OUT | FLAG_IN.
  */
