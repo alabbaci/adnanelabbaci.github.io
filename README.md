@@ -41,6 +41,12 @@
 > river filled back in from its own banks, and the flow scheme of MRRpy's 2D
 > solver on the graphics card ([simulator](kenitra-flood/index.html)).
 
+> [🚘 Dakhla on the GPU](dakhla-gpu/README.md), two pages that run on the
+> visitor's graphics card: what a car at an intersection can see, ray traced
+> against the buildings ([Sightline](dakhla-gpu/index.html)), and select,
+> buffer, clip and merge on the town's map layers
+> ([Geo Bench](dakhla-gpu/bench/index.html)).
+
 # 3D Heat Traps & Pedestrian Exposure in Dakhla
 
 A spatial analysis pipeline that maps Dakhla's 3D urban geometry to find

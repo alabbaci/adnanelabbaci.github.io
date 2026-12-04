@@ -36,3 +36,6 @@ dakhla-watch/pipeline/.cache/
 
 # Kenitra flood simulator: GEM-15, GLO-30, WorldCover and Overture downloads (re-downloaded by the pipeline)
 kenitra-flood/pipeline/.cache/
+
+# Dakhla on the GPU: Overture extracts (re-downloaded by the pipeline)
+dakhla-gpu/pipeline/.cache/

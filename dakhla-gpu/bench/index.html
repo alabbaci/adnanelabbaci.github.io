@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dakhla Geo Bench: select, buffer, clip and merge on your graphics card</title>
+<meta name="description" content="Run the basic map operations on Dakhla's buildings, roads, intersections and places. Every operation is a pass on your graphics card, and the result exports as GeoJSON.">
+<link rel="preload" href="../shared/fonts/michroma-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../shared/dash.css">
+<link rel="stylesheet" href="bench.css">
+</head>
+<body>
+<div class="dash">
+  <header class="strip">
+    <h1>Dakhla Geo Bench</h1>
+    <p>Select, buffer, clip and merge Dakhla's map layers on your graphics card.</p>
+    <span class="spacer"></span>
+    <nav aria-label="Pages">
+      <a class="key" href="../">Sightline</a>
+      <a class="key" href="./" aria-current="page">Geo bench</a>
+      <button class="key plain" id="about-open" type="button">About</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="rack" aria-label="Layers">
+      <h2 class="legend">Layers</h2>
+      <ol id="layers"></ol>
+      <p class="fine" id="rack-note">New layers go on top. Click one to use it in the next operation.</p>
+    </section>
+
+    <section class="glass map" aria-label="Map of Dakhla">
+      <canvas id="view" tabindex="0" aria-label="Map. Drag to move, scroll to zoom."></canvas>
+      <div id="box" hidden></div>
+      <div class="corner tr">
+        <button class="key plain sq" id="zoom-in" type="button" aria-label="Zoom in">+</button>
+        <button class="key plain sq" id="zoom-out" type="button" aria-label="Zoom out">−</button>
+        <button class="key plain sq" id="fit" type="button" aria-label="Show the whole town">◎</button>
+      </div>
+      <div class="corner bl">
+        <div class="scale" id="scale"><i></i><span></span></div>
+      </div>
+      <div class="corner tl"><p class="hint" id="draw-hint" hidden>Drag a box on the map. Esc cancels.</p></div>
+      <div class="status vfd" id="status" role="status">Loading Dakhla…</div>
+    </section>
+
+    <section class="console" aria-label="Operation">
+      <div class="presets" role="radiogroup" aria-label="Operation">
+        <button class="key" role="radio" aria-checked="true" data-op="select" type="button">Select</button>
+        <button class="key" role="radio" aria-checked="false" data-op="buffer" type="button">Buffer</button>
+        <button class="key" role="radio" aria-checked="false" data-op="clip" type="button">Clip</button>
+        <button class="key" role="radio" aria-checked="false" data-op="merge" type="button">Merge</button>
+      </div>
+
+      <form id="form" autocomplete="off">
+        <p class="what" id="what"></p>
+
+        <div class="op" data-for="select">
+          <label class="field"><span class="legend">From</span><select class="inset" id="sel-layer"></select></label>
+          <label class="field"><span class="legend">Keep the features</span>
+            <select class="inset" id="sel-how">
+              <option value="attr">that match a value</option>
+              <option value="near">near another layer</option>
+              <option value="box">inside a box I draw</option>
+            </select>
+          </label>
+          <div class="row3" data-how="attr">
+            <label class="field"><span class="legend">Field</span><select class="inset" id="sel-field"></select></label>
+            <label class="field narrow"><span class="legend">Is</span><select class="inset" id="sel-cmp"></select></label>
+            <label class="field"><span class="legend">Value</span><span id="sel-value-slot"></span></label>
+          </div>
+          <div data-how="near">
+            <label class="field"><span class="legend">Near</span><select class="inset" id="sel-near"></select></label>
+            <div class="lever">
+              <label class="legend" for="sel-dist">Within</label>
+              <output class="seg small" id="sel-dist-out" data-ghost="8888"><span>100</span></output>
+              <input type="range" id="sel-dist" min="0" max="1000" step="10" value="100">
+              <div class="stops"><span>touching</span><span>1,000 m</span></div>
+            </div>
+          </div>
+          <p class="hint" data-how="box">Press the button, then drag a box on the map.</p>
+        </div>
+
+        <div class="op" data-for="buffer" hidden>
+          <label class="field"><span class="legend">Around</span><select class="inset" id="buf-layer"></select></label>
+          <div class="lever">
+            <label class="legend" for="buf-dist">Distance</label>
+            <output class="seg small" id="buf-dist-out" data-ghost="8888"><span>100</span></output>
+            <input type="range" id="buf-dist" min="5" max="1000" step="5" value="100">
+            <div class="stops"><span>5 m</span><span>1,000 m</span></div>
+          </div>
+        </div>
+
+        <div class="op" data-for="clip" hidden>
+          <label class="field"><span class="legend">Cut</span><select class="inset" id="clip-layer"></select></label>
+          <label class="field"><span class="legend">To the shape of</span><select class="inset" id="clip-mask"></select></label>
+        </div>
+
+        <div class="op" data-for="merge" hidden>
+          <label class="field"><span class="legend">Combine</span><select class="inset" id="merge-a"></select></label>
+          <label class="field"><span class="legend">With</span><select class="inset" id="merge-b"></select></label>
+        </div>
+
+        <button class="key go" id="run" type="submit">Select</button>
+      </form>
+
+      <section class="glass pad readout" aria-live="polite">
+        <h2>Last run</h2>
+        <p class="vfd" id="result">Nothing run yet.</p>
+        <div class="time"><span class="seg" id="ms" data-ghost="8888.8"><span>0.0</span></span><span class="unit">ms on the card</span></div>
+        <p class="hint" id="steps"></p>
+      </section>
+      <div class="lamps">
+        <span class="lamp" id="lamp-soft">No graphics card</span>
+      </div>
+      <p class="fine" id="grid-note"></p>
+    </section>
+  </main>
+</div>
+
+<dialog class="sheet" id="about" aria-labelledby="about-title">
+  <header><h2 id="about-title">About Dakhla Geo Bench</h2><button class="key plain" id="about-close" type="button">Close</button></header>
+  <div class="body">
+    <h3>What it does</h3>
+    <p>Four operations on four layers of Dakhla: buildings, roads, intersections and places. Each result becomes a new layer you can feed into the next operation or save as GeoJSON.</p>
+    <ul>
+      <li><b>Select</b> keeps the features that match a value, lie near another layer, or fall in a box you draw.</li>
+      <li><b>Buffer</b> draws the area within a distance of a layer.</li>
+      <li><b>Clip</b> cuts a layer to the shape of another.</li>
+      <li><b>Merge</b> combines two layers into one. Areas dissolve together.</li>
+    </ul>
+    <h3>How it runs</h3>
+    <ul>
+      <li id="about-grid"></li>
+      <li>Distance comes from jump flooding: each cell learns the exact nearest point of the layer in about a dozen passes, so a buffer's edge is placed to well under a cell.</li>
+      <li>To test features against an area, the card looks the area up at sample points laid every 2 m along roads and across footprints, and adds up the hits per feature.</li>
+      <li>Matching a value is a plain filter in JavaScript. Everything spatial is a shader.</li>
+    </ul>
+    <h3>What to keep in mind</h3>
+    <ul>
+      <li>Areas are rasters. Their edges are good to a fraction of a cell, and distances to about 0.1%. Areas and lengths are good to about 1%.</li>
+      <li>A clipped layer is drawn cut, and its areas and lengths are measured cut, but its features are saved whole with the part inside as a property.</li>
+      <li>Timings include reading the result back from the card. They say how your device does, not how a workstation does.</li>
+      <li>Footprints are coarse in Dakhla and most heights are assumed. See the Sightline page for the numbers.</li>
+    </ul>
+    <h3>Data</h3>
+    <p id="about-data"></p>
+    <p>Inspired by a geo-operations demo built on NVIDIA cuGeo. This page does not use cuGeo: it needs an NVIDIA card on a server, and this site is static, so the operations are written as WebGL passes for the card in your device.</p>
+  </div>
+</dialog>
+
+<script type="module" src="bench.js"></script>
+</body>
+</html>
