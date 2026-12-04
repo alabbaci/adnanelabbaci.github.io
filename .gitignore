@@ -33,3 +33,6 @@ cityweek/pipeline/.cache/
 
 # Dakhla Watch DEM tiles, Overture extracts and climate series (re-downloaded by the pipeline)
 dakhla-watch/pipeline/.cache/
+
+# HeatTwin3D Dakhla: Overture extracts and ERA5 series (re-downloaded by the pipeline)
+dakhla-heattwin/pipeline/.cache/

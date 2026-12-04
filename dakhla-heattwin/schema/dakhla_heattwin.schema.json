@@ -1,0 +1,703 @@
+{
+ "id": "dakhla_heattwin",
+ "name": "HeatTwin3D Dakhla - auditable thermal twin",
+ "description": "Auditable 3D Tiles profile of HeatTwin3D (every class carries source, confidence, data_gap), with the feature classes of the Dakhla build.",
+ "version": "1.0.0",
+ "enums": {
+  "Confidence": {
+   "valueType": "UINT8",
+   "description": "Confidence of the derived values",
+   "values": [
+    {
+     "name": "high",
+     "value": 0
+    },
+    {
+     "name": "medium",
+     "value": 1
+    },
+    {
+     "name": "low",
+     "value": 2
+    }
+   ]
+  },
+  "FunctionGroup": {
+   "valueType": "UINT8",
+   "description": "Use of the building",
+   "values": [
+    {
+     "name": "residential",
+     "value": 0
+    },
+    {
+     "name": "hotel",
+     "value": 1
+    },
+    {
+     "name": "health",
+     "value": 2
+    },
+    {
+     "name": "education",
+     "value": 3
+    },
+    {
+     "name": "worship",
+     "value": 4
+    },
+    {
+     "name": "commercial",
+     "value": 5
+    },
+    {
+     "name": "public",
+     "value": 6
+    },
+    {
+     "name": "industrial",
+     "value": 7
+    },
+    {
+     "name": "military",
+     "value": 8
+    },
+    {
+     "name": "ancillary",
+     "value": 9
+    },
+    {
+     "name": "unknown",
+     "value": 10
+    }
+   ]
+  },
+  "FunctionSource": {
+   "valueType": "UINT8",
+   "description": "Where the use comes from",
+   "values": [
+    {
+     "name": "osm_tag",
+     "value": 0
+    },
+    {
+     "name": "place_poi",
+     "value": 1
+    },
+    {
+     "name": "land_use",
+     "value": 2
+    },
+    {
+     "name": "assumed",
+     "value": 3
+    }
+   ]
+  },
+  "HeightSource": {
+   "valueType": "UINT8",
+   "description": "Where the height comes from",
+   "values": [
+    {
+     "name": "osm_height",
+     "value": 0
+    },
+    {
+     "name": "osm_floors",
+     "value": 1
+    },
+    {
+     "name": "assumed",
+     "value": 2
+    }
+   ]
+  },
+  "SolarFit": {
+   "valueType": "UINT8",
+   "description": "Does the collector area for the hot-water demand fit on the roof?",
+   "values": [
+    {
+     "name": "fits",
+     "value": 0
+    },
+    {
+     "name": "fits_partly",
+     "value": 1
+    },
+    {
+     "name": "too_small",
+     "value": 2
+    },
+    {
+     "name": "no_demand",
+     "value": 3
+    },
+    {
+     "name": "not_assessed",
+     "value": 4
+    }
+   ]
+  },
+  "SupplyPath": {
+   "valueType": "UINT8",
+   "description": "Hot-water supply path of the transition scenario",
+   "values": [
+    {
+     "name": "solar_thermal",
+     "value": 0
+    },
+    {
+     "name": "central_solar",
+     "value": 1
+    },
+    {
+     "name": "solar_partial",
+     "value": 2
+    },
+    {
+     "name": "heat_pump_pv",
+     "value": 3
+    },
+    {
+     "name": "no_demand",
+     "value": 4
+    },
+    {
+     "name": "not_assessed",
+     "value": 5
+    }
+   ]
+  },
+  "CoastClass": {
+   "valueType": "UINT8",
+   "description": "Position relative to the coastline",
+   "values": [
+    {
+     "name": "strip_100m",
+     "value": 0
+    },
+    {
+     "name": "marine_500m",
+     "value": 1
+    },
+    {
+     "name": "inland",
+     "value": 2
+    }
+   ]
+  },
+  "DensityClass": {
+   "valueType": "UINT8",
+   "description": "Linear thermal density class of a street",
+   "values": [
+    {
+     "name": "below",
+     "value": 0
+    },
+    {
+     "name": "watch",
+     "value": 1
+    },
+    {
+     "name": "candidate",
+     "value": 2
+    },
+    {
+     "name": "no_buildings",
+     "value": 3
+    }
+   ]
+  },
+  "SolarKind": {
+   "valueType": "UINT8",
+   "description": "Kind of roof field",
+   "values": [
+    {
+     "name": "collector",
+     "value": 0
+    },
+    {
+     "name": "pv",
+     "value": 1
+    }
+   ]
+  },
+  "SiteKind": {
+   "valueType": "UINT8",
+   "description": "Kind of thermal site",
+   "values": [
+    {
+     "name": "power_station",
+     "value": 0
+    },
+    {
+     "name": "industrial_zone",
+     "value": 1
+    }
+   ]
+  }
+ },
+ "classes": {
+  "DakhlaBuilding": {
+   "name": "Building (LoD1)",
+   "description": "Overture footprint extruded to its height, with the thermal model",
+   "properties": {
+    "building_id": {
+     "type": "STRING",
+     "required": true,
+     "description": "Overture GERS id"
+    },
+    "name": {
+     "type": "STRING",
+     "required": false,
+     "description": "Mapped name",
+     "noData": "",
+     "default": ""
+    },
+    "street": {
+     "type": "STRING",
+     "required": false,
+     "description": "Nearest named street",
+     "noData": "",
+     "default": ""
+    },
+    "function_group": {
+     "type": "ENUM",
+     "enumType": "FunctionGroup",
+     "required": true,
+     "description": "Use of the building"
+    },
+    "function_source": {
+     "type": "ENUM",
+     "enumType": "FunctionSource",
+     "required": true,
+     "description": "Where the use comes from"
+    },
+    "height_m": {
+     "type": "SCALAR",
+     "componentType": "FLOAT32",
+     "required": true,
+     "description": "Height above ground (m)"
+    },
+    "height_source": {
+     "type": "ENUM",
+     "enumType": "HeightSource",
+     "required": true,
+     "description": "Where the height comes from"
+    },
+    "storeys": {
+     "type": "SCALAR",
+     "componentType": "UINT8",
+     "required": true,
+     "description": "Number of storeys"
+    },
+    "footprint_area_m2": {
+     "type": "SCALAR",
+     "componentType": "FLOAT32",
+     "required": true,
+     "description": "Footprint area (m2)"
+    },
+    "floor_area_m2": {
+     "type": "SCALAR",
+     "componentType": "FLOAT32",
+     "required": true,
+     "description": "Gross floor area = footprint x storeys (m2)"
+    },
+    "residents": {
+     "type": "SCALAR",
+     "componentType": "FLOAT32",
+     "required": true,
+     "description": "Residents, municipal population distributed by floor area (ASSUMPTION)"
+    },
+    "dhw_kwh_a": {
+     "type": "SCALAR",
+     "componentType": "FLOAT32",
+     "required": true,
+     "description": "Useful hot-water demand (kWh/a, ASSUMPTION model)"
+    },
+    "cooling_kwh_a": {
+     "type": "SCALAR",
+     "componentType": "FLOAT32",
+     "required": true,
+     "description": "Useful cooling need (kWh/a, ASSUMPTION model)"
+    },
+    "heating_kwh_a": {
+     "type": "SCALAR",
+     "componentType": "FLOAT32",
+     "required": true,
+     "description": "Useful heating need (kWh/a, ASSUMPTION model)"
+    },
+    "thermal_kwh_a": {
+     "type": "SCALAR",
+     "componentType": "FLOAT32",
+     "required": true,
+     "description": "Hot water + cooling + heating (kWh/a)"
+    },
+    "specific_thermal_kwh_m2a": {
+     "type": "SCALAR",
+     "componentType": "FLOAT32",
+     "required": true,
+     "description": "Thermal demand per m2 of floor area (kWh/m2a)"
+    },
+    "roof_slots": {
+     "type": "SCALAR",
+     "componentType": "UINT16",
+     "required": true,
+     "description": "Panel slots that fit on the roof after the edge setback"
+    },
+    "collector_need_m2": {
+     "type": "SCALAR",
+     "componentType": "FLOAT32",
+     "required": true,
+     "description": "Collector area for the target solar fraction (m2)"
+    },
+    "collector_m2": {
+     "type": "SCALAR",
+     "componentType": "FLOAT32",
+     "required": true,
+     "description": "Collector area placed on the roof (m2)"
+    },
+    "solar_heat_kwh_a": {
+     "type": "SCALAR",
+     "componentType": "FLOAT32",
+     "required": true,
+     "description": "Solar hot water delivered by the placed collectors (kWh/a)"
+    },
+    "solar_cover": {
+     "type": "SCALAR",
+     "componentType": "FLOAT32",
+     "required": true,
+     "description": "Share of the hot-water demand covered by the placed collectors (0-1)"
+    },
+    "solar_fit": {
+     "type": "ENUM",
+     "enumType": "SolarFit",
+     "required": true,
+     "description": "Does the collector area fit on the roof?"
+    },
+    "pv_kwp": {
+     "type": "SCALAR",
+     "componentType": "FLOAT32",
+     "required": true,
+     "description": "PV placed on the rest of the available roof (kWp)"
+    },
+    "pv_kwh_a": {
+     "type": "SCALAR",
+     "componentType": "FLOAT32",
+     "required": true,
+     "description": "PV yield (kWh/a, no shading model)"
+    },
+    "taller_neighbour": {
+     "type": "BOOLEAN",
+     "required": true,
+     "description": "A neighbour at least 3 m taller stands within 15 m (possible shading)"
+    },
+    "supply_path": {
+     "type": "ENUM",
+     "enumType": "SupplyPath",
+     "required": true,
+     "description": "Hot-water supply path of the transition scenario"
+    },
+    "equip_year": {
+     "type": "SCALAR",
+     "componentType": "UINT16",
+     "required": true,
+     "description": "Year the roof is equipped, target path (9999 = not by 2045)"
+    },
+    "equip_year_trend": {
+     "type": "SCALAR",
+     "componentType": "UINT16",
+     "required": true,
+     "description": "Year the roof is equipped, trend path (9999 = not by 2045)"
+    },
+    "coast_class": {
+     "type": "ENUM",
+     "enumType": "CoastClass",
+     "required": true,
+     "description": "Position relative to the coastline"
+    },
+    "coast_distance_m": {
+     "type": "SCALAR",
+     "componentType": "FLOAT32",
+     "required": true,
+     "description": "Distance to the mapped coastline (m)"
+    },
+    "source": {
+     "type": "STRING",
+     "required": true,
+     "description": "Where the feature and its numbers come from"
+    },
+    "confidence": {
+     "type": "ENUM",
+     "enumType": "Confidence",
+     "required": true,
+     "description": "Confidence of the derived values"
+    },
+    "data_gap": {
+     "type": "STRING",
+     "required": false,
+     "description": "Missing inputs, defaults and assumptions, separated by '; '",
+     "noData": "",
+     "default": ""
+    }
+   }
+  },
+  "RoofSolarField": {
+   "name": "Roof solar field",
+   "description": "Collector or PV rows placed on one roof",
+   "properties": {
+    "building_id": {
+     "type": "STRING",
+     "required": true,
+     "description": "Overture GERS id of the building"
+    },
+    "building_index": {
+     "type": "SCALAR",
+     "componentType": "UINT32",
+     "required": true,
+     "description": "Row of the building in the DakhlaBuilding table"
+    },
+    "kind": {
+     "type": "ENUM",
+     "enumType": "SolarKind",
+     "required": true,
+     "description": "Solar water heating collectors or photovoltaics"
+    },
+    "slots": {
+     "type": "SCALAR",
+     "componentType": "UINT16",
+     "required": true,
+     "description": "Panel slots used"
+    },
+    "area_m2": {
+     "type": "SCALAR",
+     "componentType": "FLOAT32",
+     "required": true,
+     "description": "Collector or module area (m2)"
+    },
+    "kwp": {
+     "type": "SCALAR",
+     "componentType": "FLOAT32",
+     "required": true,
+     "description": "PV capacity (kWp), 0 for collectors"
+    },
+    "yield_kwh_a": {
+     "type": "SCALAR",
+     "componentType": "FLOAT32",
+     "required": true,
+     "description": "Solar heat or PV electricity (kWh/a)"
+    },
+    "equip_year": {
+     "type": "SCALAR",
+     "componentType": "UINT16",
+     "required": true,
+     "description": "Year equipped, target path (9999 = not by 2045)"
+    },
+    "equip_year_trend": {
+     "type": "SCALAR",
+     "componentType": "UINT16",
+     "required": true,
+     "description": "Year equipped, trend path (9999 = not by 2045)"
+    },
+    "source": {
+     "type": "STRING",
+     "required": true,
+     "description": "Where the feature and its numbers come from"
+    },
+    "confidence": {
+     "type": "ENUM",
+     "enumType": "Confidence",
+     "required": true,
+     "description": "Confidence of the derived values"
+    },
+    "data_gap": {
+     "type": "STRING",
+     "required": false,
+     "description": "Missing inputs, defaults and assumptions, separated by '; '",
+     "noData": "",
+     "default": ""
+    }
+   }
+  },
+  "StreetSegment": {
+   "name": "Street",
+   "description": "Street piece with the thermal demand of the buildings along it",
+   "properties": {
+    "segment_id": {
+     "type": "STRING",
+     "required": true,
+     "description": "Overture GERS id of the segment and the piece number"
+    },
+    "name": {
+     "type": "STRING",
+     "required": false,
+     "description": "Street name",
+     "noData": "",
+     "default": ""
+    },
+    "road_class": {
+     "type": "STRING",
+     "required": true,
+     "description": "Overture road class"
+    },
+    "length_m": {
+     "type": "SCALAR",
+     "componentType": "FLOAT32",
+     "required": true,
+     "description": "Length of the piece (m)"
+    },
+    "buildings": {
+     "type": "SCALAR",
+     "componentType": "UINT16",
+     "required": true,
+     "description": "Buildings within the connection distance"
+    },
+    "thermal_mwh_a": {
+     "type": "SCALAR",
+     "componentType": "FLOAT32",
+     "required": true,
+     "description": "Thermal demand of those buildings attributed to the piece (MWh/a)"
+    },
+    "line_density_mwh_m_a": {
+     "type": "SCALAR",
+     "componentType": "FLOAT32",
+     "required": true,
+     "description": "Linear thermal density (MWh per metre and year)"
+    },
+    "density_class": {
+     "type": "ENUM",
+     "enumType": "DensityClass",
+     "required": true,
+     "description": "Linear thermal density class"
+    },
+    "source": {
+     "type": "STRING",
+     "required": true,
+     "description": "Where the feature and its numbers come from"
+    },
+    "confidence": {
+     "type": "ENUM",
+     "enumType": "Confidence",
+     "required": true,
+     "description": "Confidence of the derived values"
+    },
+    "data_gap": {
+     "type": "STRING",
+     "required": false,
+     "description": "Missing inputs, defaults and assumptions, separated by '; '",
+     "noData": "",
+     "default": ""
+    }
+   }
+  },
+  "CoastZone": {
+   "name": "Coastal zone",
+   "description": "Band along the mapped coastline",
+   "properties": {
+    "zone_id": {
+     "type": "STRING",
+     "required": true,
+     "description": "Zone id"
+    },
+    "coast_class": {
+     "type": "ENUM",
+     "enumType": "CoastClass",
+     "required": true,
+     "description": "Band"
+    },
+    "area_ha": {
+     "type": "SCALAR",
+     "componentType": "FLOAT32",
+     "required": true,
+     "description": "Land area of the band inside the window (ha)"
+    },
+    "buildings": {
+     "type": "SCALAR",
+     "componentType": "UINT16",
+     "required": true,
+     "description": "Buildings standing in the band"
+    },
+    "legal_ref": {
+     "type": "STRING",
+     "required": false,
+     "description": "Legal basis",
+     "noData": "",
+     "default": ""
+    },
+    "source": {
+     "type": "STRING",
+     "required": true,
+     "description": "Where the feature and its numbers come from"
+    },
+    "confidence": {
+     "type": "ENUM",
+     "enumType": "Confidence",
+     "required": true,
+     "description": "Confidence of the derived values"
+    },
+    "data_gap": {
+     "type": "STRING",
+     "required": false,
+     "description": "Missing inputs, defaults and assumptions, separated by '; '",
+     "noData": "",
+     "default": ""
+    }
+   }
+  },
+  "ThermalSite": {
+   "name": "Thermal site",
+   "description": "Site that rejects or needs heat or cold at scale; quantity unknown",
+   "properties": {
+    "site_id": {
+     "type": "STRING",
+     "required": true,
+     "description": "Overture GERS id"
+    },
+    "name": {
+     "type": "STRING",
+     "required": false,
+     "description": "Mapped name",
+     "noData": "",
+     "default": ""
+    },
+    "kind": {
+     "type": "ENUM",
+     "enumType": "SiteKind",
+     "required": true,
+     "description": "Kind of site"
+    },
+    "area_ha": {
+     "type": "SCALAR",
+     "componentType": "FLOAT32",
+     "required": true,
+     "description": "Site area (ha)"
+    },
+    "heat_mwh_a": {
+     "type": "SCALAR",
+     "componentType": "FLOAT32",
+     "required": false,
+     "description": "Reported waste heat or process demand (MWh/a)",
+     "noData": -1.0
+    },
+    "source": {
+     "type": "STRING",
+     "required": true,
+     "description": "Where the feature and its numbers come from"
+    },
+    "confidence": {
+     "type": "ENUM",
+     "enumType": "Confidence",
+     "required": true,
+     "description": "Confidence of the derived values"
+    },
+    "data_gap": {
+     "type": "STRING",
+     "required": false,
+     "description": "Missing inputs, defaults and assumptions, separated by '; '",
+     "noData": "",
+     "default": ""
+    }
+   }
+  }
+ }
+}

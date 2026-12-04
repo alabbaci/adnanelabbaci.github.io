@@ -31,6 +31,11 @@
 > earthquakes and daily satellite imagery, with the widgets and look of
 > Ourika Watch ([dashboard](dakhla-watch/index.html)).
 
+> [☀ HeatTwin3D Dakhla](dakhla-heattwin/README.md), a 3D thermal-energy twin of
+> the city after reza-geospatial/heattwin3d: hot water, cooling and rooftop
+> solar for every building as OGC 3D Tiles, with the source and confidence of
+> each figure ([open it](dakhla-heattwin/index.html)).
+
 > [♜ Morocco 4X](morocco4x/README.md), the whole country drawn as a
 > strategy-game map: hex terrain from satellite land cover and elevation,
 > 166 cities, national yields, 20 data lenses and 134 resources, all from

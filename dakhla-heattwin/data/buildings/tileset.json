@@ -1,0 +1,54 @@
+{
+ "asset": {
+  "version": "1.1",
+  "generator": "HeatTwin3D 0.3.0 (Dakhla adapter)",
+  "extras": {
+   "area": "Dakhla",
+   "crs_of_inputs": "EPSG:32628",
+   "overture_release": "2026-11-18.0",
+   "profile": "HeatTwin3D auditable 3D Tiles (source, confidence, data_gap on every feature)"
+  }
+ },
+ "geometricError": 15813.5,
+ "root": {
+  "transform": [
+   0.2746725282485884,
+   0.9615378319262994,
+   0.0,
+   0.0,
+   -0.38671845520312764,
+   0.11046984557875746,
+   0.9155573437109835,
+   0.0,
+   0.8803430232760607,
+   -0.2514784503536577,
+   0.40218745676225154,
+   0.0,
+   5617990.947792109,
+   -1604833.1392394127,
+   2549414.918507719,
+   1.0
+  ],
+  "boundingVolume": {
+   "box": [
+    -540.2115828903054,
+    94.69547032832043,
+    7.647380418117473,
+    4433.127579980588,
+    0,
+    0,
+    0,
+    6547.082427411795,
+    0,
+    0,
+    0,
+    13.15473185497389
+   ]
+  },
+  "geometricError": 0.0,
+  "refine": "ADD",
+  "content": {
+   "uri": "buildings.glb"
+  }
+ }
+}

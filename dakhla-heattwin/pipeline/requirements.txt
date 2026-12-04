@@ -1,0 +1,10 @@
+heattwin3d==0.3.0
+numpy>=2.0
+shapely>=2.0
+pyproj>=3.4
+geopandas>=1.0
+pandas>=2.0
+pyarrow>=16.0
+s3fs>=2024.6
+requests>=2.31
+mapbox-earcut>=1.0
