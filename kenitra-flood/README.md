@@ -38,6 +38,7 @@ actually passes the Oulad Berjal bridge. Click the map to follow one point.
 | River fill | 64,949 water cells filled; 65.8 km of the Sebou, about 200 m wide. No filled cell stands above the banks it touches, apart from 2,814 cells held at sea level where a bank reads below it. The level never rises toward the sea. |
 | Against Copernicus GLO-30 | GLO-30 keeps the river flat at 0 m for most of its length. The filled Sebou climbs to 2.6 m at the north edge and stands 0.46 m above GLO-30 on average (0 to 2.0 m). There is no lidar here, so this is a difference, not an error. |
 | JavaScript solver against MRRpy 1.0.0 | Same ground (340 × 340 cells of 15 m), 3,500 m³/s for 3 hours: 12,620 steps each, largest depth difference 4 × 10⁻¹⁴ m, the same 49,886 flooded cells. `pipeline/03_check_against_mrrpy.py` |
+| The page against MRRpy's kernels, whole model | 3,500 m³/s flood at 60 m, 24 hours in: 30.68 km² under water, 2.58 m at the bridge and 1,256 m³/s passing it, in the browser and in `pipeline/floodrun.py` alike. |
 | GPU solver against the JavaScript solver | 1,500 steps: largest depth difference 8 × 10⁻⁶ m (32-bit floats on the card), the same flooded cells. `tests/gpu_check.js` |
 
 Nothing here has been compared with a surveyed flood extent or a gauge record.
