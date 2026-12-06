@@ -222,7 +222,7 @@ footer p { max-width: 80ch; margin: 0 0 8px; }
       <p>The skill grades a film twice: the manifest before a frame is rendered, and the finished file afterwards.</p>
       <table class="checks" id="checks">
         <tr><td>Manifest, before rendering</td><td>16 of 16 pass</td><td>Five acts in order with no hole, every building lands inside the build, the counter never stalls longer than 0.89 s, nothing-new stretches stay under 2.3 s, every number in the final count is a fact of the model.</td></tr>
-        <!--FILMCHECK-->
+        <tr><td>Finished film</td><td>576 of 576 frames</td><td>1920 × 1080 at 24 frames a second, 24.0 s. No duplicate frames, no jump at the seams between render chunks (the largest is 1.04 times its neighbours), 1.3% of pixels near black, 0.01% blown out, sound at −16.3 LUFS with a −1.0 dBFS peak.</td></tr>
       </table>
     </section>
 
@@ -303,6 +303,7 @@ python rabat/score.py &amp;&amp; python tools/compose.py rabat --fps 24</code></
   }
   function seek(t, play) {
     touched = true; t = Math.max(0, Math.min(DUR - .05, t));
+    if (film.hasAttribute('poster')) film.removeAttribute('poster');   // show the frame, not the poster, while scrubbing
     try { film.currentTime = t; } catch (e) {}
     show(t);
     if (play && film.paused) { var p = film.play(); if (p && p.catch) p.catch(function () {}); }

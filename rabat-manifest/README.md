@@ -39,6 +39,13 @@ the adapted build.
   it, the podium is set to 12 m.
 - Lit windows, street lamps, floodlit ramparts and the 1,600 cars are staging.
 
+## Checks
+
+- Manifest, before rendering: 16 of 16 pass (`tools/manifest_check.py`).
+- Finished film (`tools/film_check.py`): 576 of 576 frames, 1920 × 1080 at
+  24 fps, no duplicate frames, largest jump at a chunk seam 1.04 times its
+  neighbours, 1.3% of pixels near black, 0.01% blown out, sound at −16.3 LUFS.
+
 ## Differences from the original build
 
 - Map data comes from Overture Maps on S3 (`rabat/fetch_overture.py`) rather

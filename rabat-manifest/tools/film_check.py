@@ -76,7 +76,7 @@ def main():
         th = int(tw * h / w)
         pick = ",".join(f"eq(n\\,{i})" for i in idx)
         raw = subprocess.run([FF, "-v", "error", "-i", str(path), "-vf", f"select='{'+'.join(f'eq(n,{i})' for i in idx)}',scale={tw}:{th}:flags=lanczos",
-                              "-vsync", "0", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
+                              "-fps_mode", "passthrough", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
         img = Image.new("RGB", (cols * tw, rows * th), (10, 10, 10))
         d = ImageDraw.Draw(img)
         font = fonts.font("mono_bold", 15)
