@@ -47,6 +47,11 @@
 > buffer, clip and merge on the town's map layers
 > ([Geo Bench](dakhla-gpu/bench/index.html)).
 
+> [🎬 Rabat from one map pin](rabat-manifest/README.md), a 24-second Blender
+> film made with the MANIFEST skill: a pin on the Hassan Tower, 19,173
+> buildings landing on a workshop table, then a dusk flight down Avenue
+> Mohamed V ([watch](rabat-manifest/index.html)).
+
 # 3D Heat Traps & Pedestrian Exposure in Dakhla
 
 A spatial analysis pipeline that maps Dakhla's 3D urban geometry to find

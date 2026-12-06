@@ -1,0 +1,33 @@
+{
+ "buildings": 19173,
+ "parts": 20894,
+ "heights_measured": 0.1182,
+ "mapped_by_hand": 10335,
+ "machine_detected": 8838,
+ "tallest_name": "Tour Mohamed VI",
+ "release": "2026-11-18.0",
+ "streets_km": 419.0,
+ "trees": 32613,
+ "trees_osm": 679,
+ "road_ways": 6285,
+ "pin": [
+  240.6314135727887,
+  342.00336896468195
+ ],
+ "hx": 2205.0,
+ "hy": 3150.0,
+ "px": 1.05,
+ "tex": [
+  4200,
+  6000
+ ],
+ "dmax": 6301.919194637285,
+ "water_towers": 0,
+ "roof_boxes": 9329,
+ "tallest": 250.0,
+ "scale": 3500,
+ "rot_deg": 50.0,
+ "pin_name": "Tour Hassan",
+ "avenue": "Avenue Mohamed V",
+ "attribution": "Map data (c) OpenStreetMap contributors, Overture Maps Foundation, Microsoft"
+}

@@ -1,0 +1,10 @@
+{"name": "RABAT",
+ "input": "one pin on the Hassan Tower and a box: Rabat and Salé on both banks of the Bouregreg",
+ "unit": "buildings",
+ "acts": [{"key": "input", "t0": 0.0, "t1": 1.1, "what": "a phone with the map and the pin"},
+          {"key": "build", "t0": 1.15, "t1": 12.7, "what": "streets burn in from the pin, water fills with resin, every building lands, trees pour in"},
+          {"key": "switch", "t0": 12.7, "t1": 15.15, "what": "a wave from the pin turns the wooden model into a living miniature at dusk"},
+          {"key": "dive", "t0": 15.15, "t1": 21.7, "what": "in from the ocean over the medina, then down Avenue Mohamed V"},
+          {"key": "proof", "t0": 21.7, "t1": 24.0, "what": "a beam over the Hassan Tower, the counts on screen"}],
+ "groups": [{"key": "hand", "t0": 4.3, "t1": 12.7}, {"key": "machine", "t0": 4.3, "t1": 12.7}],
+ "proof": ["buildings", "km of streets", "trees"]}

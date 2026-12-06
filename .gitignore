@@ -39,3 +39,13 @@ kenitra-flood/pipeline/.cache/
 
 # Dakhla on the GPU: Overture extracts (re-downloaded by the pipeline)
 dakhla-gpu/pipeline/.cache/
+
+# Rabat from one map pin: Overture extracts, rasters, the tessellated city and rendered frames (rebuilt by the pipeline)
+rabat-manifest/rabat/osm/
+rabat-manifest/rabat/work/
+rabat-manifest/rabat/frames/
+rabat-manifest/rabat/checks/
+rabat-manifest/rabat/out/
+rabat-manifest/rabat/audio/
+rabat-manifest/rabat/render_data/*.npz
+rabat-manifest/rabat/render_data/*.png

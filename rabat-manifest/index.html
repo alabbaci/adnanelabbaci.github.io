@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rabat from one map pin</title>
+<meta name="description" content="A 24-second film: a pin on the Hassan Tower becomes 19,173 buildings on a workshop table, then a night flight down Avenue Mohamed V.">
+<meta property="og:title" content="Rabat from one map pin">
+<meta property="og:description" content="19,173 buildings, 419 km of streets and 32,613 trees land on a workshop table, then the model lights up.">
+<meta property="og:image" content="poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --mat: #1e5a4c;        /* the cutting mat the model is built on */
+  --mat-deep: #164438;
+  --line: rgba(240, 236, 220, .13);
+  --line-strong: rgba(240, 236, 220, .22);
+  --paper: #f2eee1;
+  --paper-dim: rgba(242, 238, 225, .74);
+  --ply: #e4c898;        /* birch plywood */
+  --ply-edge: #b9935c;
+  --burn: #2b1b10;       /* laser-burnt wood */
+  --amber: #ffd696;      /* the windows at dusk */
+  --cm: 44px;
+}
+* { box-sizing: border-box; }
+html { background: var(--mat-deep); }
+body {
+  margin: 0;
+  color: var(--paper);
+  font: 400 18px/1.55 "Barlow", "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--mat);
+  background-image:
+    linear-gradient(var(--line-strong) 1.5px, transparent 1.5px),
+    linear-gradient(90deg, var(--line-strong) 1.5px, transparent 1.5px),
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: calc(var(--cm) * 5) calc(var(--cm) * 5), calc(var(--cm) * 5) calc(var(--cm) * 5), var(--cm) var(--cm), var(--cm) var(--cm);
+  background-position: 22px 22px;
+}
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, video:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 44px); }
+
+header { padding: clamp(44px, 8vw, 96px) 0 clamp(22px, 3vw, 36px); }
+h1 {
+  margin: 0;
+  font: 600 clamp(54px, 10.5vw, 148px)/.86 "Barlow Condensed", "Arial Narrow", sans-serif;
+  letter-spacing: -.012em;
+  max-width: 9ch;
+}
+.lede { max-width: 56ch; margin: clamp(18px, 2.4vw, 30px) 0 0; font-size: clamp(18px, 1.7vw, 22px); color: var(--paper-dim); }
+
+/* the film sits on the mat the way the model does */
+.bench { margin: 0; }
+video {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
+  background: #0d1512;
+  border-radius: 6px;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, .35), 0 26px 50px -18px rgba(0, 0, 0, .6);
+}
+.strip { position: relative; height: 92px; margin-top: 16px; cursor: pointer; touch-action: none; }
+.strip canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.playhead { position: absolute; top: 0; bottom: 0; left: 0; width: 2px; background: var(--amber); pointer-events: none; }
+.playhead::after { content: ""; position: absolute; top: -5px; left: -5px; border: 6px solid transparent; border-top-color: var(--amber); }
+.acts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 10px; }
+.acts button {
+  font: inherit; color: var(--paper); text-align: left; cursor: pointer;
+  padding: 10px 12px 11px; border: 1px solid var(--line-strong); border-radius: 4px; background: rgba(13, 21, 18, .28);
+}
+.acts button b { display: block; font: 600 22px/1.1 "Barlow Condensed", sans-serif; letter-spacing: .01em; }
+.acts button span { display: block; font-size: 14px; color: var(--paper-dim); font-variant-numeric: tabular-nums; }
+.acts button[aria-pressed="true"] { background: var(--ply); border-color: var(--ply); color: var(--burn); }
+.acts button[aria-pressed="true"] span { color: rgba(43, 27, 16, .72); }
+.now { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 28px; align-items: baseline; margin: 18px 0 0; min-height: 3.2em; }
+.now p { margin: 0; max-width: 62ch; }
+.now output { font: 600 clamp(30px, 3.6vw, 46px)/1 "Barlow Condensed", sans-serif; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--amber); }
+.now output small { font: 400 15px/1 "Barlow", sans-serif; color: var(--paper-dim); margin-left: 8px; }
+
+main { padding: clamp(48px, 7vw, 92px) 0 0; }
+h2 { font: 600 clamp(32px, 4vw, 50px)/1 "Barlow Condensed", sans-serif; margin: 0 0 18px; letter-spacing: .002em; }
+section { margin-bottom: clamp(52px, 7vw, 92px); }
+section p { max-width: 66ch; margin: 0 0 14px; }
+
+/* the parts list: an offcut of the same plywood, numbers burnt in */
+.sheet {
+  background: var(--ply); color: var(--burn);
+  border-radius: 3px; padding: clamp(22px, 3.4vw, 40px);
+  box-shadow: 0 3px 0 var(--ply-edge), 0 24px 40px -22px rgba(0, 0, 0, .55);
+}
+.sheet h2 { margin-bottom: 6px; }
+.sheet > p { color: rgba(43, 27, 16, .78); }
+.parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0 34px; margin: 22px 0 0; padding: 0; }
+.parts div { padding: 13px 0 12px; border-top: 1.5px solid rgba(43, 27, 16, .3); }
+.parts dt { font-size: 16px; color: rgba(43, 27, 16, .78); }
+.parts dd { margin: 0; font: 600 clamp(34px, 3.6vw, 46px)/1.05 "Barlow Condensed", sans-serif; font-variant-numeric: tabular-nums; }
+.parts dd small { font: 500 17px/1 "Barlow", sans-serif; margin-left: 5px; }
+
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px 56px; }
+.two ul, ol.steps { margin: 0; padding: 0; list-style: none; }
+.two li { padding: 14px 0; border-top: 1px solid var(--line-strong); max-width: 60ch; }
+.two li strong { font-weight: 600; color: var(--amber); }
+ol.steps { counter-reset: s; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0 44px; }
+ol.steps li { counter-increment: s; padding: 14px 0 14px 46px; border-top: 1px solid var(--line-strong); position: relative; }
+ol.steps li::before { content: counter(s); position: absolute; left: 0; top: 9px; font: 600 34px/1 "Barlow Condensed", sans-serif; color: var(--amber); }
+.checks { width: 100%; border-collapse: collapse; max-width: 860px; font-variant-numeric: tabular-nums; }
+.checks td { padding: 9px 14px 9px 0; border-top: 1px solid var(--line-strong); vertical-align: top; }
+.checks td:last-child { color: var(--paper-dim); padding-right: 0; }
+.checks td:first-child { white-space: nowrap; font-weight: 500; }
+.checks td:nth-child(2) { white-space: nowrap; color: var(--amber); }
+code { font: 500 .88em/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: rgba(13, 21, 18, .36); padding: 1px 6px; border-radius: 3px; }
+pre { margin: 14px 0 0; padding: 16px 18px; background: rgba(13, 21, 18, .42); border-radius: 4px; overflow-x: auto; max-width: 860px; }
+pre code { background: none; padding: 0; font-size: 14.5px; line-height: 1.7; }
+footer { padding: 26px 0 60px; border-top: 1px solid var(--line-strong); color: var(--paper-dim); font-size: 16px; }
+footer p { max-width: 80ch; margin: 0 0 8px; }
+@media (max-width: 640px) {
+  :root { --cm: 34px; }
+  .acts { grid-template-columns: repeat(5, 1fr); gap: 5px; }
+  .acts button { padding: 8px 6px; }
+  .acts button b { font-size: 17px; }
+  .acts button span { display: none; }
+  .now { grid-template-columns: 1fr; }
+  .strip { height: 70px; }
+  .parts { grid-template-columns: 1fr 1fr; gap: 0 20px; }
+  .checks td { display: block; border-top: 0; padding: 0 0 4px; }
+  .checks td:first-child { border-top: 1px solid var(--line-strong); padding-top: 10px; font-weight: 600; }
+  .checks td:last-child { padding-bottom: 12px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Rabat from one map pin</h1>
+    <p class="lede">A 24-second film. A pin is dropped on the Hassan Tower, the streets burn into a sheet of
+      plywood, 19,173 buildings land on it one by one, and then the model lights up and you fly down
+      Avenue Mohamed V at dusk.</p>
+  </header>
+
+  <figure class="bench">
+    <video id="film" controls playsinline preload="metadata" poster="poster.jpg">
+      <source src="rabat.mp4" type="video/mp4">
+      Your browser cannot play this video. <a href="rabat.mp4">Download the film</a>.
+    </video>
+    <div class="strip" id="strip" role="slider" tabindex="0" aria-label="Position in the film" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0">
+      <canvas id="curve"></canvas>
+      <div class="playhead" id="playhead"></div>
+    </div>
+    <div class="acts" id="acts">
+      <button type="button" data-t0="0" data-t1="1.15" data-say="A phone on a cutting mat, showing the map with one pin on the Hassan Tower."><b>The pin</b><span>0 to 1.1 s</span></button>
+      <button type="button" data-t0="1.15" data-t1="12.7" data-say="A laser burns 419 km of streets outward from the pin, the ocean and the Bouregreg fill with resin, every building lands, the trees pour in. The Mohammed VI Tower lands last."><b>The build</b><span>1.1 to 12.7 s</span></button>
+      <button type="button" data-t0="12.7" data-t1="15.15" data-say="A wave leaves the pin and turns the wooden model into a living miniature: dusk falls, windows and street lamps come on, the ramparts are floodlit."><b>Lights on</b><span>12.7 to 15.1 s</span></button>
+      <button type="button" data-t0="15.15" data-t1="21.7" data-say="The camera comes in from the ocean over the medina, crosses Rue Souika, leaves the old town and follows Avenue Mohamed V past the Parliament: 1,760 m in under six seconds."><b>The flight</b><span>15.1 to 21.7 s</span></button>
+      <button type="button" data-t0="21.7" data-t1="24" data-say="The camera climbs. A beam of light stands over the Hassan Tower, the Mohammed VI Tower is behind it across the river, and the counts go on screen."><b>The count</b><span>21.7 to 24 s</span></button>
+    </div>
+    <figcaption class="now">
+      <p id="say">The curve above the buttons is the build itself: how many buildings land in each quarter of a second. Click anywhere on it to jump there.</p>
+      <output id="count" aria-live="off"></output>
+    </figcaption>
+  </figure>
+
+  <main>
+    <section class="sheet">
+      <h2>What is on the table</h2>
+      <p>Rabat and Salé on both banks of the Bouregreg, 4.4 by 6.3 km, at 1 : 3,500. The model would be 1.26 by 1.8 m.</p>
+      <dl class="parts">
+        <div><dt>Buildings</dt><dd>19,173</dd></div>
+        <div><dt>Drawn by hand in OpenStreetMap</dt><dd>10,338</dd></div>
+        <div><dt>Detected from satellite images</dt><dd>8,835</dd></div>
+        <div><dt>Streets</dt><dd>419<small>km</small></dd></div>
+        <div><dt>Trees</dt><dd>32,613</dd></div>
+        <div><dt>Tallest, the Mohammed VI Tower</dt><dd>250<small>m</small></dd></div>
+        <div><dt>Pieces of rampart</dt><dd>77</dd></div>
+        <div><dt>Cars at night</dt><dd>1,600</dd></div>
+      </dl>
+    </section>
+
+    <section>
+      <h2>What is measured and what is guessed</h2>
+      <p>The film prints numbers, so here is where each one comes from and where the model fills gaps the map leaves.</p>
+      <div class="two">
+        <ul>
+          <li><strong>Footprints are real.</strong> Every building is an outline from Overture Maps, release 2026-11-18.0:
+            10,338 drawn by OpenStreetMap volunteers and 8,835 detected by Microsoft from satellite images. The counter shows both.</li>
+          <li><strong>Most heights are estimates.</strong> Only 11.8% of the buildings carry a measured height or a floor count.
+            The rest take the typical height of their measured neighbours, and the medinas of Rabat and Salé and the Kasbah of the Udayas are kept low.</li>
+          <li><strong>The medina is cut by rule.</strong> The map draws Rabat's medina as a few large blocks. 96 of them are cut
+            into house-sized pieces so it reads as a medina. The counter still counts each mapped outline once.</li>
+        </ul>
+        <ul>
+          <li><strong>One correction by hand.</strong> The map gives the whole 18,443 m² Mohammed VI Tower complex a height of 250 m.
+            Here only the 676 m² tower keeps it and the podium is set to 12 m.</li>
+          <li><strong>Most trees are placed.</strong> 679 trees are mapped one by one. The other 31,934 are planted along streets and in
+            parks and woods by rule, none inside the medinas.</li>
+          <li><strong>Lights and cars are staging.</strong> Lit windows, street lamps, the floodlit ramparts and the 1,600 cars
+            (blue ones for Rabat's petits taxis) follow the mapped streets and walls, but nobody counted them.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>How it was made</h2>
+      <p>The film follows <a href="https://github.com/Kaivenofficial/manifest">MANIFEST</a>, a free Claude Code skill by
+        <a href="https://x.com/Kaiven_official/status/2126678103913287963">Kaiven</a> that turns one input into a 24-second
+        Blender film in five acts. Its city build, HOMETOWN, makes Manhattan from a map pin. This is that build moved to Rabat.</p>
+      <ol class="steps">
+        <li>Read every building, street, wall, tree and shoreline inside the box from Overture Maps.</li>
+        <li>Turn the slab 50° so the coast runs along its long side and the ocean faces the viewer.</li>
+        <li>Burn the streets into a texture, raise every footprint, plant the trees, trace a flight line down the avenue.</li>
+        <li>Write the manifest: five acts, the landing second of every building, every number the film prints. Check it before rendering.</li>
+        <li>Render 576 frames in Blender Cycles, draw the counters from the manifest, synthesise the sound from the same landing times.</li>
+      </ol>
+      <p style="margin-top:22px">Two things differ from the original. The map data comes from Overture Maps rather than a live OpenStreetMap
+        query. And the film was rendered on four processor cores with no graphics card: 960 × 540 at 14 samples and 24 frames a second,
+        enlarged to 1080p under the counters. The original renders 1080p at 128 samples on a GPU, so this one is softer and grainier than it could be.</p>
+    </section>
+
+    <section>
+      <h2>Checks</h2>
+      <p>The skill grades a film twice: the manifest before a frame is rendered, and the finished file afterwards.</p>
+      <table class="checks" id="checks">
+        <tr><td>Manifest, before rendering</td><td>16 of 16 pass</td><td>Five acts in order with no hole, every building lands inside the build, the counter never stalls longer than 0.89 s, nothing-new stretches stay under 2.3 s, every number in the final count is a fact of the model.</td></tr>
+        <!--FILMCHECK-->
+      </table>
+    </section>
+
+    <section>
+      <h2>Build it again</h2>
+      <p>Everything is in <a href="https://github.com/alabbaci/adnanelabbaci.github.io/tree/main/rabat-manifest">this folder of the repository</a>.
+        It needs Python with the <code>bpy</code> package (Blender 5.2 as a module) or Blender itself. To film another city, change the box and the pin in <code>rabat/frame.json</code>.</p>
+<pre><code>python rabat/fetch_overture.py        # footprints, streets, walls, water from Overture
+python rabat/prep_a.py                # textures, parts, trees, flight line
+blender -b -P rabat/prep_b.py         # tessellate the city
+python rabat/prep_c.py &amp;&amp; python rabat/prep_phone.py
+python tools/render_local.py rabat --sched --extra "--fps 24"
+python rabat/manifest.py &amp;&amp; python tools/manifest_check.py rabat
+python tools/render_local.py rabat --frames 0-575 --jobs 2 --extra "--fps 24 --samples 14 --res 960x540"
+python rabat/score.py &amp;&amp; python tools/compose.py rabat --fps 24</code></pre>
+    </section>
+  </main>
+
+  <footer>
+    <p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors,
+      <a href="https://overturemaps.org">Overture Maps Foundation</a> and Microsoft building footprints, under the ODbL.</p>
+    <p>MANIFEST is © Kaiven, MIT licence. Rendered with Blender Cycles. The sound is synthesised from the film's own events, with no samples.</p>
+    <p><a href="../rabat-roam/index.html">Rabat free roam</a> and <a href="../rabat/index.html">One week in Rabat</a> use the same footprints.</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var film = document.getElementById('film'), strip = document.getElementById('strip'), cv = document.getElementById('curve');
+  var head = document.getElementById('playhead'), say = document.getElementById('say'), count = document.getElementById('count');
+  var acts = [].slice.call(document.querySelectorAll('#acts button'));
+  var DUR = 24, lands = null, bins = null, events = [], intro = say.textContent, touched = false;
+  var css = getComputedStyle(document.documentElement);
+  var AMBER = css.getPropertyValue('--amber').trim(), PLY = css.getPropertyValue('--ply').trim();
+
+  function landed(t) {            // how many buildings are on the table at second t
+    var lo = 0, hi = lands.length;
+    while (lo < hi) { var m = (lo + hi) >> 1; if (lands[m] <= t) lo = m + 1; else hi = m; }
+    return lo;
+  }
+  function draw() {
+    var r = strip.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+    var g = cv.getContext('2d'); g.scale(dpr, dpr);
+    var W = r.width, H = r.height, base = H - 16;
+    g.clearRect(0, 0, W, H);
+    g.fillStyle = 'rgba(13,21,18,.34)'; g.fillRect(0, 0, W, base);
+    if (bins) {
+      var mx = Math.max.apply(null, bins), bw = W / bins.length;
+      g.fillStyle = PLY;
+      bins.forEach(function (n, i) { if (n) { var h = Math.max(1.5, (base - 8) * n / mx); g.fillRect(i * bw + .5, base - h, Math.max(1, bw - 1), h); } });
+    }
+    g.fillStyle = AMBER;
+    events.forEach(function (e) { g.fillRect(e.t / DUR * W - 1, base - 5, 2, 5); });
+    g.strokeStyle = 'rgba(242,238,225,.5)'; g.fillStyle = 'rgba(242,238,225,.74)';
+    g.font = '13px Barlow, sans-serif'; g.textBaseline = 'alphabetic';
+    acts.forEach(function (b, i) {
+      var x = Math.round(b.dataset.t0 / DUR * W) + .5;
+      if (i) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, base + 4); g.stroke(); }
+    });
+    for (var s = 0; s <= DUR; s += (W < 520 ? 4 : 2)) {
+      var tx = s / DUR * W; g.textAlign = s === 0 ? 'left' : s === DUR ? 'right' : 'center';
+      g.fillText(s + ' s', tx, H - 1);
+    }
+  }
+  function show(t) {
+    head.style.transform = 'translateX(' + (t / DUR * strip.clientWidth - 1) + 'px)';
+    strip.setAttribute('aria-valuenow', t.toFixed(1));
+    var cur = acts[0];
+    acts.forEach(function (b) { if (t >= +b.dataset.t0) cur = b; });
+    acts.forEach(function (b) { b.setAttribute('aria-pressed', touched && b === cur ? 'true' : 'false'); });
+    if (touched) {
+      var cap = '';
+      events.forEach(function (e) { if (e.say && t >= e.t && t < e.t + 1.5) cap = e.say + '. '; });
+      say.textContent = cap + cur.dataset.say;
+    }
+    if (lands) count.innerHTML = landed(t).toLocaleString('en-US') + '<small>of ' + lands.length.toLocaleString('en-US') + ' buildings landed</small>';
+  }
+  function seek(t, play) {
+    touched = true; t = Math.max(0, Math.min(DUR - .05, t));
+    try { film.currentTime = t; } catch (e) {}
+    show(t);
+    if (play && film.paused) { var p = film.play(); if (p && p.catch) p.catch(function () {}); }
+  }
+  function at(ev) { var r = strip.getBoundingClientRect(); return (ev.clientX - r.left) / r.width * DUR; }
+  var drag = false;
+  strip.addEventListener('pointerdown', function (ev) { drag = true; strip.setPointerCapture(ev.pointerId); seek(at(ev)); });
+  strip.addEventListener('pointermove', function (ev) { if (drag) seek(at(ev)); });
+  strip.addEventListener('pointerup', function () { drag = false; });
+  strip.addEventListener('keydown', function (ev) {
+    var step = ev.key === 'ArrowRight' ? .5 : ev.key === 'ArrowLeft' ? -.5 : 0;
+    if (step) { ev.preventDefault(); seek((film.currentTime || 0) + step); }
+  });
+  acts.forEach(function (b) { b.addEventListener('click', function () { seek(+b.dataset.t0 + .02, true); }); });
+  film.addEventListener('play', function () { touched = true; });
+  film.addEventListener('loadedmetadata', function () { if (isFinite(film.duration) && film.duration > 1) DUR = Math.round(film.duration); draw(); });
+  (function tick() { if (!film.paused || film.seeking) show(film.currentTime || 0); requestAnimationFrame(tick); })();
+  window.addEventListener('resize', function () { draw(); show(film.currentTime || 0); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+  draw(); show(0);
+
+  fetch('rabat/render_data/manifest.json').then(function (r) { return r.json(); }).then(function (m) {
+    lands = m.lands; events = m.events; DUR = m.film.seconds;
+    bins = new Array(Math.round(DUR * 4)).fill(0);
+    lands.forEach(function (t) { bins[Math.min(bins.length - 1, Math.floor(t * 4))]++; });
+    draw(); show(film.currentTime || 0);
+  }).catch(function () { say.textContent = intro.replace(/ Click.*$/, ''); });
+})();
+</script>
+</body>
+</html>
