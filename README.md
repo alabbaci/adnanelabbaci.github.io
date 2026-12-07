@@ -47,6 +47,12 @@
 > buffer, clip and merge on the town's map layers
 > ([Geo Bench](dakhla-gpu/bench/index.html)).
 
+> [🛰 Dakhla Coast Monitor](dakhla-coast/README.md), every Sentinel-1 radar
+> pass over the peninsula, the bay and the Atlantic shelf turned into radar
+> vessel detections, slick candidates and the wind at pass time, processed
+> automatically every three hours with no server and no keys
+> ([map](dakhla-coast/index.html)).
+
 # 3D Heat Traps & Pedestrian Exposure in Dakhla
 
 A spatial analysis pipeline that maps Dakhla's 3D urban geometry to find

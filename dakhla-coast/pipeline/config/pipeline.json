@@ -1,0 +1,84 @@
+{
+ "_doc": "Run settings for the Dakhla Coast Monitor pipeline. No secrets are needed anywhere: every source is public and keyless.",
+ "discovery": {
+  "stac_url": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+  "sas_url": "https://planetarycomputer.microsoft.com/api/sas/v1/token",
+  "collection": "sentinel-1-grd",
+  "lookback_days": 14,
+  "stac_limit": 200
+ },
+ "limits": {
+  "max_passes_per_run": 2,
+  "job_budget_minutes": 150,
+  "max_failures": 5,
+  "retry_hours": [
+   2,
+   4,
+   8,
+   8
+  ]
+ },
+ "wind": {
+  "_doc": "10 m wind of the Open-Meteo forecast API (ECMWF IFS) on a 0.25 degree lattice, hourly, for the 12 h before the pass. Older passes fall back to the Open-Meteo archive API (ERA5). Without a model wind the pass is published with the radar-only gate and retried.",
+  "forecast_url": "https://api.open-meteo.com/v1/forecast",
+  "archive_url": "https://archive-api.open-meteo.com/v1/archive",
+  "forecast_model": "ecmwf_ifs025",
+  "forecast_max_age_days": 80,
+  "lattice_step_deg": 0.25,
+  "lattice_bbox": [
+   -17.25,
+   22.5,
+   -15.0,
+   24.75
+  ],
+  "history_hours": 12,
+  "max_wait_s": 240,
+  "retry_after_hours": 6,
+  "max_retry_days": 10
+ },
+ "slicks": {
+  "gate": "C",
+  "min_area_km2": 1.0,
+  "min_contrast_db": 4.0,
+  "min_nesz_margin_db": 0.0,
+  "min_assessable_frac": 0.5,
+  "k_seed_db": 3,
+  "calm_radar_wind_ms": 4.0,
+  "_doc": "A published candidate: area >= min_area_km2, contrast >= min_contrast_db, NESZ margin >= min_nesz_margin_db and at least min_assessable_frac of it inside the hybrid wind gate. A candidate is then labelled 'calm' (calm-water patch) when the radar-derived wind around it is under calm_radar_wind_ms or the model wind is under 3 m/s: in light wind the sea goes dark by itself."
+ },
+ "vessels": {
+  "_doc": "Ring CFAR vessel detection. ambiguity_window_m is the along-track distance band of the first azimuth ambiguity (wavelength x slant range x PRF / (2 x velocity)) for each mode; min_pixels is the smallest object kept. modes lists the acquisition modes the detector runs on.",
+  "modes": [
+   "IW",
+   "EW"
+  ],
+  "ambiguity_window_m": {
+   "IW": [
+    4000.0,
+    6300.0
+   ],
+   "EW": [
+    3900.0,
+    6500.0
+   ]
+  },
+  "min_pixels": {
+   "IW": 3,
+   "EW": 2
+  },
+  "tile_core_px": 2048,
+  "tile_margin_px": 150,
+  "workers": 0
+ },
+ "web": {
+  "_doc": "radar_max_px is the longer side of the radar overlay image per mode (IW about 65 m per pixel, EW about 100 m). keep_passes is how many passes stay on the site.",
+  "radar_max_px": {
+   "IW": 3072,
+   "EW": 2048
+  },
+  "radar_webp_quality": 68,
+  "keep_passes": 40,
+  "chip_px": 48,
+  "max_chips": 600
+ }
+}

@@ -1,0 +1,331 @@
+{
+ "version": 1,
+ "passes": {
+  "20260925_S1C_R060_ASC": {
+   "counts": {
+    "slicks": 30,
+    "slicks_with_source": 5,
+    "vessels": 18,
+    "fixed": 1
+   },
+   "model_src": "open_meteo",
+   "t_mid_utc": "2026-09-25T19:11:31Z",
+   "updated_utc": "2026-12-07T08:52:05Z",
+   "attempts": 1,
+   "status": "published"
+  },
+  "20260926_S1D_R162_ASC": {
+   "counts": {
+    "slicks": 5,
+    "slicks_with_source": 0,
+    "vessels": 8,
+    "fixed": 0
+   },
+   "model_src": "open_meteo",
+   "t_mid_utc": "2026-09-26T19:03:45Z",
+   "updated_utc": "2026-12-07T08:51:02Z",
+   "attempts": 1,
+   "status": "published"
+  },
+  "20261001_S1D_R060_ASC": {
+   "counts": {
+    "slicks": 4,
+    "slicks_with_source": 0,
+    "vessels": 16,
+    "fixed": 2
+   },
+   "model_src": "open_meteo",
+   "t_mid_utc": "2026-10-01T19:11:44Z",
+   "updated_utc": "2026-12-07T08:49:13Z",
+   "attempts": 1,
+   "status": "published"
+  },
+  "20261005_S1C_R023_DES": {
+   "counts": {
+    "slicks": 1,
+    "slicks_with_source": 0,
+    "vessels": 30,
+    "fixed": 0
+   },
+   "model_src": "open_meteo",
+   "t_mid_utc": "2026-10-05T06:54:56Z",
+   "updated_utc": "2026-12-07T08:48:17Z",
+   "attempts": 1,
+   "status": "published"
+  },
+  "20261007_S1C_R060_ASC": {
+   "counts": {
+    "slicks": 4,
+    "slicks_with_source": 0,
+    "vessels": 12,
+    "fixed": 2
+   },
+   "model_src": "open_meteo",
+   "t_mid_utc": "2026-10-07T19:11:31Z",
+   "updated_utc": "2026-12-07T08:46:02Z",
+   "attempts": 1,
+   "status": "published"
+  },
+  "20261008_S1D_R162_ASC": {
+   "counts": {
+    "slicks": 3,
+    "slicks_with_source": 0,
+    "vessels": 8,
+    "fixed": 0
+   },
+   "model_src": "open_meteo",
+   "t_mid_utc": "2026-10-08T19:03:45Z",
+   "updated_utc": "2026-12-07T08:44:52Z",
+   "attempts": 1,
+   "status": "published"
+  },
+  "20261013_S1D_R060_ASC": {
+   "counts": {
+    "slicks": 6,
+    "slicks_with_source": 1,
+    "vessels": 25,
+    "fixed": 2
+   },
+   "model_src": "open_meteo",
+   "t_mid_utc": "2026-10-13T19:11:44Z",
+   "updated_utc": "2026-12-07T08:43:31Z",
+   "attempts": 1,
+   "status": "published"
+  },
+  "20261017_S1C_R023_DES": {
+   "counts": {
+    "slicks": 4,
+    "slicks_with_source": 2,
+    "vessels": 39,
+    "fixed": 0
+   },
+   "model_src": "open_meteo",
+   "t_mid_utc": "2026-10-17T06:54:55Z",
+   "updated_utc": "2026-12-07T08:42:09Z",
+   "attempts": 1,
+   "status": "published"
+  },
+  "20261019_S1C_R060_ASC": {
+   "counts": {
+    "slicks": 3,
+    "slicks_with_source": 0,
+    "vessels": 20,
+    "fixed": 2
+   },
+   "model_src": "open_meteo",
+   "t_mid_utc": "2026-10-19T19:11:31Z",
+   "updated_utc": "2026-12-07T08:40:10Z",
+   "attempts": 1,
+   "status": "published"
+  },
+  "20261020_S1D_R162_ASC": {
+   "counts": {
+    "slicks": 5,
+    "slicks_with_source": 0,
+    "vessels": 9,
+    "fixed": 0
+   },
+   "model_src": "open_meteo",
+   "t_mid_utc": "2026-10-20T19:03:45Z",
+   "updated_utc": "2026-12-07T08:38:41Z",
+   "attempts": 1,
+   "status": "published"
+  },
+  "20261025_S1D_R060_ASC": {
+   "counts": {
+    "slicks": 9,
+    "slicks_with_source": 1,
+    "vessels": 20,
+    "fixed": 2
+   },
+   "model_src": "open_meteo",
+   "t_mid_utc": "2026-10-25T19:11:44Z",
+   "updated_utc": "2026-12-07T08:36:52Z",
+   "attempts": 1,
+   "status": "published"
+  },
+  "20261029_S1C_R023_DES": {
+   "counts": {
+    "slicks": 16,
+    "slicks_with_source": 5,
+    "vessels": 36,
+    "fixed": 0
+   },
+   "model_src": "open_meteo",
+   "t_mid_utc": "2026-10-29T06:54:55Z",
+   "updated_utc": "2026-12-07T08:35:47Z",
+   "attempts": 1,
+   "status": "published"
+  },
+  "20261031_S1C_R060_ASC": {
+   "counts": {
+    "slicks": 14,
+    "slicks_with_source": 4,
+    "vessels": 18,
+    "fixed": 0
+   },
+   "model_src": "open_meteo",
+   "t_mid_utc": "2026-10-31T19:11:31Z",
+   "updated_utc": "2026-12-07T08:33:16Z",
+   "attempts": 1,
+   "status": "published"
+  },
+  "20261101_S1D_R162_ASC": {
+   "counts": {
+    "slicks": 0,
+    "slicks_with_source": 0,
+    "vessels": 8,
+    "fixed": 0
+   },
+   "model_src": "open_meteo",
+   "t_mid_utc": "2026-11-01T19:03:45Z",
+   "updated_utc": "2026-12-07T08:31:56Z",
+   "attempts": 1,
+   "status": "published"
+  },
+  "20261106_S1D_R060_ASC": {
+   "counts": {
+    "slicks": 11,
+    "slicks_with_source": 2,
+    "vessels": 13,
+    "fixed": 1
+   },
+   "model_src": "open_meteo",
+   "t_mid_utc": "2026-11-06T19:11:44Z",
+   "updated_utc": "2026-12-07T08:30:20Z",
+   "attempts": 1,
+   "status": "published"
+  },
+  "20261110_S1C_R023_DES": {
+   "counts": {
+    "slicks": 3,
+    "slicks_with_source": 1,
+    "vessels": 29,
+    "fixed": 0
+   },
+   "model_src": "open_meteo",
+   "t_mid_utc": "2026-11-10T06:54:55Z",
+   "updated_utc": "2026-12-07T08:29:18Z",
+   "attempts": 1,
+   "status": "published"
+  },
+  "20261112_S1C_R060_ASC": {
+   "counts": {
+    "slicks": 26,
+    "slicks_with_source": 3,
+    "vessels": 18,
+    "fixed": 1
+   },
+   "model_src": "open_meteo",
+   "t_mid_utc": "2026-11-12T19:11:30Z",
+   "updated_utc": "2026-12-07T08:27:04Z",
+   "attempts": 1,
+   "status": "published"
+  },
+  "20261113_S1D_R162_ASC": {
+   "counts": {
+    "slicks": 1,
+    "slicks_with_source": 0,
+    "vessels": 6,
+    "fixed": 0
+   },
+   "model_src": "open_meteo",
+   "t_mid_utc": "2026-11-13T19:03:45Z",
+   "updated_utc": "2026-12-07T08:25:53Z",
+   "attempts": 1,
+   "status": "published"
+  },
+  "20261118_S1D_R060_ASC": {
+   "counts": {
+    "slicks": 2,
+    "slicks_with_source": 0,
+    "vessels": 19,
+    "fixed": 1
+   },
+   "model_src": "open_meteo",
+   "t_mid_utc": "2026-11-18T19:11:43Z",
+   "updated_utc": "2026-12-07T08:24:28Z",
+   "attempts": 1,
+   "status": "published"
+  },
+  "20261122_S1C_R023_DES": {
+   "counts": {
+    "slicks": 4,
+    "slicks_with_source": 0,
+    "vessels": 29,
+    "fixed": 0
+   },
+   "model_src": "open_meteo",
+   "t_mid_utc": "2026-11-22T06:54:55Z",
+   "updated_utc": "2026-12-07T08:23:36Z",
+   "attempts": 1,
+   "status": "published"
+  },
+  "20261124_S1C_R060_ASC": {
+   "counts": {
+    "slicks": 5,
+    "slicks_with_source": 0,
+    "vessels": 18,
+    "fixed": 0
+   },
+   "model_src": "open_meteo",
+   "t_mid_utc": "2026-11-24T19:11:30Z",
+   "updated_utc": "2026-12-07T08:21:42Z",
+   "attempts": 1,
+   "status": "published"
+  },
+  "20261125_S1D_R162_ASC": {
+   "counts": {
+    "slicks": 3,
+    "slicks_with_source": 0,
+    "vessels": 6,
+    "fixed": 0
+   },
+   "model_src": "open_meteo",
+   "t_mid_utc": "2026-11-25T19:03:44Z",
+   "updated_utc": "2026-12-07T08:20:51Z",
+   "attempts": 1,
+   "status": "published"
+  },
+  "20261130_S1D_R060_ASC": {
+   "counts": {
+    "slicks": 1,
+    "slicks_with_source": 0,
+    "vessels": 32,
+    "fixed": 0
+   },
+   "model_src": "open_meteo",
+   "t_mid_utc": "2026-11-30T19:11:43Z",
+   "updated_utc": "2026-12-07T08:19:46Z",
+   "attempts": 1,
+   "status": "published"
+  },
+  "20261204_S1C_R023_DES": {
+   "counts": {
+    "slicks": 3,
+    "slicks_with_source": 2,
+    "vessels": 30,
+    "fixed": 0
+   },
+   "model_src": "open_meteo",
+   "t_mid_utc": "2026-12-04T06:54:54Z",
+   "updated_utc": "2026-12-07T08:18:46Z",
+   "attempts": 1,
+   "status": "published"
+  },
+  "20261206_S1C_R060_ASC": {
+   "counts": {
+    "slicks": 3,
+    "slicks_with_source": 0,
+    "vessels": 19,
+    "fixed": 0
+   },
+   "model_src": "open_meteo",
+   "t_mid_utc": "2026-12-06T19:11:29Z",
+   "updated_utc": "2026-12-07T08:17:13Z",
+   "attempts": 1,
+   "status": "published"
+  }
+ },
+ "updated_utc": "2026-12-07T08:52:06Z"
+}

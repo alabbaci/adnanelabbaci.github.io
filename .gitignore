@@ -39,3 +39,7 @@ kenitra-flood/pipeline/.cache/
 
 # Dakhla on the GPU: Overture extracts (re-downloaded by the pipeline)
 dakhla-gpu/pipeline/.cache/
+
+# Dakhla Coast Monitor: per-pass radar rasters and Overture extracts (re-downloaded by the pipeline)
+dakhla-coast/pipeline/work/
+dakhla-coast/pipeline/.cache/

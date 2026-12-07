@@ -1,0 +1,124 @@
+{
+ "_doc": "Dakhla Coast Monitor study area: the Atlantic shelf off Dakhla, the peninsula and the bay. One common grid in UTM 28N; each Sentinel-1 orbit is resampled onto it at the resolution of its mode. Paths are relative to pipeline/static/.",
+ "study_name": "dakhla_coast_v1",
+ "processing_bbox": [
+  -17.0,
+  22.8,
+  -15.2,
+  24.6
+ ],
+ "crs": "EPSG:32628",
+ "grid": {
+  "bbox_utm": [
+   294400.0,
+   2521200.0,
+   480000.0,
+   2722400.0
+  ],
+  "snap_m": 400.0
+ },
+ "coast_buffer_m": 200.0,
+ "modes": {
+  "IW": {
+   "resolution_m": 20.0,
+   "product": "GRDH"
+  },
+  "EW": {
+   "resolution_m": 40.0,
+   "product": "GRDM"
+  }
+ },
+ "target_orbits": [
+  {
+   "orbit": 23,
+   "direction": "DESCENDING",
+   "mode": "IW",
+   "code": "R023_DES",
+   "repeat_days": 12,
+   "ref_utc": "2026-12-04T06:54:54Z",
+   "note": "Morning pass, 20 m. Covers the peninsula, the bay and the shelf out to about 16.4 W."
+  },
+  {
+   "orbit": 162,
+   "direction": "ASCENDING",
+   "mode": "IW",
+   "code": "R162_ASC",
+   "repeat_days": 12,
+   "ref_utc": "2026-11-25T19:03:30Z",
+   "note": "Evening pass, 20 m. Covers the peninsula, the bay and the shelf out to about 16.3 W."
+  },
+  {
+   "orbit": 60,
+   "direction": "ASCENDING",
+   "mode": "EW",
+   "code": "R060_ASC",
+   "repeat_days": 6,
+   "ref_utc": "2026-12-06T19:11:30Z",
+   "note": "Evening wide-swath pass, 40 m. Covers the whole study box including the offshore shelf."
+  }
+ ],
+ "min_sea_km2_per_slice": 5.0,
+ "min_sea_km2_per_pass": 500.0,
+ "paths": {
+  "landmask_core": "masks/landmask_core_{res}m.tif",
+  "landmask_buffer": "masks/landmask_buffer200_{res}m.tif",
+  "mask_provenance": "masks/mask_provenance.json",
+  "geoid": "geoid_egm96.json"
+ },
+ "static_filter": {
+  "version": "static_targets_v1",
+  "distance_m": 100.0,
+  "match_m": 80.0,
+  "min_passes": 3,
+  "min_span_days": 10.0
+ },
+ "zone": {
+  "zone_id": "dakhla",
+  "name": "Dakhla coast"
+ },
+ "places": [
+  {
+   "name": "Dakhla",
+   "lon": -15.94313,
+   "lat": 23.69407,
+   "key": true
+  },
+  {
+   "name": "Lassarga",
+   "lon": -15.99054,
+   "lat": 23.63374
+  },
+  {
+   "name": "Cap d'El Argoub",
+   "lon": -15.87586,
+   "lat": 23.62819
+  },
+  {
+   "name": "Pointe de l'Or",
+   "lon": -15.80456,
+   "lat": 23.92187
+  },
+  {
+   "name": "Bay of Dakhla",
+   "lon": -15.81912,
+   "lat": 23.74464,
+   "water": true
+  },
+  {
+   "name": "Atlantic shelf",
+   "lon": -16.45,
+   "lat": 23.75,
+   "water": true
+  }
+ ],
+ "live_point": {
+  "lon": -16.2,
+  "lat": 23.7,
+  "name": "shelf 25 km west of Dakhla"
+ },
+ "recurring_dark": {
+  "_doc": "A slick candidate is flagged recurring when dark patches overlap it (by at least min_overlap of the smaller one) in min_passes passes or more, itself included. Shoals, tidal flats and sheltered water come back; a spill does not.",
+  "min_passes": 3,
+  "min_overlap": 0.25
+ }
+}

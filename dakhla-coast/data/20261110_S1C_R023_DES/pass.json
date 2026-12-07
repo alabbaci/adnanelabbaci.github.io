@@ -1,0 +1,50 @@
+{
+ "pass_id": "20261110_S1C_R023_DES",
+ "rev": "20261207T082917",
+ "date_utc": "2026-11-10T06:54:55Z",
+ "t_start_utc": "2026-11-10T06:54:30",
+ "t_end_utc": "2026-11-10T06:55:20",
+ "platform": "S1C",
+ "relative_orbit": 23,
+ "orbit_direction": "DESCENDING",
+ "orbit_code": "R023_DES",
+ "mode": "IW",
+ "resolution_m": 20.0,
+ "heading_deg": 192.4,
+ "incidence_deg": [
+  30.76,
+  46.63
+ ],
+ "sea_km2": 9112,
+ "bounds": {
+  "west": -16.43658,
+  "south": 22.79714,
+  "east": -15.19488,
+  "north": 24.60694
+ },
+ "counts": {
+  "slicks": 0,
+  "slicks_with_source": 0,
+  "vessels": 23,
+  "fixed": 6,
+  "slicks_recurring": 1,
+  "slicks_calm": 2
+ },
+ "vessels_detected": true,
+ "model_src": "open_meteo",
+ "wind_detail": "Open-Meteo forecast API (ecmwf_ifs025)",
+ "wind_available": true,
+ "wind": {
+  "model_ms": 3.3,
+  "model_mean6h_ms": 3.3,
+  "radar_ms": 2.6
+ },
+ "assessable_pct": 46.0,
+ "slices": [
+  "S1C_IW_GRDH_1SDV_20261110T065430_20261110T065455_010271_01482D",
+  "S1C_IW_GRDH_1SDV_20261110T065455_20261110T065520_010271_01482D"
+ ],
+ "transfer_mb": 183,
+ "processed_utc": "2026-12-07T08:29:17Z",
+ "process_sec": 134
+}

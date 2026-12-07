@@ -14,6 +14,7 @@ on:
       - 'dakhla-watch/**'
       - 'kenitra-flood/**'
       - 'dakhla-gpu/**'
+      - 'dakhla-coast/**'
       - 'vendor/**'
       - '.github/workflows/africa-weather.yml'
 permissions:
@@ -57,7 +58,7 @@ jobs:
       - name: Package existing site and Weather Explorer together
         run: |
           mkdir -p _public
-          rsync -a --exclude='.git/' --exclude='.github/' --exclude='.claude/' --exclude='_public/' --exclude='weather-source/' --exclude='ourika/pipeline/' --exclude='toubkal/pipeline/' --exclude='morocco4x/pipeline/' --exclude='dakhla-watch/pipeline/' --exclude='kenitra-flood/pipeline/' --exclude='kenitra-flood/tests/' --exclude='dakhla-gpu/pipeline/' --exclude='.cache/' --exclude='__pycache__/' ./ _public/
+          rsync -a --exclude='.git/' --exclude='.github/' --exclude='.claude/' --exclude='_public/' --exclude='weather-source/' --exclude='ourika/pipeline/' --exclude='toubkal/pipeline/' --exclude='morocco4x/pipeline/' --exclude='dakhla-watch/pipeline/' --exclude='kenitra-flood/pipeline/' --exclude='kenitra-flood/tests/' --exclude='dakhla-gpu/pipeline/' --exclude='dakhla-coast/pipeline/' --exclude='.cache/' --exclude='__pycache__/' ./ _public/
           touch _public/.nojekyll
           test -f _public/index.html
           test -f _public/weather/index.html
@@ -75,6 +76,8 @@ jobs:
           test -f _public/dakhla-gpu/index.html
           test -f _public/dakhla-gpu/bench/index.html
           test -f _public/dakhla-gpu/data/dakhla.json
+          test -f _public/dakhla-coast/index.html
+          test -f _public/dakhla-coast/data/index.json
           test -f _public/vendor/three/three-0.170.0.module.min.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
