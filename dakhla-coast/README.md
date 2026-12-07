@@ -52,7 +52,35 @@ new pass is on the map the same day.
 
 ## What was processed so far
 
-<!-- NUMBERS -->
+The site ships with the 25 passes between 25 September and 6 December 2026
+(13 wide-swath, 6 on each 20 m track). All of them were processed without a
+failure and with model wind.
+
+| | R060 (EW, 40 m) | R023 (IW, 20 m) | R162 (IW, 20 m) |
+|---|---|---|---|
+| Passes | 13 | 6 | 6 |
+| Sea imaged per pass | 24,400 km² | 9,100 km² | 3,900 km² |
+| Radar vessels per pass (median, range) | 18 (12–30) | 28 (22–36) | 4.5 (3–8) |
+| Downloaded per pass | 52 MB | 187 MB | 106 MB |
+| Processing time per pass | 62 s | 126 s | 90 s |
+
+- **435 radar vessel detections**, and 65 more that fall on a fixed object.
+- **13 fixed objects** learnt from the detections: ten in a tight group at
+  the head of the bay (24.00° N, 15.70° W), one by the town's bay shore seen
+  in 13 passes, and two 8 to 13 km off the Atlantic shore west of the town,
+  probably hulls at anchor.
+- **166 dark patches** passed the detector. 82 were set aside as recurring
+  dark areas and 44 as calm-water patches; **40 remain as slick candidates**,
+  in 9 of the 25 passes, with a median area of 2.2 km². 11 of them have a
+  vessel or fixed object as possible source. None is confirmed as anything:
+  the larger ones, tens of km² and barely 4 dB darker than the sea around
+  them, are most likely wind lulls.
+- Model wind at pass time ranged from 1.7 to 11.2 m/s. The radar-derived wind
+  is lower than the model by 1.2 m/s on average (largest gap 3.3 m/s).
+- One pass (5 October, 1.7 m/s) had wind for slicks on 4 % of the sea only:
+  vessels were detected, slicks could not be assessed.
+
+`data/` weighs 23 MB for these 25 passes, a little under 1 MB a pass.
 
 ## How a pass is processed
 
@@ -85,8 +113,8 @@ new pass is on the map the same day.
    [Open-Meteo](https://open-meteo.com) (ECMWF IFS; ERA5 for older passes),
    on a 0.25° grid over the box. Separately, the wind speed is computed from
    the radar brightness itself (CMOD5.n). The two are independent, and on
-   the passes processed so far they agree to about 1 m/s, which is also a
-   check on the radar calibration.
+   the passes processed so far they differ by 1.2 m/s on average, which is
+   also a check on the radar calibration.
 6. **Slick candidates.** Dark regions against the local sea background at
    several scales. A candidate is kept when it covers at least 1 km², is at
    least 4 dB darker than its surroundings, stands clear of the sensor's

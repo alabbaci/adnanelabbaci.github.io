@@ -23,10 +23,12 @@
   "north": 24.61551
  },
  "counts": {
-  "slicks": 9,
-  "slicks_with_source": 1,
-  "vessels": 20,
-  "fixed": 2
+  "slicks": 2,
+  "slicks_with_source": 0,
+  "vessels": 19,
+  "fixed": 3,
+  "slicks_recurring": 7,
+  "slicks_calm": 0
  },
  "vessels_detected": true,
  "model_src": "open_meteo",

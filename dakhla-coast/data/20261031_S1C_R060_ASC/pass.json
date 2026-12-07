@@ -25,10 +25,10 @@
  "counts": {
   "slicks": 8,
   "slicks_with_source": 4,
-  "vessels": 17,
-  "fixed": 1,
-  "slicks_recurring": 3,
-  "slicks_calm": 3
+  "vessels": 16,
+  "fixed": 2,
+  "slicks_recurring": 4,
+  "slicks_calm": 2
  },
  "vessels_detected": true,
  "model_src": "open_meteo",

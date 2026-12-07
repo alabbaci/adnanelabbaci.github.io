@@ -24,8 +24,10 @@ import json
 import math
 from pathlib import Path
 
+import numpy as np
+import shapely
 from pyproj import Transformer
-from shapely.geometry import Point, shape
+from shapely.geometry import shape
 from shapely.ops import transform as stransform
 
 from .settings import epsg
@@ -139,40 +141,38 @@ def attribute_fc(fc: dict, objects: list[dict]) -> dict:
     return fc
 
 
-def _sample_patch(grid: dict, geom, key: str):
-    """Median of a wind.json layer over the grid cells whose centres lie on or next to the patch."""
-    vals = (grid or {}).get(key)
-    if not vals:
-        return None
+def _patch_cells(grid: dict, geom) -> list[tuple[int, int]]:
+    """Cells of the wind.json grid whose centres lie on the patch or within 3/4 of a cell of it."""
     west, south, east, north, nx, ny = (grid.get(k) for k in ("west", "south", "east", "north", "nx", "ny"))
     if None in (west, south, east, north, nx, ny) or nx <= 1 or ny <= 1:
-        return None
+        return []
     dx, dy = (east - west) / nx, (north - south) / ny
-    near = geom.buffer(0.75 * max(dx, dy))
+    cell = max(dx, dy)
+    near = geom.simplify(0.1 * cell).buffer(0.75 * cell)
     x0, y0, x1, y1 = near.bounds
     c0, c1 = max(0, int((x0 - west) / dx)), min(nx - 1, int((x1 - west) / dx))
     r0, r1 = max(0, int((north - y1) / dy)), min(ny - 1, int((north - y0) / dy))
-    got = []
-    for r in range(r0, r1 + 1):
-        for c in range(c0, c1 + 1):
-            v = vals[r][c]
-            if v is not None and v == v and near.contains(Point(west + (c + 0.5) * dx, north - (r + 0.5) * dy)):
-                got.append(float(v))
-    if not got:
-        return None
-    got.sort()
-    n = len(got)
-    return got[n // 2] if n % 2 else 0.5 * (got[n // 2 - 1] + got[n // 2])
+    if c1 < c0 or r1 < r0:
+        return []
+    rr, cc = np.meshgrid(np.arange(r0, r1 + 1), np.arange(c0, c1 + 1), indexing="ij")
+    inside = shapely.contains_xy(near, west + (cc + 0.5) * dx, north - (rr + 0.5) * dy)
+    return list(zip(rr[inside].tolist(), cc[inside].tolist()))
+
+
+def _median_at(vals, cells) -> float | None:
+    got = [float(vals[r][c]) for r, c in cells if vals[r][c] is not None and vals[r][c] == vals[r][c]]
+    return float(np.median(got)) if got else None
 
 
 def enrich_wind(fc: dict, wind: dict) -> None:
-    """Add the 6 h mean model wind and the radar-derived wind speed around each slick candidate."""
+    """Add the 6 h mean model wind and the radar-derived wind speed around each slick candidate
+    (medians over the wind.json cells on and next to the patch)."""
     grid = wind.get("grid") or {}
     for f in fc.get("features") or []:
         p = f.setdefault("properties", {})
-        g = shape(f["geometry"]).buffer(0)
+        cells = _patch_cells(grid, shape(f["geometry"]).buffer(0))
         for key, name in (("mean6h", "wind_mean6h_ms"), ("radar_speed", "radar_wind_ms")):
-            v = _sample_patch(grid, g, key)
+            v = _median_at(grid[key], cells) if grid.get(key) and cells else None
             if v is not None:
                 p[name] = round(v, 2)
         if p.get("wind_ms") is not None:

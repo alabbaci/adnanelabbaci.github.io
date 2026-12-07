@@ -1,6 +1,6 @@
 {
  "product": "Dakhla Coast Monitor",
- "generated_utc": "2026-12-07T08:35:53Z",
+ "generated_utc": "2026-12-07T08:54:40Z",
  "study": {
   "name": "Dakhla coast",
   "bbox": [
@@ -60,7 +60,7 @@
    "resolution_m": 20.0,
    "note": "Morning pass, 20 m. Covers the peninsula, the bay and the shelf out to about 16.4 W.",
    "last_utc": "2026-12-04T06:54:54Z",
-   "n_passes": 3
+   "n_passes": 6
   },
   {
    "code": "R162_ASC",
@@ -70,7 +70,7 @@
    "resolution_m": 20.0,
    "note": "Evening pass, 20 m. Covers the peninsula, the bay and the shelf out to about 16.3 W.",
    "last_utc": "2026-11-25T19:03:44Z",
-   "n_passes": 3
+   "n_passes": 6
   },
   {
    "code": "R060_ASC",
@@ -80,10 +80,601 @@
    "resolution_m": 40.0,
    "note": "Evening wide-swath pass, 40 m. Covers the whole study box including the offshore shelf.",
    "last_utc": "2026-12-06T19:11:29Z",
-   "n_passes": 7
+   "n_passes": 13
   }
  ],
  "passes": [
+  {
+   "pass_id": "20260925_S1C_R060_ASC",
+   "rev": "20261207T085205",
+   "date_utc": "2026-09-25T19:11:31Z",
+   "t_start_utc": "2026-09-25T19:10:59",
+   "t_end_utc": "2026-09-25T19:12:04",
+   "platform": "S1C",
+   "relative_orbit": 60,
+   "orbit_direction": "ASCENDING",
+   "orbit_code": "R060_ASC",
+   "mode": "EW",
+   "resolution_m": 40.0,
+   "heading_deg": 347.7,
+   "incidence_deg": [
+    19.87,
+    47.02
+   ],
+   "sea_km2": 24370,
+   "bounds": {
+    "west": -17.03069,
+    "south": 22.78796,
+    "east": -15.25723,
+    "north": 24.61551
+   },
+   "counts": {
+    "slicks": 13,
+    "slicks_with_source": 2,
+    "vessels": 17,
+    "fixed": 2,
+    "slicks_recurring": 5,
+    "slicks_calm": 12
+   },
+   "vessels_detected": true,
+   "model_src": "open_meteo",
+   "wind_detail": "Open-Meteo forecast API (ecmwf_ifs025)",
+   "wind_available": true,
+   "wind": {
+    "model_ms": 7.5,
+    "model_mean6h_ms": 7.0,
+    "radar_ms": 5.2
+   },
+   "assessable_pct": 87.9,
+   "slices": [
+    "S1C_EW_GRDM_1SDV_20260925T191059_20260925T191204_009608_0131F4"
+   ],
+   "transfer_mb": 50,
+   "processed_utc": "2026-12-07T08:52:05Z",
+   "process_sec": 62
+  },
+  {
+   "pass_id": "20260926_S1D_R162_ASC",
+   "rev": "20261207T085102",
+   "date_utc": "2026-09-26T19:03:45Z",
+   "t_start_utc": "2026-09-26T19:03:20",
+   "t_end_utc": "2026-09-26T19:04:10",
+   "platform": "S1D",
+   "relative_orbit": 162,
+   "orbit_direction": "ASCENDING",
+   "orbit_code": "R162_ASC",
+   "mode": "IW",
+   "resolution_m": 20.0,
+   "heading_deg": 347.6,
+   "incidence_deg": [
+    30.74,
+    46.02
+   ],
+   "sea_km2": 3874,
+   "bounds": {
+    "west": -15.98149,
+    "south": 23.72535,
+    "east": -15.19623,
+    "north": 24.60694
+   },
+   "counts": {
+    "slicks": 0,
+    "slicks_with_source": 0,
+    "vessels": 8,
+    "fixed": 0,
+    "slicks_recurring": 5,
+    "slicks_calm": 0
+   },
+   "vessels_detected": true,
+   "model_src": "open_meteo",
+   "wind_detail": "Open-Meteo forecast API (ecmwf_ifs025)",
+   "wind_available": true,
+   "wind": {
+    "model_ms": 11.2,
+    "model_mean6h_ms": 10.2,
+    "radar_ms": 7.9
+   },
+   "assessable_pct": 99.5,
+   "slices": [
+    "S1D_IW_GRDH_1SDV_20260926T190345_20260926T190410_004753_008E63"
+   ],
+   "transfer_mb": 108,
+   "processed_utc": "2026-12-07T08:51:02Z",
+   "process_sec": 109
+  },
+  {
+   "pass_id": "20261001_S1D_R060_ASC",
+   "rev": "20261207T084913",
+   "date_utc": "2026-10-01T19:11:44Z",
+   "t_start_utc": "2026-10-01T19:11:12",
+   "t_end_utc": "2026-10-01T19:12:16",
+   "platform": "S1D",
+   "relative_orbit": 60,
+   "orbit_direction": "ASCENDING",
+   "orbit_code": "R060_ASC",
+   "mode": "EW",
+   "resolution_m": 40.0,
+   "heading_deg": 347.7,
+   "incidence_deg": [
+    19.87,
+    47.02
+   ],
+   "sea_km2": 24369,
+   "bounds": {
+    "west": -17.03069,
+    "south": 22.78796,
+    "east": -15.25723,
+    "north": 24.61551
+   },
+   "counts": {
+    "slicks": 1,
+    "slicks_with_source": 0,
+    "vessels": 15,
+    "fixed": 3,
+    "slicks_recurring": 3,
+    "slicks_calm": 0
+   },
+   "vessels_detected": true,
+   "model_src": "open_meteo",
+   "wind_detail": "Open-Meteo forecast API (ecmwf_ifs025)",
+   "wind_available": true,
+   "wind": {
+    "model_ms": 9.3,
+    "model_mean6h_ms": 9.1,
+    "radar_ms": 7.0
+   },
+   "assessable_pct": 99.8,
+   "slices": [
+    "S1D_EW_GRDM_1SDV_20261001T191112_20261001T191216_004826_009101"
+   ],
+   "transfer_mb": 53,
+   "processed_utc": "2026-12-07T08:49:13Z",
+   "process_sec": 56
+  },
+  {
+   "pass_id": "20261005_S1C_R023_DES",
+   "rev": "20261207T084817",
+   "date_utc": "2026-10-05T06:54:56Z",
+   "t_start_utc": "2026-10-05T06:54:31",
+   "t_end_utc": "2026-10-05T06:55:21",
+   "platform": "S1C",
+   "relative_orbit": 23,
+   "orbit_direction": "DESCENDING",
+   "orbit_code": "R023_DES",
+   "mode": "IW",
+   "resolution_m": 20.0,
+   "heading_deg": 192.4,
+   "incidence_deg": [
+    30.77,
+    46.63
+   ],
+   "sea_km2": 9155,
+   "bounds": {
+    "west": -16.43974,
+    "south": 22.79711,
+    "east": -15.19488,
+    "north": 24.60694
+   },
+   "counts": {
+    "slicks": 0,
+    "slicks_with_source": 0,
+    "vessels": 27,
+    "fixed": 3,
+    "slicks_recurring": 1,
+    "slicks_calm": 0
+   },
+   "vessels_detected": true,
+   "model_src": "open_meteo",
+   "wind_detail": "Open-Meteo forecast API (ecmwf_ifs025)",
+   "wind_available": true,
+   "wind": {
+    "model_ms": 1.7,
+    "model_mean6h_ms": 3.5,
+    "radar_ms": 1.8
+   },
+   "assessable_pct": 4.0,
+   "slices": [
+    "S1C_IW_GRDH_1SDV_20261005T065431_20261005T065456_009746_013691",
+    "S1C_IW_GRDH_1SDV_20261005T065456_20261005T065521_009746_013691"
+   ],
+   "transfer_mb": 180,
+   "processed_utc": "2026-12-07T08:48:17Z",
+   "process_sec": 134
+  },
+  {
+   "pass_id": "20261007_S1C_R060_ASC",
+   "rev": "20261207T084602",
+   "date_utc": "2026-10-07T19:11:31Z",
+   "t_start_utc": "2026-10-07T19:10:59",
+   "t_end_utc": "2026-10-07T19:12:04",
+   "platform": "S1C",
+   "relative_orbit": 60,
+   "orbit_direction": "ASCENDING",
+   "orbit_code": "R060_ASC",
+   "mode": "EW",
+   "resolution_m": 40.0,
+   "heading_deg": 347.7,
+   "incidence_deg": [
+    19.87,
+    47.02
+   ],
+   "sea_km2": 24370,
+   "bounds": {
+    "west": -17.03069,
+    "south": 22.78796,
+    "east": -15.25723,
+    "north": 24.61551
+   },
+   "counts": {
+    "slicks": 0,
+    "slicks_with_source": 0,
+    "vessels": 12,
+    "fixed": 2,
+    "slicks_recurring": 4,
+    "slicks_calm": 0
+   },
+   "vessels_detected": true,
+   "model_src": "open_meteo",
+   "wind_detail": "Open-Meteo forecast API (ecmwf_ifs025)",
+   "wind_available": true,
+   "wind": {
+    "model_ms": 8.5,
+    "model_mean6h_ms": 7.9,
+    "radar_ms": 6.8
+   },
+   "assessable_pct": 99.8,
+   "slices": [
+    "S1C_EW_GRDM_1SDV_20261007T191059_20261007T191204_009783_0137C8"
+   ],
+   "transfer_mb": 52,
+   "processed_utc": "2026-12-07T08:46:02Z",
+   "process_sec": 70
+  },
+  {
+   "pass_id": "20261008_S1D_R162_ASC",
+   "rev": "20261207T084452",
+   "date_utc": "2026-10-08T19:03:45Z",
+   "t_start_utc": "2026-10-08T19:03:20",
+   "t_end_utc": "2026-10-08T19:04:10",
+   "platform": "S1D",
+   "relative_orbit": 162,
+   "orbit_direction": "ASCENDING",
+   "orbit_code": "R162_ASC",
+   "mode": "IW",
+   "resolution_m": 20.0,
+   "heading_deg": 347.6,
+   "incidence_deg": [
+    30.74,
+    46.02
+   ],
+   "sea_km2": 3875,
+   "bounds": {
+    "west": -15.98149,
+    "south": 23.72535,
+    "east": -15.19623,
+    "north": 24.60694
+   },
+   "counts": {
+    "slicks": 0,
+    "slicks_with_source": 0,
+    "vessels": 5,
+    "fixed": 3,
+    "slicks_recurring": 3,
+    "slicks_calm": 0
+   },
+   "vessels_detected": true,
+   "model_src": "open_meteo",
+   "wind_detail": "Open-Meteo forecast API (ecmwf_ifs025)",
+   "wind_available": true,
+   "wind": {
+    "model_ms": 8.4,
+    "model_mean6h_ms": 8.1,
+    "radar_ms": 6.1
+   },
+   "assessable_pct": 99.6,
+   "slices": [
+    "S1D_IW_GRDH_1SDV_20261008T190345_20261008T190410_004928_00948E"
+   ],
+   "transfer_mb": 105,
+   "processed_utc": "2026-12-07T08:44:52Z",
+   "process_sec": 81
+  },
+  {
+   "pass_id": "20261013_S1D_R060_ASC",
+   "rev": "20261207T084331",
+   "date_utc": "2026-10-13T19:11:44Z",
+   "t_start_utc": "2026-10-13T19:11:12",
+   "t_end_utc": "2026-10-13T19:12:16",
+   "platform": "S1D",
+   "relative_orbit": 60,
+   "orbit_direction": "ASCENDING",
+   "orbit_code": "R060_ASC",
+   "mode": "EW",
+   "resolution_m": 40.0,
+   "heading_deg": 347.7,
+   "incidence_deg": [
+    19.87,
+    47.02
+   ],
+   "sea_km2": 24371,
+   "bounds": {
+    "west": -17.03069,
+    "south": 22.78796,
+    "east": -15.25723,
+    "north": 24.61551
+   },
+   "counts": {
+    "slicks": 0,
+    "slicks_with_source": 0,
+    "vessels": 25,
+    "fixed": 2,
+    "slicks_recurring": 6,
+    "slicks_calm": 0
+   },
+   "vessels_detected": true,
+   "model_src": "open_meteo",
+   "wind_detail": "Open-Meteo forecast API (ecmwf_ifs025)",
+   "wind_available": true,
+   "wind": {
+    "model_ms": 7.4,
+    "model_mean6h_ms": 7.2,
+    "radar_ms": 6.3
+   },
+   "assessable_pct": 99.8,
+   "slices": [
+    "S1D_EW_GRDM_1SDV_20261013T191112_20261013T191216_005001_009721"
+   ],
+   "transfer_mb": 53,
+   "processed_utc": "2026-12-07T08:43:31Z",
+   "process_sec": 82
+  },
+  {
+   "pass_id": "20261017_S1C_R023_DES",
+   "rev": "20261207T084209",
+   "date_utc": "2026-10-17T06:54:55Z",
+   "t_start_utc": "2026-10-17T06:54:30",
+   "t_end_utc": "2026-10-17T06:55:20",
+   "platform": "S1C",
+   "relative_orbit": 23,
+   "orbit_direction": "DESCENDING",
+   "orbit_code": "R023_DES",
+   "mode": "IW",
+   "resolution_m": 20.0,
+   "heading_deg": 192.4,
+   "incidence_deg": [
+    30.76,
+    46.63
+   ],
+   "sea_km2": 9113,
+   "bounds": {
+    "west": -16.43658,
+    "south": 22.79714,
+    "east": -15.19488,
+    "north": 24.60694
+   },
+   "counts": {
+    "slicks": 1,
+    "slicks_with_source": 1,
+    "vessels": 36,
+    "fixed": 3,
+    "slicks_recurring": 3,
+    "slicks_calm": 0
+   },
+   "vessels_detected": true,
+   "model_src": "open_meteo",
+   "wind_detail": "Open-Meteo forecast API (ecmwf_ifs025)",
+   "wind_available": true,
+   "wind": {
+    "model_ms": 7.2,
+    "model_mean6h_ms": 7.7,
+    "radar_ms": 5.0
+   },
+   "assessable_pct": 89.1,
+   "slices": [
+    "S1C_IW_GRDH_1SDV_20261017T065430_20261017T065455_009921_013C72",
+    "S1C_IW_GRDH_1SDV_20261017T065455_20261017T065520_009921_013C72"
+   ],
+   "transfer_mb": 189,
+   "processed_utc": "2026-12-07T08:42:09Z",
+   "process_sec": 119
+  },
+  {
+   "pass_id": "20261019_S1C_R060_ASC",
+   "rev": "20261207T084010",
+   "date_utc": "2026-10-19T19:11:31Z",
+   "t_start_utc": "2026-10-19T19:10:59",
+   "t_end_utc": "2026-10-19T19:12:04",
+   "platform": "S1C",
+   "relative_orbit": 60,
+   "orbit_direction": "ASCENDING",
+   "orbit_code": "R060_ASC",
+   "mode": "EW",
+   "resolution_m": 40.0,
+   "heading_deg": 347.7,
+   "incidence_deg": [
+    19.86,
+    47.02
+   ],
+   "sea_km2": 24368,
+   "bounds": {
+    "west": -17.03069,
+    "south": 22.78796,
+    "east": -15.25723,
+    "north": 24.61551
+   },
+   "counts": {
+    "slicks": 0,
+    "slicks_with_source": 0,
+    "vessels": 19,
+    "fixed": 3,
+    "slicks_recurring": 3,
+    "slicks_calm": 0
+   },
+   "vessels_detected": true,
+   "model_src": "open_meteo",
+   "wind_detail": "Open-Meteo archive API (ERA5)",
+   "wind_available": true,
+   "wind": {
+    "model_ms": 6.9,
+    "model_mean6h_ms": 6.2,
+    "radar_ms": 4.9
+   },
+   "assessable_pct": 99.8,
+   "slices": [
+    "S1C_EW_GRDM_1SDV_20261019T191059_20261019T191204_009958_013DA7"
+   ],
+   "transfer_mb": 50,
+   "processed_utc": "2026-12-07T08:40:10Z",
+   "process_sec": 89
+  },
+  {
+   "pass_id": "20261020_S1D_R162_ASC",
+   "rev": "20261207T083841",
+   "date_utc": "2026-10-20T19:03:45Z",
+   "t_start_utc": "2026-10-20T19:03:20",
+   "t_end_utc": "2026-10-20T19:04:10",
+   "platform": "S1D",
+   "relative_orbit": 162,
+   "orbit_direction": "ASCENDING",
+   "orbit_code": "R162_ASC",
+   "mode": "IW",
+   "resolution_m": 20.0,
+   "heading_deg": 347.6,
+   "incidence_deg": [
+    30.74,
+    46.02
+   ],
+   "sea_km2": 3879,
+   "bounds": {
+    "west": -15.98149,
+    "south": 23.72535,
+    "east": -15.19623,
+    "north": 24.60694
+   },
+   "counts": {
+    "slicks": 1,
+    "slicks_with_source": 0,
+    "vessels": 7,
+    "fixed": 2,
+    "slicks_recurring": 3,
+    "slicks_calm": 1
+   },
+   "vessels_detected": true,
+   "model_src": "open_meteo",
+   "wind_detail": "Open-Meteo forecast API (ecmwf_ifs025)",
+   "wind_available": true,
+   "wind": {
+    "model_ms": 4.2,
+    "model_mean6h_ms": 3.6,
+    "radar_ms": 3.8
+   },
+   "assessable_pct": 86.0,
+   "slices": [
+    "S1D_IW_GRDH_1SDV_20261020T190345_20261020T190410_005103_009A91"
+   ],
+   "transfer_mb": 104,
+   "processed_utc": "2026-12-07T08:38:41Z",
+   "process_sec": 109
+  },
+  {
+   "pass_id": "20261025_S1D_R060_ASC",
+   "rev": "20261207T083652",
+   "date_utc": "2026-10-25T19:11:44Z",
+   "t_start_utc": "2026-10-25T19:11:12",
+   "t_end_utc": "2026-10-25T19:12:17",
+   "platform": "S1D",
+   "relative_orbit": 60,
+   "orbit_direction": "ASCENDING",
+   "orbit_code": "R060_ASC",
+   "mode": "EW",
+   "resolution_m": 40.0,
+   "heading_deg": 347.7,
+   "incidence_deg": [
+    19.87,
+    47.02
+   ],
+   "sea_km2": 24370,
+   "bounds": {
+    "west": -17.03069,
+    "south": 22.78796,
+    "east": -15.25723,
+    "north": 24.61551
+   },
+   "counts": {
+    "slicks": 2,
+    "slicks_with_source": 0,
+    "vessels": 19,
+    "fixed": 3,
+    "slicks_recurring": 7,
+    "slicks_calm": 0
+   },
+   "vessels_detected": true,
+   "model_src": "open_meteo",
+   "wind_detail": "Open-Meteo forecast API (ecmwf_ifs025)",
+   "wind_available": true,
+   "wind": {
+    "model_ms": 5.3,
+    "model_mean6h_ms": 5.6,
+    "radar_ms": 4.1
+   },
+   "assessable_pct": 99.1,
+   "slices": [
+    "S1D_EW_GRDM_1SDV_20261025T191112_20261025T191217_005176_009D22"
+   ],
+   "transfer_mb": 51,
+   "processed_utc": "2026-12-07T08:36:52Z",
+   "process_sec": 65
+  },
+  {
+   "pass_id": "20261029_S1C_R023_DES",
+   "rev": "20261207T083546",
+   "date_utc": "2026-10-29T06:54:55Z",
+   "t_start_utc": "2026-10-29T06:54:30",
+   "t_end_utc": "2026-10-29T06:55:20",
+   "platform": "S1C",
+   "relative_orbit": 23,
+   "orbit_direction": "DESCENDING",
+   "orbit_code": "R023_DES",
+   "mode": "IW",
+   "resolution_m": 20.0,
+   "heading_deg": 192.4,
+   "incidence_deg": [
+    30.76,
+    46.63
+   ],
+   "sea_km2": 9126,
+   "bounds": {
+    "west": -16.43974,
+    "south": 22.79711,
+    "east": -15.19488,
+    "north": 24.60694
+   },
+   "counts": {
+    "slicks": 5,
+    "slicks_with_source": 1,
+    "vessels": 31,
+    "fixed": 5,
+    "slicks_recurring": 6,
+    "slicks_calm": 5
+   },
+   "vessels_detected": true,
+   "model_src": "open_meteo",
+   "wind_detail": "Open-Meteo archive API (ERA5)",
+   "wind_available": true,
+   "wind": {
+    "model_ms": 5.4,
+    "model_mean6h_ms": 5.9,
+    "radar_ms": 4.2
+   },
+   "assessable_pct": 73.1,
+   "slices": [
+    "S1C_IW_GRDH_1SDV_20261029T065430_20261029T065455_010096_014270",
+    "S1C_IW_GRDH_1SDV_20261029T065455_20261029T065520_010096_014270"
+   ],
+   "transfer_mb": 187,
+   "processed_utc": "2026-12-07T08:35:46Z",
+   "process_sec": 151
+  },
   {
    "pass_id": "20261031_S1C_R060_ASC",
    "rev": "20261207T083315",
@@ -111,10 +702,10 @@
    "counts": {
     "slicks": 8,
     "slicks_with_source": 4,
-    "vessels": 17,
-    "fixed": 1,
-    "slicks_recurring": 3,
-    "slicks_calm": 3
+    "vessels": 16,
+    "fixed": 2,
+    "slicks_recurring": 4,
+    "slicks_calm": 2
    },
    "vessels_detected": true,
    "model_src": "open_meteo",
@@ -160,8 +751,8 @@
    "counts": {
     "slicks": 0,
     "slicks_with_source": 0,
-    "vessels": 5,
-    "fixed": 3,
+    "vessels": 4,
+    "fixed": 4,
     "slicks_recurring": 0,
     "slicks_calm": 0
    },
@@ -209,8 +800,8 @@
    "counts": {
     "slicks": 8,
     "slicks_with_source": 2,
-    "vessels": 12,
-    "fixed": 2,
+    "vessels": 13,
+    "fixed": 1,
     "slicks_recurring": 3,
     "slicks_calm": 0
    },
@@ -258,8 +849,8 @@
    "counts": {
     "slicks": 0,
     "slicks_with_source": 0,
-    "vessels": 25,
-    "fixed": 4,
+    "vessels": 23,
+    "fixed": 6,
     "slicks_recurring": 1,
     "slicks_calm": 2
    },
@@ -357,8 +948,8 @@
    "counts": {
     "slicks": 0,
     "slicks_with_source": 0,
-    "vessels": 6,
-    "fixed": 0,
+    "vessels": 3,
+    "fixed": 3,
     "slicks_recurring": 1,
     "slicks_calm": 0
    },
@@ -455,8 +1046,8 @@
    "counts": {
     "slicks": 0,
     "slicks_with_source": 0,
-    "vessels": 24,
-    "fixed": 5,
+    "vessels": 22,
+    "fixed": 7,
     "slicks_recurring": 4,
     "slicks_calm": 0
    },
@@ -603,8 +1194,8 @@
    "counts": {
     "slicks": 0,
     "slicks_with_source": 0,
-    "vessels": 31,
-    "fixed": 1,
+    "vessels": 30,
+    "fixed": 2,
     "slicks_recurring": 1,
     "slicks_calm": 0
    },
@@ -652,8 +1243,8 @@
    "counts": {
     "slicks": 1,
     "slicks_with_source": 1,
-    "vessels": 28,
-    "fixed": 2,
+    "vessels": 29,
+    "fixed": 1,
     "slicks_recurring": 1,
     "slicks_calm": 1
    },
@@ -727,7 +1318,7 @@
  ],
  "fixed_objects": {
   "file": "static_targets.geojson",
-  "n": 6,
+  "n": 13,
   "rule": "static_targets_v1",
   "match_m": 80.0,
   "min_passes": 3,
