@@ -76,6 +76,8 @@ jobs:
       - name: Commit new passes
         id: commit
         if: always()
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -89,6 +91,12 @@ jobs:
             git pull --rebase origin "$PUBLISH_BRANCH" && git push origin "HEAD:$PUBLISH_BRANCH" && break
             sleep $((attempt * 10))
           done
+          # Keep the repository's default branch in step too: scheduled workflows and the
+          # Pages deployment read it when it is not the publish branch.
+          if [ -n "$DEFAULT_BRANCH" ] && [ "$DEFAULT_BRANCH" != "$PUBLISH_BRANCH" ]; then
+            git push origin "HEAD:refs/heads/$DEFAULT_BRANCH" \
+              || echo "::warning::$DEFAULT_BRANCH has diverged from $PUBLISH_BRANCH; passes were published to $PUBLISH_BRANCH only"
+          fi
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
       # A push made with the workflow token does not start other workflows, so ask for the
