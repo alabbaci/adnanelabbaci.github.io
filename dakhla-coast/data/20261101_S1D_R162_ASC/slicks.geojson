@@ -1,0 +1,1 @@
+{"type":"FeatureCollection","features":[],"properties":{"pass_id":"20261101_S1D_R162_ASC","gate":"C","detector":"low-backscatter slick detection, hybrid wind gate C","data_status":"gate_c","n_features":0,"model_src":"open_meteo","wind_detail":"Open-Meteo forecast API (ecmwf_ifs025)","wording":"slick candidate (low-backscatter feature); not confirmed oil"}}

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#06090a">
+<title>Dakhla Coast Monitor · Radar watch of the sea off Dakhla</title>
+<meta name="description" content="Every Sentinel-1 radar pass over the Atlantic coast of Dakhla, processed automatically: vessels seen by radar, dark slick candidates, the wind at pass time, and the live sea state, on one map from open data.">
+<link rel="stylesheet" href="../vendor/maplibre-gl-5.6.2.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map" aria-label="Map of the sea off Dakhla"></div>
+
+<header class="topbar">
+  <a class="brand" href="./" aria-label="Dakhla Coast Monitor">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="16" r="6.5" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/><path d="M16 16L26 8" stroke="var(--water)" stroke-width="2" stroke-linecap="round"/><circle cx="21.5" cy="19.5" r="1.7" fill="var(--water)"/><circle cx="11" cy="12" r="1.2" fill="currentColor"/></svg>
+    <span><b>DAKHLA COAST</b><i>Radar watch · vessels &amp; slick candidates</i></span>
+  </a>
+  <div class="status" role="status">
+    <span class="kv"><i>LOCAL</i><b id="clock-local">--:--:--</b></span>
+    <span class="kv"><i>ZULU</i><b id="clock-utc">--:--:--</b></span>
+    <span class="kv feeds" id="feeds" title="Feed status"></span>
+    <button id="next-chip" class="chip lvl-0" title="Next Sentinel-1 pass over the coast">NEXT PASS —</button>
+    <button id="btn-about" class="ghost">? Method</button>
+  </div>
+</header>
+
+<button id="btn-layers" class="drawer-btn left" aria-controls="layers">Passes</button>
+<button id="btn-intel" class="drawer-btn right" aria-controls="intel">Intel</button>
+
+<aside id="layers" class="panel left" aria-label="Radar passes and map layers">
+  <h2>Radar passes <span id="pass-total"></span></h2>
+  <div class="stepper">
+    <button id="pass-prev" aria-label="Older pass">◀</button>
+    <b id="pass-label">—</b>
+    <button id="pass-next" aria-label="Newer pass">▶</button>
+  </div>
+  <div id="pass-list" class="passlist" role="listbox" aria-label="Passes, newest first"></div>
+  <h2>Layers</h2>
+  <div id="layer-list"></div>
+  <label class="slider"><span>Radar opacity</span><input id="radar-opacity" type="range" min="0" max="100" value="92"></label>
+  <div id="legend" class="legend"></div>
+</aside>
+
+<aside id="intel" class="panel right" aria-label="Pass results and live sea state">
+  <section id="card-selected" class="card selected" hidden></section>
+  <section class="card" id="card-pass">
+    <h3>This pass <small id="pass-age"></small></h3>
+    <div id="pass-body" class="skeleton">Loading passes…</div>
+  </section>
+  <section class="card">
+    <h3>Slick candidates <small id="slick-count"></small></h3>
+    <div id="slick-list" class="skeleton">—</div>
+    <p class="note">Dark, smooth patches on the radar image. Most are natural on this coast (plankton films, calm wind patches, rain). Not confirmed oil.</p>
+  </section>
+  <section class="card">
+    <h3>Radar vessels <small id="vessel-count"></small></h3>
+    <div id="vessel-list" class="skeleton">—</div>
+    <p class="note" id="vessel-note">Bright radar targets at sea. No AIS is checked, so a target has no name or flag.</p>
+  </section>
+  <section class="card">
+    <h3>Sea now <small id="now-time"></small></h3>
+    <div id="now-body" class="skeleton">Loading live conditions…</div>
+  </section>
+  <section class="card">
+    <h3>Wind &amp; next passes <small>m/s, shelf off Dakhla</small></h3>
+    <canvas id="chart-wind" height="130"></canvas>
+    <div id="next-list"></div>
+    <p class="note">Shaded band: 3 to 12 m/s, the wind range in which radar can tell a slick from the sea around it. Vertical lines: coming passes.</p>
+  </section>
+  <section class="card">
+    <h3>Activity <small>targets per pass</small></h3>
+    <canvas id="chart-activity" height="110"></canvas>
+    <p class="note" id="activity-note"></p>
+  </section>
+</aside>
+
+<div class="viewctl" role="group" aria-label="View">
+  <div class="seg" id="basemap"><button data-b="night" class="on">Night</button><button data-b="sat">Sat</button></div>
+  <button id="btn-home" class="ghost" title="Fit the whole study area">⌂ Coast</button>
+  <button id="btn-bay" class="ghost" title="Zoom to the peninsula and the bay">◉ Bay</button>
+  <button id="btn-pass" class="ghost" title="Fit the area covered by this pass">▣ Pass</button>
+</div>
+
+<footer class="ticker">
+  <span id="cursor" class="cursor">— , —</span>
+  <div class="ticker-track"><div id="ticker-items"></div></div>
+  <span class="live" id="live"><i></i><span id="live-text">LIVE</span></span>
+</footer>
+
+<dialog id="about">
+  <button class="close" id="about-close" aria-label="Close">×</button>
+  <h2>Dakhla Coast Monitor: how it works</h2>
+  <p>The Sentinel-1 satellites image this coast with radar every few days, day or night and through cloud. Each time a new pass is published, a scheduled job reads the sea part of the image, finds bright targets (vessels) and dark patches (slick candidates), and adds the pass to this map. Nothing is drawn by hand.</p>
+  <h3>What you see</h3>
+  <ul>
+    <li><b>Radar image</b>: backscatter of the sea surface (VV), calibrated, with land removed. Rough sea is bright, smooth sea is dark.</li>
+    <li><b>Radar vessels</b>: targets much brighter than the sea around them, seen in both radar channels. A detection has a position and, on 20 m passes, a rough size. <b>No AIS is checked</b>: a target has no name, flag or activity, and a small wooden boat may not show at all.</li>
+    <li><b>Fixed objects</b>: targets that come back at the same place in at least <span id="about-minpass">3</span> passes over <span id="about-span">10</span> days or more: buoys, cages, wrecks, jetty heads, long-moored hulls. The list is learnt from the detections, not surveyed.</li>
+    <li><b>Slick candidates</b>: dark patches of at least 1 km² that are at least 4 dB darker than their surroundings, in places where the wind was right for seeing them. They are <b>not confirmed oil</b>. On this upwelling coast most dark patches are natural: plankton films, sheltered or calm water, rain cells, internal waves.</li>
+    <li><b>Dark patches set aside</b>: a patch that is dark at the same place in at least 3 passes is shown as a <b>recurring dark area</b> (shoal, tidal flat, sheltered water). A patch where the radar-derived wind around it is under 4 m/s, or the model wind under 3 m/s, is shown as a <b>calm-water patch</b>. Both stay on the map in pale colours and are not counted as slick candidates.</li>
+    <li><b>Possible source</b>: a vessel or fixed object within 1 km of a slick, or within 10 km upwind of it. It is a pointer for a closer look, not evidence.</li>
+    <li><b>Wind at pass time</b>: ECMWF model wind from Open-Meteo, and the wind speed the radar itself implies (CMOD5.n). When the wind service does not answer, the pass is shown with radar wind only and processed again later.</li>
+    <li><b>Sea now, wind forecast</b>: Open-Meteo forecast and marine models for one point on the shelf, read live by your browser. Model output, not a buoy.</li>
+  </ul>
+  <h3>The passes</h3>
+  <table id="about-orbits"></table>
+  <p>A pass reaches the map some hours after the satellite flies over: the image has to be downlinked, processed by ESA, mirrored to the public archive, then picked up by the next scheduled run here.</p>
+  <h3>Limits</h3>
+  <ul>
+    <li>Radar sees a slick only with wind between about 3 and 12 m/s. In calm weather the whole sea is dark; in strong wind films break up.</li>
+    <li>Nothing is detected within 200 m of the shore, and the 20 m passes stop about 45 km offshore. The 40 m passes cover the whole box but miss small boats.</li>
+    <li>One image every few days is a snapshot, not tracking. Two detections in two passes are not known to be the same vessel.</li>
+    <li>This is a screening tool. It is <b>not an official pollution or fisheries report</b>.</li>
+  </ul>
+  <p class="muted">Method adapted from <a href="https://github.com/masoudrbd/maritime-monitor" rel="noopener">maritime-monitor</a> by Masoud Banafsheh (MIT licence), built for the Strait of Hormuz and ported here to the Dakhla coast. Contains modified Copernicus Sentinel data, read from the Microsoft Planetary Computer. Wind and sea state: Open-Meteo. Coastline: Overture Maps. Daily satellite imagery: NASA GIBS. Map © MapLibre; basemaps © Esri and its data providers.</p>
+</dialog>
+
+<script src="../vendor/maplibre-gl-5.6.2.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+# Only for build_masks.py (reads the Overture Maps coastline from S3)
+-r requirements.txt
+pyarrow>=16
+s3fs>=2024.6

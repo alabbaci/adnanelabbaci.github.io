@@ -1,0 +1,49 @@
+{
+ "pass_id": "20261106_S1D_R060_ASC",
+ "rev": "20261207T083020",
+ "date_utc": "2026-11-06T19:11:44Z",
+ "t_start_utc": "2026-11-06T19:11:12",
+ "t_end_utc": "2026-11-06T19:12:16",
+ "platform": "S1D",
+ "relative_orbit": 60,
+ "orbit_direction": "ASCENDING",
+ "orbit_code": "R060_ASC",
+ "mode": "EW",
+ "resolution_m": 40.0,
+ "heading_deg": 347.7,
+ "incidence_deg": [
+  19.86,
+  47.02
+ ],
+ "sea_km2": 24370,
+ "bounds": {
+  "west": -17.03069,
+  "south": 22.78796,
+  "east": -15.25723,
+  "north": 24.61551
+ },
+ "counts": {
+  "slicks": 8,
+  "slicks_with_source": 2,
+  "vessels": 12,
+  "fixed": 2,
+  "slicks_recurring": 3,
+  "slicks_calm": 0
+ },
+ "vessels_detected": true,
+ "model_src": "open_meteo",
+ "wind_detail": "Open-Meteo forecast API (ecmwf_ifs025)",
+ "wind_available": true,
+ "wind": {
+  "model_ms": 6.1,
+  "model_mean6h_ms": 5.7,
+  "radar_ms": 4.6
+ },
+ "assessable_pct": 99.8,
+ "slices": [
+  "S1D_EW_GRDM_1SDV_20261106T191112_20261106T191216_005351_00A31C"
+ ],
+ "transfer_mb": 52,
+ "processed_utc": "2026-12-07T08:30:20Z",
+ "process_sec": 62
+}

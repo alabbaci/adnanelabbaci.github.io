@@ -1,0 +1,21 @@
+{
+ "pass_id": "20261204_S1C_R023_DES",
+ "crs": "EPSG:3857",
+ "width": 1930,
+ "height": 3072,
+ "bounds": {
+  "west": -16.43658,
+  "south": 22.79714,
+  "east": -15.19488,
+  "north": 24.60694
+ },
+ "pixel_m": 65.6,
+ "stretch_db": [
+  -28.41,
+  -16.78
+ ],
+ "source": "Sentinel-1 VV sigma0",
+ "bytes": 578742,
+ "sea_fraction": 0.3619,
+ "credit": "Contains modified Copernicus Sentinel data"
+}

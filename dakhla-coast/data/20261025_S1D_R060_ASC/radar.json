@@ -1,0 +1,21 @@
+{
+ "pass_id": "20261025_S1D_R060_ASC",
+ "crs": "EPSG:3857",
+ "width": 1820,
+ "height": 2048,
+ "bounds": {
+  "west": -17.03069,
+  "south": 22.78796,
+  "east": -15.25723,
+  "north": 24.61551
+ },
+ "pixel_m": 99.3,
+ "stretch_db": [
+  -26.81,
+  -16.01
+ ],
+ "source": "Sentinel-1 VV sigma0",
+ "bytes": 647668,
+ "sea_fraction": 0.6684,
+ "credit": "Contains modified Copernicus Sentinel data"
+}

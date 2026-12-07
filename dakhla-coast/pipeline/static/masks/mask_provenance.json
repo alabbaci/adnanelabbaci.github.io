@@ -1,0 +1,27 @@
+{
+ "source": "Overture Maps 2026-11-18.0, theme=base type=water class=ocean; land = box minus ocean",
+ "crs": "EPSG:32628",
+ "bbox_utm": [
+  294400.0,
+  2521200.0,
+  480000.0,
+  2722400.0
+ ],
+ "coast_buffer_m": 200.0,
+ "grids": {
+  "20m": {
+   "width": 9280,
+   "height": 10060,
+   "land_km2": 12140.8,
+   "sea_km2": 25201.9,
+   "sea_outside_buffer_km2": 25125.2
+  },
+  "40m": {
+   "width": 4640,
+   "height": 5030,
+   "land_km2": 12146.1,
+   "sea_km2": 25196.6,
+   "sea_outside_buffer_km2": 25120.8
+  }
+ }
+}
