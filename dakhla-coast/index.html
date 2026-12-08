@@ -3,91 +3,122 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#06090a">
+<meta name="theme-color" content="#0d1b21">
 <title>Dakhla Coast Monitor · Radar watch of the sea off Dakhla</title>
 <meta name="description" content="Every Sentinel-1 radar pass over the Atlantic coast of Dakhla, processed automatically: vessels seen by radar, dark slick candidates, the wind at pass time, and the live sea state, on one map from open data.">
+<link rel="preload" href="fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../vendor/maplibre-gl-5.6.2.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div id="map" aria-label="Map of the sea off Dakhla"></div>
+<div class="atmo" aria-hidden="true"></div>
 
-<header class="topbar">
-  <a class="brand" href="./" aria-label="Dakhla Coast Monitor">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="16" r="6.5" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/><path d="M16 16L26 8" stroke="var(--water)" stroke-width="2" stroke-linecap="round"/><circle cx="21.5" cy="19.5" r="1.7" fill="var(--water)"/><circle cx="11" cy="12" r="1.2" fill="currentColor"/></svg>
-    <span><b>DAKHLA COAST</b><i>Radar watch · vessels &amp; slick candidates</i></span>
-  </a>
-  <div class="status" role="status">
-    <span class="kv"><i>LOCAL</i><b id="clock-local">--:--:--</b></span>
-    <span class="kv"><i>ZULU</i><b id="clock-utc">--:--:--</b></span>
-    <span class="kv feeds" id="feeds" title="Feed status"></span>
-    <button id="next-chip" class="chip lvl-0" title="Next Sentinel-1 pass over the coast">NEXT PASS —</button>
-    <button id="btn-about" class="ghost">? Method</button>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-passes" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3.5 21 8l-9 4.5L3 8z"/><path d="M3 12.2 12 16.7l9-4.5"/><path d="M3 16.2 12 20.7l9-4.5"/></symbol>
+    <symbol id="i-coast" viewBox="0 0 24 24"><path d="M3 15c2.2-1.8 3.8-1.8 6 0s3.800 1.800 6 0 3.800-1.800 6 0"/><path d="M3 19.500c2.200-1.800 3.800-1.800 6 0s3.800 1.800 6 0 3.800-1.800 6 0"/><path d="M12 3v7.500M8.500 7 12 3.500 15.500 7"/></symbol>
+    <symbol id="i-bay" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.6"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+    <symbol id="i-frame" viewBox="0 0 24 24"><path d="M4 9V5.500A1.500 1.500 0 0 1 5.500 4H9M15 4h3.500A1.500 1.500 0 0 1 20 5.500V9M20 15v3.500a1.500 1.500 0 0 1-1.500 1.500H15M9 20H5.500A1.500 1.500 0 0 1 4 18.500V15"/><rect x="9" y="9" width="6" height="6" rx="1"/></symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3 20 7.500v9L12 21l-8-4.500v-9z"/><path d="M4 7.500 12 12l8-4.500M12 12v9"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c2.800 2.600 2.800 14.400 0 17M12 3.500c-2.800 2.600-2.800 14.400 0 17"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 11v5.500"/><circle cx="12" cy="7.800" r=".6" fill="currentColor"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M12 3 18.500 20 12 16.200 5.500 20z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m14.500 6-6 6 6 6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.500 6 6 6-6 6"/></symbol>
+    <symbol id="i-slick" viewBox="0 0 24 24"><path d="M12 3.500c3.500 4.200 5.500 7.200 5.500 10a5.500 5.500 0 0 1-11 0c0-2.800 2-5.800 5.500-10z"/></symbol>
+    <symbol id="i-vessel" viewBox="0 0 24 24"><path d="M4 14h16l-2.200 5H6.200z"/><path d="M8 14V8.500h5l3 5.500M12 8.500V5"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M12 4 21 19.500H3z"/><path d="M12 10v4.500"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500M11 8.500v5M8.500 11h5"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <header class="topbar">
+    <a class="pill brand" href="./" aria-label="Dakhla Coast Monitor">
+      <span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.500c2.700-2 5.300-2 8 0s5.300 2 8 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M12 5v6M9 8.200 12 5l3 3.200" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <b>Dakhla Coast</b>
+    </a>
+    <button id="pass-pill" class="pill ctx" aria-haspopup="listbox" aria-controls="pop-passes" aria-expanded="false" title="Choose a radar pass">
+      <i class="dot"></i><b id="pass-label">Loading…</b><span id="pass-sub"></span><svg class="ic"><use href="#i-chev"/></svg>
+    </button>
+    <label class="pill search" id="search-box">
+      <svg class="ic"><use href="#i-search"/></svg>
+      <input id="search" type="search" placeholder="Search passes, vessels, fixed objects" autocomplete="off" spellcheck="false" aria-label="Search passes, vessels and fixed objects" aria-controls="search-results">
+      <kbd>/</kbd>
+    </label>
+    <div class="status" role="status">
+      <span class="pill stat" id="now-wind" title="Model wind now on the shelf 25 km west of Dakhla"><svg class="ic arrow" id="now-arrow"><use href="#i-arrow"/></svg><b>—</b><span>m/s</span></span>
+      <span class="pill stat" id="now-hs" title="Significant wave height now, same point"><span>Hs</span><b>—</b></span>
+      <span class="pill stat" id="clock" title=""><i class="dot live"></i><b id="clock-utc">--:--:--</b><span>UTC</span></span>
+      <button id="next-chip" class="pill next" title="Next Sentinel-1 pass over the coast">Next pass —</button>
+      <span class="pill feeds" id="feeds" title="Data feeds"></span>
+      <button id="btn-about" class="pill about" title="How it works, and its limits"><svg class="ic"><use href="#i-info"/></svg><span>Method</span></button>
+    </div>
+  </header>
+
+  <nav class="rail" aria-label="Map tools">
+    <button id="btn-passes" title="Radar passes" aria-controls="pop-passes"><svg class="ic"><use href="#i-passes"/></svg></button>
+    <button id="btn-layers" title="Layers and basemap" aria-controls="pop-layers"><svg class="ic"><use href="#i-layers"/></svg></button>
+    <button id="btn-home" title="Fit the whole coast"><svg class="ic"><use href="#i-coast"/></svg></button>
+    <button id="btn-bay" title="Zoom to the peninsula and the bay"><svg class="ic"><use href="#i-bay"/></svg></button>
+    <button id="btn-pass" title="Fit the area covered by this pass"><svg class="ic"><use href="#i-frame"/></svg></button>
+    <button id="btn-3d" title="Tilted view on or off" aria-pressed="false"><svg class="ic"><use href="#i-cube"/></svg></button>
+    <button id="btn-sat" title="Satellite basemap on or off" aria-pressed="false"><svg class="ic"><use href="#i-globe"/></svg></button>
+  </nav>
+
+  <div class="tabs" role="tablist" aria-label="What the map shows" id="tabs">
+    <button role="tab" data-tab="overview" class="on" aria-selected="true">Overview</button>
+    <button role="tab" data-tab="vessels" aria-selected="false">Vessels</button>
+    <button role="tab" data-tab="slicks" aria-selected="false">Slicks <em id="tab-slicks"></em></button>
+    <button role="tab" data-tab="wind" aria-selected="false">Wind</button>
   </div>
-</header>
 
-<button id="btn-layers" class="drawer-btn left" aria-controls="layers">Passes</button>
-<button id="btn-intel" class="drawer-btn right" aria-controls="intel">Intel</button>
+  <div class="scene-gap" aria-hidden="true"></div>
 
-<aside id="layers" class="panel left" aria-label="Radar passes and map layers">
-  <h2>Radar passes <span id="pass-total"></span></h2>
-  <div class="stepper">
-    <button id="pass-prev" aria-label="Older pass">◀</button>
-    <b id="pass-label">—</b>
-    <button id="pass-next" aria-label="Newer pass">▶</button>
+  <section id="pop-passes" class="glass pop" hidden aria-label="Radar passes">
+    <h3>Radar passes <small id="pass-total"></small></h3>
+    <div id="pass-list" class="passlist" role="listbox" aria-label="Passes, newest first"></div>
+  </section>
+  <section id="pop-layers" class="glass pop" hidden aria-label="Layers">
+    <h3>Layers</h3>
+    <div id="layer-list"></div>
+    <label class="slider"><span>Radar opacity</span><input id="radar-opacity" type="range" min="0" max="100" value="92"></label>
+  </section>
+  <section id="search-results" class="glass pop" hidden aria-label="Search results"></section>
+
+  <aside id="detail" class="glass detail" aria-label="Selected pass or object" aria-live="polite">
+    <div class="skeleton">Loading passes…</div>
+  </aside>
+
+  <div class="legend pill" id="legend" aria-label="Legend"></div>
+
+  <div class="dock">
+    <section class="glass card" id="card-wind">
+      <header><h3>Wind off Dakhla</h3><span class="keys" id="wind-keys"></span></header>
+      <div class="headline"><b id="wind-big">—</b><span id="wind-sub"></span><em id="wind-chip" hidden></em></div>
+      <canvas id="chart-wind" height="118"></canvas>
+    </section>
+    <section class="glass card" id="card-rose">
+      <header><h3>Wind rose</h3><small id="rose-span"></small></header>
+      <div id="rose" class="rose"></div>
+      <div class="keys" id="rose-keys"></div>
+    </section>
+    <section class="glass card" id="card-passes">
+      <header><h3>Radar passes</h3><em class="tag" id="timeline-tag"></em></header>
+      <p class="sub" id="timeline-sub"></p>
+      <div id="timeline" class="timeline"></div>
+    </section>
+    <section class="glass card" id="card-findings">
+      <header><h3>Findings <em class="badge" id="find-count" hidden></em></h3>
+        <span class="seg" id="find-seg"><button data-f="slicks" class="on">Slicks</button><button data-f="vessels">Vessels</button></span></header>
+      <div id="findings" class="findings"><div class="skeleton">—</div></div>
+    </section>
   </div>
-  <div id="pass-list" class="passlist" role="listbox" aria-label="Passes, newest first"></div>
-  <h2>Layers</h2>
-  <div id="layer-list"></div>
-  <label class="slider"><span>Radar opacity</span><input id="radar-opacity" type="range" min="0" max="100" value="92"></label>
-  <div id="legend" class="legend"></div>
-</aside>
-
-<aside id="intel" class="panel right" aria-label="Pass results and live sea state">
-  <section id="card-selected" class="card selected" hidden></section>
-  <section class="card" id="card-pass">
-    <h3>This pass <small id="pass-age"></small></h3>
-    <div id="pass-body" class="skeleton">Loading passes…</div>
-  </section>
-  <section class="card">
-    <h3>Slick candidates <small id="slick-count"></small></h3>
-    <div id="slick-list" class="skeleton">—</div>
-    <p class="note">Dark, smooth patches on the radar image. Most are natural on this coast (plankton films, calm wind patches, rain). Not confirmed oil.</p>
-  </section>
-  <section class="card">
-    <h3>Radar vessels <small id="vessel-count"></small></h3>
-    <div id="vessel-list" class="skeleton">—</div>
-    <p class="note" id="vessel-note">Bright radar targets at sea. No AIS is checked, so a target has no name or flag.</p>
-  </section>
-  <section class="card">
-    <h3>Sea now <small id="now-time"></small></h3>
-    <div id="now-body" class="skeleton">Loading live conditions…</div>
-  </section>
-  <section class="card">
-    <h3>Wind &amp; next passes <small>m/s, shelf off Dakhla</small></h3>
-    <canvas id="chart-wind" height="130"></canvas>
-    <div id="next-list"></div>
-    <p class="note">Shaded band: 3 to 12 m/s, the wind range in which radar can tell a slick from the sea around it. Vertical lines: coming passes.</p>
-  </section>
-  <section class="card">
-    <h3>Activity <small>targets per pass</small></h3>
-    <canvas id="chart-activity" height="110"></canvas>
-    <p class="note" id="activity-note"></p>
-  </section>
-</aside>
-
-<div class="viewctl" role="group" aria-label="View">
-  <div class="seg" id="basemap"><button data-b="night" class="on">Night</button><button data-b="sat">Sat</button></div>
-  <button id="btn-home" class="ghost" title="Fit the whole study area">⌂ Coast</button>
-  <button id="btn-bay" class="ghost" title="Zoom to the peninsula and the bay">◉ Bay</button>
-  <button id="btn-pass" class="ghost" title="Fit the area covered by this pass">▣ Pass</button>
 </div>
-
-<footer class="ticker">
-  <span id="cursor" class="cursor">— , —</span>
-  <div class="ticker-track"><div id="ticker-items"></div></div>
-  <span class="live" id="live"><i></i><span id="live-text">LIVE</span></span>
-</footer>
 
 <dialog id="about">
   <button class="close" id="about-close" aria-label="Close">×</button>
@@ -102,7 +133,7 @@
     <li><b>Dark patches set aside</b>: a patch that is dark at the same place in at least 3 passes is shown as a <b>recurring dark area</b> (shoal, tidal flat, sheltered water). A patch where the radar-derived wind around it is under 4 m/s, or the model wind under 3 m/s, is shown as a <b>calm-water patch</b>. Both stay on the map in pale colours and are not counted as slick candidates.</li>
     <li><b>Possible source</b>: a vessel or fixed object within 1 km of a slick, or within 10 km upwind of it. It is a pointer for a closer look, not evidence.</li>
     <li><b>Wind at pass time</b>: ECMWF model wind from Open-Meteo, and the wind speed the radar itself implies (CMOD5.n). When the wind service does not answer, the pass is shown with radar wind only and processed again later.</li>
-    <li><b>Sea now, wind forecast</b>: Open-Meteo forecast and marine models for one point on the shelf, read live by your browser. Model output, not a buoy.</li>
+    <li><b>Wind off Dakhla, wind rose, wave height</b>: Open-Meteo forecast and marine models for one point on the shelf, read live by your browser. Model output, not a buoy. When that service does not answer, the two wind cards show the wind at the time of the passes instead.</li>
   </ul>
   <h3>The passes</h3>
   <table id="about-orbits"></table>
@@ -114,7 +145,7 @@
     <li>One image every few days is a snapshot, not tracking. Two detections in two passes are not known to be the same vessel.</li>
     <li>This is a screening tool. It is <b>not an official pollution or fisheries report</b>.</li>
   </ul>
-  <p class="muted">Method adapted from <a href="https://github.com/masoudrbd/maritime-monitor" rel="noopener">maritime-monitor</a> by Masoud Banafsheh (MIT licence), built for the Strait of Hormuz and ported here to the Dakhla coast. Contains modified Copernicus Sentinel data, read from the Microsoft Planetary Computer. Wind and sea state: Open-Meteo. Coastline: Overture Maps. Daily satellite imagery: NASA GIBS. Map © MapLibre; basemaps © Esri and its data providers.</p>
+  <p class="muted">Method adapted from <a href="https://github.com/masoudrbd/maritime-monitor" rel="noopener">maritime-monitor</a> by Masoud Banafsheh (MIT licence), built for the Strait of Hormuz and ported here to the Dakhla coast. Contains modified Copernicus Sentinel data, read from the Microsoft Planetary Computer. Wind and sea state: Open-Meteo. Coastline: Overture Maps. Daily satellite imagery: NASA GIBS. Map © MapLibre; basemaps © Esri and its data providers. Typeface: Outfit (SIL Open Font License).</p>
 </dialog>
 
 <script src="../vendor/maplibre-gl-5.6.2.js"></script>

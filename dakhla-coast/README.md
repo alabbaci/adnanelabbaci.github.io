@@ -144,24 +144,35 @@ fails is retried with a growing delay and dropped after five failures.
 
 ## The map
 
-- **Pass stepper and list**: every processed pass, newest first; ← and →
-  step through them, and the address of the page keeps the pass
-  (`#20261204_S1C_R023_DES`).
-- **Layers**: radar image with an opacity slider, radar vessels, fixed
-  objects, slick candidates, wind at pass time (arrows; hover for model and
-  radar speed), vessels of all passes (where traffic concentrates), pass
-  coverage, and the satellite photo and chlorophyll map of the day of the
-  pass from NASA GIBS.
-- **Click** a vessel for its thumbnail, size and brightness; a slick for its
-  area, contrast, wind and possible source.
-- **Sea now**: wind, gusts, waves and swell at a point on the shelf 25 km
-  west of Dakhla, and whether a slick could be seen in that wind.
-- **Wind and next passes**: seven days of wind with the 3–12 m/s band and a
-  marker at each coming pass.
-- **Activity**: vessels and slick candidates per pass.
+A dashboard over a tilted map of the coast: glass panels around the radar
+scene, one accent colour for what needs a look.
 
-Styled like [Dakhla Watch](../dakhla-watch/README.md); MapLibre GL from
-`../vendor/`, no build step.
+- **Top bar**: the pass on the map (click for the full list), search over
+  passes, vessels, fixed objects and places (`/`), wind and wave height now
+  on the shelf 25 km west of Dakhla, and the next pass, or the pass that has
+  flown and whose data is awaited.
+- **Tabs**: *Overview*, *Vessels* (adds the vessels of all passes, to show
+  where traffic concentrates), *Slicks* (slick candidates and their possible
+  sources only) and *Wind* (wind arrows at pass time).
+- **Rail**: pass list, layers (radar image with an opacity slider, vessels,
+  fixed objects, slicks, wind, coverage, vessels of all passes, and the
+  satellite photo and chlorophyll map of the day of the pass from NASA GIBS),
+  whole coast, bay, fit the pass, tilted or flat view, satellite photo.
+- **Pass card**: wind at the time of the pass on a gauge with the 3–12 m/s
+  band, targets per pass, counts, and how much of the sea could be assessed.
+  Click a vessel for its thumbnail, size and brightness; a slick for its
+  area, contrast, wind and possible source. ← and → step through passes;
+  the address of the page keeps the pass (`#20261204_S1C_R023_DES`).
+- **Bottom row**: the wind of the last 36 hours and the coming week with a
+  marker at each coming pass, a wind rose of sixteen days of model wind,
+  the three tracks on a timeline with the passes still to come, and the
+  findings of the pass.
+
+If the wind service does not answer, the wind card shows the wind at the
+time of each pass and the rose is built from the pass on the map.
+
+MapLibre GL from `../vendor/`, the Outfit typeface from `fonts/`; no build
+step.
 
 ## Limits
 
@@ -199,6 +210,7 @@ the learnt one), and the openEO route.
 ```
 dakhla-coast/
   index.html, app.js, style.css     the map
+  fonts/                            Outfit (variable, Latin)
   data/
     index.json                      passes, tracks, wording, credits
     coast.geojson                   coastline of the box
@@ -265,3 +277,5 @@ started by hand for one pass or a longer look back.
 - Geoid: EGM96.
 - Daily true colour and chlorophyll: NASA GIBS. Basemaps: Esri.
 - CMOD5.n: Hersbach (2010), ECMWF.
+- Typeface: [Outfit](https://github.com/Outfitio/Outfit-Fonts), SIL Open Font
+  Licence 1.1.
