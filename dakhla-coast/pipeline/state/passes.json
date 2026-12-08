@@ -325,7 +325,16 @@
    "updated_utc": "2026-12-07T08:17:13Z",
    "attempts": 1,
    "status": "published"
+  },
+  "20261207_S1D_R162_ASC": {
+   "t_mid_utc": "2026-12-07T19:03:44Z",
+   "fail_count": 1,
+   "last_error": "RetryError: GET https://planetarycomputer.microsoft.com/api/sas/v1/token/sentinel-1-grd HTTP 502 after 180s of retries",
+   "updated_utc": "2026-12-08T06:17:42Z",
+   "attempts": 1,
+   "next_retry_utc": "2026-12-08T08:17:42Z",
+   "status": "failed"
   }
  },
- "updated_utc": "2026-12-07T08:52:06Z"
+ "updated_utc": "2026-12-08T06:17:46Z"
 }
