@@ -68,6 +68,7 @@
       foot: 'Model values for planning discussion, not measurements.', footLink: 'How the numbers are made',
       hint: 'Select a building to see its numbers',
       card: {
+        fly: 'Fly here', gStreet: function (thr) { return 'MWh per metre a year. A network needs about ' + thr + '.'; },
         building: 'Building', street: 'Street', zone: 'Coastal band', site: 'Thermal site', near: 'on', unnamed: 'Building', unnamedStreet: 'Unnamed street',
         demand: 'Heat and cold a year', dhwShare: 'of it is hot water', collector: 'Collectors on the roof', collectorOf: function (n) { return 'of ' + n + ' m² needed'; },
         pv: 'Solar power on the rest', cover: 'Hot water from the roof', noDemand: 'not modelled',
@@ -97,16 +98,35 @@
         title: 'Roofs equipped', sub: 'An illustration of two speeds, not a programme of any authority', target: 'Target', trend: 'Trend', play: 'Play', pause: 'Pause',
         roofs: 'Roofs equipped', sunWater: 'Hot water from the sun', pv: 'Solar power installed', co2: 'CO₂ avoided a year', butane: function (t) { return t + ' t of butane saved'; }
       },
-      tools: { home: 'Back to the city', top: 'Look straight down', tilt: 'Tilt the view', zin: 'Zoom in', zout: 'Zoom out', sun: 'Sun and shadows', full: 'Full screen' },
+      tools: { home: 'Back to the city', top: 'Look straight down', tilt: 'Tilt the view', zin: 'Zoom in', zout: 'Zoom out', sun: 'Sun and shadows', full: 'Full screen', deckHide: 'Hide the charts', deckShow: 'Show the charts' },
       sun: { title: 'Sun and shadows', shadows: 'Cast shadows', day: 'Day', hour: 'Time', jun: '21 June', mar: '21 March', dec: '21 December', note: 'For looking only. The yields use yearly irradiation and no shading model.' },
       tourSteps: [
-        ['A heat twin for a city that hardly heats', 'In Dakhla the thermal question is hot water, some cooling and a great deal of sun. Each tab above answers one question about it. Select any building for its numbers.'],
+        ['A heat twin for a city that hardly heats', 'In Dakhla the thermal question is hot water, some cooling and a great deal of sun. Each view answers one question about it. Select any building for its numbers.'],
         ['Solar roofs', 'Every roof is laid out with the collectors its own hot water needs. What is left over goes to solar power.'],
         ['Transition', 'Run the years 2025 to 2045 and watch roofs fill in, on a target path and a slower trend.'],
         ['Evidence', 'Most heights here are assumed. This tab shows which numbers rest on mapped facts and which on assumptions.']
       ],
       next: 'Next', done: 'Start exploring', skip: 'Skip', step: function (i, n) { return i + ' of ' + n; },
       panelOpen: 'Legend and layers',
+      ui: { buildings: 'buildings', search: 'Search a building, street or place', noResult: 'Nothing by that name', place: 'Place', mean: 'mean air', views: 'Views' },
+      over: {
+        kind: 'City overview',
+        gDemand: function (g) { return 'of ' + g + ' GWh a year is hot water'; },
+        gSolar: 'of the city’s hot water from roof collectors',
+        gTransition: function (n, y, p) { return 'of ' + n + ' roofs equipped in ' + y + ', ' + p.toLowerCase() + ' path'; },
+        gEvidence: 'of buildings have a mapped height and use',
+        pop: 'Residents, 2024 census', perPerson: 'Hot water a person a year', tmean: 'Mean air temperature',
+        collectors: 'Collectors that fit', solarHeat: 'Solar heat a year', pv: 'Solar power on the rest', pvYield: 'Solar power a year',
+        osm: 'Footprints drawn by mappers', ml: 'Footprints detected from imagery', hAssumed: 'Heights assumed', uAssumed: 'Uses assumed',
+        top: 'Largest users', sunMonths: 'Sun by month', missingTitle: 'What is missing',
+        missing: ['No metered consumption: every demand figure is a model value.', 'Footprints detected from imagery sometimes merge a whole block.', 'Industry, fishing, cold stores and military sites are not assessed.', 'Terrain is not shown: the city stands on flat ground.']
+      },
+      deck: {
+        aTitle: 'Who needs the heat', aTop: function (p) { return 'The largest 10 % of buildings hold ' + p + ' % of the demand'; }, aAxis: 'of buildings, largest first',
+        bTitle: 'Sun on a collector, by month', bUnit: 'kWh per m² a year', bKey1: 'Length: sun', bKey2: 'Colour: cooling need', cdd: 'cooling degree days', roseAlt: 'Sun on a collector and cooling need, month by month',
+        dTitle: 'Check before relying on it', dShare: function (p) { return p + ' % of buildings'; },
+        dRows: { height: 'Heights assumed', ml: 'Footprints from imagery', use: 'Uses assumed', none: 'Demand not modelled' }
+      },
       unit: { year: 'a year', kwh: 'kWh', mwh: 'MWh', gwh: 'GWh', m2: 'm²', m: 'm', km: 'km', ha: 'ha', kwp: 'kWp', mwp: 'MWp', t: 't', perM: 'MWh per m' }
     },
     fr: {
@@ -156,6 +176,7 @@
       foot: 'Valeurs de modèle pour la discussion, pas des mesures.', footLink: 'Comment les chiffres sont établis',
       hint: 'Choisissez un bâtiment pour voir ses chiffres',
       card: {
+        fly: 'Y aller', gStreet: function (thr) { return 'MWh par mètre et par an. Un réseau en demande environ ' + thr + '.'; },
         building: 'Bâtiment', street: 'Rue', zone: 'Bande littorale', site: 'Site thermique', near: '', unnamed: 'Bâtiment', unnamedStreet: 'Rue sans nom',
         demand: 'Chaleur et froid par an', dhwShare: 'dont eau chaude', collector: 'Capteurs sur le toit', collectorOf: function (n) { return 'sur ' + n + ' m² nécessaires'; },
         pv: 'Photovoltaïque sur le reste', cover: 'Eau chaude fournie par le toit', noDemand: 'non modélisé',
@@ -185,16 +206,35 @@
         title: 'Toits équipés', sub: 'Illustration de deux rythmes, pas un programme d’une autorité', target: 'Cible', trend: 'Tendance', play: 'Lecture', pause: 'Pause',
         roofs: 'Toits équipés', sunWater: 'Eau chaude solaire', pv: 'Photovoltaïque installé', co2: 'CO₂ évité par an', butane: function (t) { return t + ' t de butane économisées'; }
       },
-      tools: { home: 'Revenir à la ville', top: 'Vue à la verticale', tilt: 'Incliner la vue', zin: 'Zoom avant', zout: 'Zoom arrière', sun: 'Soleil et ombres', full: 'Plein écran' },
+      tools: { home: 'Revenir à la ville', top: 'Vue à la verticale', tilt: 'Incliner la vue', zin: 'Zoom avant', zout: 'Zoom arrière', sun: 'Soleil et ombres', full: 'Plein écran', deckHide: 'Masquer les graphiques', deckShow: 'Afficher les graphiques' },
       sun: { title: 'Soleil et ombres', shadows: 'Ombres portées', day: 'Jour', hour: 'Heure', jun: '21 juin', mar: '21 mars', dec: '21 décembre', note: 'Pour l’œil seulement. Les rendements utilisent l’irradiation annuelle, sans modèle d’ombrage.' },
       tourSteps: [
-        ['Un jumeau thermique pour une ville qui chauffe à peine', 'À Dakhla, la question thermique tient à l’eau chaude, à un peu de climatisation et à beaucoup de soleil. Chaque onglet répond à une question. Choisissez un bâtiment pour voir ses chiffres.'],
+        ['Un jumeau thermique pour une ville qui chauffe à peine', 'À Dakhla, la question thermique tient à l’eau chaude, à un peu de climatisation et à beaucoup de soleil. Chaque vue répond à une question. Choisissez un bâtiment pour voir ses chiffres.'],
         ['Toits solaires', 'Chaque toit reçoit les capteurs que demande sa propre eau chaude. Le reste va au photovoltaïque.'],
         ['Transition', 'Faites défiler les années 2025 à 2045 et regardez les toits s’équiper, sur une trajectoire cible et une tendance plus lente.'],
         ['Fiabilité', 'Ici, la plupart des hauteurs sont supposées. Cet onglet montre quels chiffres reposent sur des faits cartographiés et lesquels sur des hypothèses.']
       ],
       next: 'Suivant', done: 'Explorer', skip: 'Passer', step: function (i, n) { return i + ' sur ' + n; },
       panelOpen: 'Légende et couches',
+      ui: { buildings: 'bâtiments', search: 'Chercher un bâtiment, une rue ou un lieu', noResult: 'Rien à ce nom', place: 'Lieu', mean: 'air, moyenne', views: 'Vues' },
+      over: {
+        kind: 'Vue d’ensemble',
+        gDemand: function (g) { return 'des ' + g + ' GWh annuels vont à l’eau chaude'; },
+        gSolar: 'de l’eau chaude de la ville fournie par les capteurs en toiture',
+        gTransition: function (n, y, p) { return 'des ' + n + ' toits équipés en ' + y + ', trajectoire ' + p.toLowerCase(); },
+        gEvidence: 'des bâtiments ont une hauteur et un usage cartographiés',
+        pop: 'Habitants, recensement 2024', perPerson: 'Eau chaude par personne et par an', tmean: 'Température moyenne de l’air',
+        collectors: 'Capteurs qui tiennent', solarHeat: 'Chaleur solaire par an', pv: 'Photovoltaïque sur le reste', pvYield: 'Production photovoltaïque par an',
+        osm: 'Emprises dessinées par les contributeurs', ml: 'Emprises détectées sur imagerie', hAssumed: 'Hauteurs supposées', uAssumed: 'Usages supposés',
+        top: 'Plus gros consommateurs', sunMonths: 'Soleil mois par mois', missingTitle: 'Ce qui manque',
+        missing: ['Aucune consommation mesurée : tout besoin est une valeur de modèle.', 'Les emprises détectées sur imagerie regroupent parfois un îlot entier.', 'Industrie, pêche, entrepôts frigorifiques et sites militaires ne sont pas évalués.', 'Le relief n’est pas représenté : la ville est posée sur un sol plat.']
+      },
+      deck: {
+        aTitle: 'Qui a besoin de chaleur', aTop: function (p) { return 'Les 10 % de bâtiments les plus gros portent ' + p + ' % du besoin'; }, aAxis: 'des bâtiments, du plus gros au plus petit',
+        bTitle: 'Soleil sur un capteur, par mois', bUnit: 'kWh par m² et par an', bKey1: 'Longueur : soleil', bKey2: 'Couleur : besoin de froid', cdd: 'degrés-jours de froid', roseAlt: 'Soleil sur un capteur et besoin de froid, mois par mois',
+        dTitle: 'À vérifier avant de s’y fier', dShare: function (p) { return p + ' % des bâtiments'; },
+        dRows: { height: 'Hauteurs supposées', ml: 'Emprises issues de l’imagerie', use: 'Usages supposés', none: 'Besoin non modélisé' }
+      },
       unit: { year: 'par an', kwh: 'kWh', mwh: 'MWh', gwh: 'GWh', m2: 'm²', m: 'm', km: 'km', ha: 'ha', kwp: 'kWc', mwp: 'MWc', t: 't', perM: 'MWh par m' }
     }
   };
@@ -241,8 +281,9 @@
     filter: {}, sel: null,
     layers: { panels: false, coast: false, sites: true, labels: true },
     sun: { shadows: true, day: 'mar', hour: 10.5 },
-    top: false, playing: false
+    top: false, playing: false, deck: true
   };
+  try { if (localStorage.getItem('heattwin-dakhla-deck') === '0') state.deck = false; } catch (e) { /* storage may be closed */ }
   if (qs.get('mode') && MODES[state.lens].indexOf(qs.get('mode')) >= 0) state.mode[state.lens] = qs.get('mode');
 
   var t = L[state.lang];
@@ -271,7 +312,19 @@
       sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
       full: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
       play: '<path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/>',
-      pause: '<path d="M8 5v14M16 5v14" stroke-width="3"/>'
+      pause: '<path d="M8 5v14M16 5v14" stroke-width="3"/>',
+      thermo: '<path d="M10 14.5V5a2 2 0 014 0v9.5a4 4 0 11-4 0z"/><path d="M12 9v8"/>',
+      flame: '<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 01-10 0c0-2 1-3.2 2-4.2.4 1.6 1.2 2.4 2 2.7-.5-3 .2-6 1-8.5z"/>',
+      roof: '<path d="M3 20v-9l7-4.5 7 4.5v9zM8 20v-5h4v5"/><circle cx="19" cy="5" r="2.2"/>',
+      trend: '<path d="M4 19h16M5 15l4-4 3.5 3L19 7M15 7h4v4"/>',
+      shield: '<path d="M12 3l7 3v5.5c0 4.2-2.9 7.6-7 9.5-4.1-1.9-7-5.3-7-9.5V6z"/><path d="M9 12l2.2 2.2L15.2 10"/>',
+      grid: '<rect x="4" y="6" width="16" height="12" rx="1.5"/><path d="M4 12h16M9.3 6v12M14.7 6v12"/>',
+      wave: '<path d="M3 9c2 0 2-1.5 4.5-1.5S10 9 12 9s2-1.5 4.5-1.5S19 9 21 9M3 15c2 0 2-1.5 4.5-1.5S10 15 12 15s2-1.5 4.5-1.5S19 15 21 15"/>',
+      plant: '<path d="M4 20V10l5 3v-3l5 3V5h4v15zM8 20v-3M12 20v-3M16 20v-3"/>',
+      tag: '<path d="M4 18l4.2-11h1.6L14 18M5.6 14h6.8"/><path d="M20 12.2V18M20 15a2.4 2.4 0 10-4.8 0 2.4 2.4 0 004.8 0z"/>',
+      target: '<circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>',
+      alert: '<path d="M12 4l9 15.5H3z"/><path d="M12 10v4.5M12 17v.5"/>',
+      chart: '<path d="M4 20h16M7 20v-6M12 20V6M17 20v-9"/>'
     }[name];
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
   }
@@ -478,13 +531,33 @@
     scene.renderError.addEventListener(function (s, e) { fail(e); });
   }
   var HOME = { heading: 34, pitch: -36 };
+  // pixels of the window that panels cover on each side, so that views are centred on the part of the map that is free
+  function covers() {
+    var mid = innerWidth >= 780, wide = innerWidth >= 1100;
+    var box = function (id) { var e = $(id); return e && e.offsetWidth ? e.getBoundingClientRect() : null; };
+    var p = box('panel'), sd = box('side'), dk = box('deck'), br = box('bar');
+    if (!mid) return { left: 0, right: 0, top: br ? br.bottom : 0, bottom: innerHeight - (state.sel && sd ? sd.top : (p ? p.top : innerHeight)) };   // phone: sheets rise from the bottom
+    return { left: p ? p.right : 0, right: wide && sd ? innerWidth - sd.left : 0, top: br ? br.bottom : 0, bottom: dk ? innerHeight - dk.top : 0 };
+  }
+  // where to aim so that a point lands in the middle of the free part of the window
+  function aimFor(lon, lat, range, heading, pitch) {
+    var c = covers(), mpp = 1.155 * range / Math.max(innerWidth, innerHeight), h = C.Math.toRadians(heading);
+    var dx = (c.left - c.right) / 2 * mpp, dy = (c.bottom - c.top) / 2 * mpp / Math.sin(C.Math.toRadians(Math.abs(pitch)));
+    var east = -dx * Math.cos(h) - dy * Math.sin(h), north = dx * Math.sin(h) - dy * Math.cos(h);
+    return [lon + east / (111320 * Math.cos(C.Math.toRadians(lat))), lat + north / 110540];
+  }
   function homeView(duration) {
-    var v = summary.area.view_lonlat, wide = innerWidth >= 780, range = wide ? 5400 : 6200;
-    // keep the city in the part of the window the legend does not cover
-    var shift = wide ? ($('panel').offsetWidth / 2) * 1.155 * range / innerWidth : 0, b = C.Math.toRadians(HOME.heading - 90);
-    var lon = v[0] + shift * Math.sin(b) / (111320 * Math.cos(C.Math.toRadians(v[1]))), lat = v[1] + shift * Math.cos(b) / 110540;
-    scene.camera.flyToBoundingSphere(new C.BoundingSphere(C.Cartesian3.fromDegrees(lon, lat, 0), 100), {
+    var v = summary.area.view_lonlat, c = covers(), free = Math.max(320, innerWidth - c.left - c.right);
+    var range = Math.max(4600, Math.min(9500, 3500 * innerWidth / free)), a = aimFor(v[0], v[1], range, HOME.heading, HOME.pitch);
+    scene.camera.flyToBoundingSphere(new C.BoundingSphere(C.Cartesian3.fromDegrees(a[0], a[1], 0), 100), {
       offset: new C.HeadingPitchRange(C.Math.toRadians(HOME.heading), C.Math.toRadians(HOME.pitch), range), duration: duration == null ? 1.2 : duration
+    });
+    state.top = false; renderTools();
+  }
+  function flyTo(lon, lat, range) {
+    var heading = C.Math.toDegrees(scene.camera.heading), a = aimFor(lon, lat, range, heading, -42);
+    scene.camera.flyToBoundingSphere(new C.BoundingSphere(C.Cartesian3.fromDegrees(a[0], a[1], 0), 1), {
+      offset: new C.HeadingPitchRange(C.Math.toRadians(heading), C.Math.toRadians(-42), range), duration: 1.1
     });
     state.top = false; renderTools();
   }
@@ -603,7 +676,7 @@
     }
     if (silhouette) silhouette.selected = state.sel && state.sel.feature ? [state.sel.feature] : [];
     $('hint').hidden = true;
-    applyStyles(); renderCard();
+    applyStyles(); renderSide();
   }
   function initPicking() {
     var h = new C.ScreenSpaceEventHandler(scene.canvas), last = 0;
@@ -620,17 +693,72 @@
     }
   }
 
-  // ------------------------------------------------------------------ interface: bar
+  // ------------------------------------------------------------------ interface: bar and search
   function renderBar() {
     document.documentElement.lang = state.lang;
-    $('brand-place').textContent = t.place;
-    $('lenses').innerHTML = LENSES.map(function (k) { return '<button type="button" role="tab" data-lens="' + k + '" aria-selected="' + (k === state.lens) + '">' + t.lens[k] + '</button>'; }).join('');
+    LENSES.forEach(function (k) { document.body.classList.toggle('lens-' + k, k === state.lens); });
+    document.body.classList.toggle('no-deck', !state.deck);
+    $('place').innerHTML = '<i></i><b>' + t.place + '</b>' + (summary ? '<span class="num">' + nf(summary.totals.buildings) + ' ' + t.ui.buildings + '</span>' : '');
+    $('search-input').placeholder = t.ui.search; $('search-input').setAttribute('aria-label', t.ui.search);
+    $('status').innerHTML = '<button type="button" class="cap" data-sun aria-pressed="' + !$('sun-pop').hidden + '" title="' + t.tools.sun + '">' + icon('sun') + '<span class="num">' + t.sun[state.sun.day] + ', ' + hourText(state.sun.hour) + '</span></button>' +
+      (summary ? '<span class="cap quiet">' + icon('thermo') + '<span class="num">' + nf(summary.climate.t_mean_c) + ' °C</span><small>' + t.ui.mean + '</small></span>' : '');
     $('lang').innerHTML = ['en', 'fr'].map(function (k) { return '<button type="button" data-lang="' + k + '" aria-pressed="' + (k === state.lang) + '">' + k.toUpperCase() + '</button>'; }).join('');
     $('btn-about').innerHTML = icon('info'); $('btn-about').title = t.about; $('btn-about').setAttribute('aria-label', t.about);
     $('btn-tour').innerHTML = icon('tour'); $('btn-tour').title = t.tour; $('btn-tour').setAttribute('aria-label', t.tour);
   }
+  function fold(s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  var searchIndex = null, searchHits = [], searchAt = 0;
+  function buildSearch() {
+    var out = [], streets = {};
+    rows.buildings.forEach(function (r) { if (r.name) out.push({ k: 'b', n: r.name, row: r, key: fold(r.name) }); });
+    rows.streets.forEach(function (r) { if (r.name) (streets[r.name] = streets[r.name] || []).push(r); });
+    Object.keys(streets).forEach(function (n) { var l = streets[n]; out.push({ k: 's', n: n, row: l[Math.floor(l.length / 2)], key: fold(n) }); });
+    basemap.labels.forEach(function (l) { out.push({ k: 'p', n: l.n, p: l.p, key: fold(l.n) }); });
+    return out;
+  }
+  function renderSearch() {
+    var q = fold($('search-input').value.trim()), box = $('search-list');
+    searchIndex = searchIndex || buildSearch();
+    searchHits = q.length < 2 ? [] : searchIndex.filter(function (h) { return h.key.indexOf(q) >= 0; })
+      .sort(function (a, b) { return (a.key.indexOf(q) === 0 ? 0 : 1) - (b.key.indexOf(q) === 0 ? 0 : 1) || a.n.length - b.n.length; }).slice(0, 7);
+    searchAt = Math.min(searchAt, Math.max(0, searchHits.length - 1));
+    box.hidden = q.length < 2;
+    $('search-input').setAttribute('aria-expanded', !box.hidden);
+    box.innerHTML = searchHits.length ? searchHits.map(function (h, i) {
+      var kind = h.k === 'b' ? t.cls.use[h.row.function_group] : (h.k === 's' ? t.card.street : t.ui.place);
+      return '<button type="button" role="option" data-hit="' + i + '" aria-selected="' + (i === searchAt) + '"><span>' + esc(h.n) + '</span><small>' + kind + '</small></button>';
+    }).join('') : '<p>' + t.ui.noResult + '</p>';
+  }
+  function closeSearch() { $('search-list').hidden = true; $('search-input').setAttribute('aria-expanded', 'false'); }
+  function goHit(h) {
+    if (!h) return;
+    $('search-input').value = h.n; closeSearch(); $('search-input').blur();
+    if (h.k === 'p') { flyTo(h.p[0], h.p[1], 1800); return; }
+    selectRow(h.k === 'b' ? 'buildings' : 'streets', h.row);
+    flyTo(h.row.lon, h.row.lat, h.k === 'b' ? 620 : 900);
+  }
+  function selectRow(layer, row) { select({ layer: layer, feature: ts[layer].root.content.getFeature(row._i) }); }
+  function nearestBuilding(ll) {
+    var best = null, d = Infinity;
+    rows.buildings.forEach(function (r) { var q = (r.lon - ll[0]) * (r.lon - ll[0]) + (r.lat - ll[1]) * (r.lat - ll[1]); if (q < d) { d = q; best = r; } });
+    return best;
+  }
 
-  // ------------------------------------------------------------------ interface: left panel
+  // ------------------------------------------------------------------ interface: rail, colouring chips, legend
+  function renderRail() {
+    var lensIcon = { demand: 'flame', solar: 'roof', transition: 'trend', evidence: 'shield' }, layerIcon = { panels: 'grid', coast: 'wave', sites: 'plant', labels: 'tag' };
+    $('rail').innerHTML = '<div class="rail-group" role="tablist" aria-label="' + t.ui.views + '">' + LENSES.map(function (k) {
+      return '<button type="button" role="tab" data-lens="' + k + '" aria-selected="' + (k === state.lens) + '">' + icon(lensIcon[k]) + '<span>' + t.lens[k] + '</span></button>';
+    }).join('') + '</div><div class="rail-group layers" role="group" aria-label="' + t.layers + '">' + Object.keys(layerIcon).map(function (k) {
+      return '<button type="button" data-layer="' + k + '" aria-pressed="' + !!state.layers[k] + '" data-tip="' + t.layer[k][0] + '" aria-label="' + t.layer[k][0] + '">' + icon(layerIcon[k]) + '</button>';
+    }).join('') + '</div>';
+  }
+  function renderModes() {
+    var lens = state.lens, el = $('modes');
+    el.hidden = MODES[lens].length < 2;
+    el.setAttribute('aria-label', t.colourBy);
+    el.innerHTML = MODES[lens].map(function (m) { return '<button type="button" data-mode="' + m + '" aria-pressed="' + (m === state.mode[lens]) + '">' + t.modes[m] + '</button>'; }).join('');
+  }
   function answer() {
     var s = summary, T = s.totals, n = T.buildings, lens = state.lens;
     if (lens === 'demand' && state.mode.demand === 'streets') return t.a.streets({ streetKm: nf(T.street_km), candKm: nf(T.street_candidate_km, 1), thr: nf(s.breaks.line_density_mwh_m_a[1], 1) });
@@ -639,40 +767,28 @@
     if (lens === 'transition') { var e = s.scenario.target[s.scenario.target.length - 1]; return t.a.transition({ roofs: nf(e.roofs), co2: nf(e.co2_avoided_t) }); }
     return t.a.evidence({ high: nf(100 * s.counts.confidence.high / n), assumed: nf(100 * s.counts.height_source.assumed / n) });
   }
-  function mini() {
-    var s = summary, T = s.totals, lens = state.lens;
-    if (lens === 'demand' && state.mode.demand === 'streets') return '<div class="mini"><p>' + t.mini.dens(nf(T.street_density_p50, 2), nf(T.street_density_max, 1)) + '</p></div>';
-    if (lens === 'demand') {
-      var parts = [[t.mini.dhw, T.dhw_gwh, '#EE9142'], [t.mini.cool, T.cooling_gwh, '#4E9CC4'], [t.mini.heat, T.heating_gwh, '#9C2A1C']];
-      return '<p class="sub">' + t.mini.split + '</p><div class="mini"><div class="stack">' + parts.map(function (p) { return '<i style="flex:' + p[1] + ';background:' + p[2] + '"></i>'; }).join('') +
-        '</div><div class="stack-key">' + parts.map(function (p) { return '<span><i style="background:' + p[2] + '"></i>' + p[0] + ' <b class="num">' + nf(p[1], 1) + ' ' + t.unit.gwh + '</b></span>'; }).join('') + '</div></div>';
-    }
-    if (lens === 'solar') {
-      var m = s.climate.monthly.gti_collector_kwh_m2, mx = Math.max.apply(null, m);
-      return '<div class="mini"><p>' + t.mini.sun(nf(s.climate.gti_collector_kwh_m2_a)) + '</p><div class="months">' + m.map(function (v) { return '<i style="height:' + Math.round(100 * v / mx) + '%" title="' + nf(v) + ' kWh/m²"></i>'; }).join('') +
-        '</div><div class="months-key">' + t.mini.months.map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</div></div>';
-    }
-    return '';
+  var SPLIT = ['#EE9142', '#4E9CC4', '#C8553D'];
+  function months() {
+    var m = summary.climate.monthly.gti_collector_kwh_m2, mx = Math.max.apply(null, m);
+    return '<div class="mini"><p>' + t.mini.sun(nf(summary.climate.gti_collector_kwh_m2_a)) + '</p><div class="months">' + m.map(function (v) { return '<i style="height:' + Math.round(100 * v / mx) + '%" title="' + nf(v) + ' kWh/m²"></i>'; }).join('') +
+      '</div><div class="months-key">' + t.mini.months.map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</div></div>';
+  }
+  function segrow(label, frac, value, color) {
+    return '<div class="segrow"><span>' + label + '</span><div class="seg-track"><i style="width:' + (100 * Math.max(0, Math.min(1, frac))).toFixed(1) + '%;background:' + color + '"></i></div><b class="num">' + value + '</b></div>';
   }
   function renderPanel() {
     var def = modeDef(), lens = state.lens, src = def.layer === 'streets' ? rows.streets : rows.buildings, total = src.length || 1;
     var active = Object.keys(state.filter).length > 0;
-    var html = '<h1 class="q">' + t.q[lens] + '</h1><p class="answer">' + answer() + '</p>';
-    if (MODES[lens].length > 1) {
-      html += '<p class="sub">' + t.colourBy + '</p><div class="chips">' + MODES[lens].map(function (m) {
-        return '<button type="button" data-mode="' + m + '" aria-pressed="' + (m === state.mode[lens]) + '">' + t.modes[m] + '</button>';
-      }).join('') + '</div>';
-    }
+    var html = '<h1 class="q">' + t.q[lens] + '</h1><p class="answer only-small">' + answer() + '</p>';
     html += '<div class="legend' + (active ? ' filtered' : '') + '">' + def.classes.map(function (c) {
       var n = 0; for (var i = 0; i < src.length; i++) if (c.test(src[i])) n++;
       return '<button type="button" data-class="' + c.id + '" aria-pressed="' + !!state.filter[c.id] + '"><span class="sw"><i style="background:' + c.color + '"></i></span><span class="lb">' + c.label +
         '</span><span class="ct num">' + nf(n) + '</span><span class="bar"><b style="width:' + (100 * n / total).toFixed(1) + '%"></b></span></button>';
     }).join('') + '</div>';
     html += '<p class="legend-note">' + (active ? '<button type="button" class="clear" data-clear>' + t.clear + '</button>' : t.legendNote) + '</p>';
-    html += mini();
-    html += '<p class="sub">' + t.layers + '</p><div class="toggles">' + ['panels', 'coast', 'sites', 'labels'].map(function (k) {
+    html += '<div class="only-small"><p class="sub">' + t.layers + '</p><div class="toggles">' + ['panels', 'coast', 'sites', 'labels'].map(function (k) {
       return '<label class="toggle"><span>' + t.layer[k][0] + (t.layer[k][1] ? '<small>' + t.layer[k][1] + '</small>' : '') + '</span><input type="checkbox" data-layer="' + k + '"' + (state.layers[k] ? ' checked' : '') + '></label>';
-    }).join('') + '</div>';
+    }).join('') + '</div></div>';
     $('panel-body').innerHTML = html;
     if (!$('panel').querySelector('.foot')) { var f = document.createElement('div'); f.className = 'foot'; $('panel').appendChild(f); }
     $('panel').querySelector('.foot').innerHTML = t.foot + ' <button type="button" data-about>' + t.footLink + '</button>';
@@ -680,7 +796,7 @@
     $('panel-handle').setAttribute('aria-label', t.panelOpen);
   }
 
-  // ------------------------------------------------------------------ interface: info card
+  // ------------------------------------------------------------------ interface: side panel (city overview or the selected object)
   function gapList(s) {
     return String(s || '').split('; ').filter(Boolean).map(function (g) { return '<li>' + esc(state.lang === 'fr' && GAP_FR[g] ? GAP_FR[g] : g) + '</li>'; }).join('');
   }
@@ -694,41 +810,78 @@
     return section(t.card.secSource, '<p class="src"><b>' + t.card.rows.source + '.</b> ' + esc(r.source) + '</p><p class="src"><b>' + t.card.rows.confidence + '.</b> ' + (r.building_id ? t.cls.conf[r.confidence] : t.cls.confShort[r.confidence]) +
       '</p><p class="src"><b>' + t.card.rows.gaps + '</b></p><ul class="gaps">' + gapList(r.data_gap) + '</ul>', true);
   }
-  function renderCard() {
-    var s = state.sel, card = $('card'), c = t.card, R = c.rows;
-    document.body.classList.toggle('has-card', !!s);
-    if (!s) { card.hidden = true; card.innerHTML = ''; return; }
-    var r = s.row, head, body;
+  // a 240 degree dial: the arc is a share of a whole, the number in the middle is that share
+  function gauge(frac, big, unit, label, color) {
+    var f = Math.max(0, Math.min(1, frac || 0)), a0 = 150, sweep = 240, r = 58, cx = 80, cy = 72, ticks = '';
+    function pt(deg, rad) { var a = deg * Math.PI / 180; return (cx + rad * Math.cos(a)).toFixed(1) + ' ' + (cy + rad * Math.sin(a)).toFixed(1); }
+    function arc(to) { return 'M' + pt(a0, r) + ' A' + r + ' ' + r + ' 0 ' + (sweep * to > 180 ? 1 : 0) + ' 1 ' + pt(a0 + sweep * to, r); }
+    for (var i = 0; i <= 24; i++) ticks += '<path d="M' + pt(a0 + sweep * i / 24, r + 9) + ' L' + pt(a0 + sweep * i / 24, r + (i % 6 === 0 ? 14 : 12)) + '"/>';
+    return '<div class="gauge"><svg viewBox="0 0 160 112" aria-hidden="true"><g class="g-ticks">' + ticks + '</g><path class="g-track" d="' + arc(1) + '"/>' +
+      (f > 0.004 ? '<path class="g-val" stroke="' + color + '" d="' + arc(f) + '"/>' : '') + '<circle class="g-knob" r="6.5" cx="' + pt(a0 + sweep * f, r).replace(' ', '" cy="') + '"/></svg>' +
+      '<b class="g-num num">' + big + (unit ? '<small>' + unit + '</small>' : '') + '</b><p class="g-label">' + label + '</p></div>';
+  }
+  function overview() {
+    var s = summary, T = s.totals, K = s.counts, n = T.buildings, lens = state.lens, o = t.over, g, kp, extra = '';
+    if (lens === 'demand') {
+      g = gauge(T.dhw_gwh / T.thermal_gwh, nf(100 * T.dhw_gwh / T.thermal_gwh), '%', o.gDemand(nf(T.thermal_gwh, 1)), SPLIT[0]);
+      kp = kpi(nf(T.thermal_gwh, 1), t.unit.gwh, t.card.demand) + kpi(nf(T.population), '', o.pop) + kpi(nf(T.dhw_kwh_per_person), t.unit.kwh, o.perPerson) + kpi(nf(s.climate.t_mean_c), '°C', o.tmean);
+      var mx = s.top_consumers[0].thermal_mwh_a;
+      extra = '<p class="sub">' + t.mini.split + '</p>' + [[t.mini.dhw, T.dhw_gwh], [t.mini.cool, T.cooling_gwh], [t.mini.heat, T.heating_gwh]].map(function (p, i) { return segrow(p[0], p[1] / T.thermal_gwh, nf(p[1], 1) + ' ' + t.unit.gwh, SPLIT[i]); }).join('') +
+        '<p class="sub">' + o.top + '</p><div class="toplist">' + s.top_consumers.slice(0, 6).map(function (c, i) {
+          return '<button type="button" data-top="' + i + '"><span class="lb">' + esc(c.name) + '<small>' + t.cls.use[c.function_group] + '</small></span><b class="num">' + nf(c.thermal_mwh_a) + ' ' + t.unit.mwh + '</b><span class="bar"><b style="width:' + (100 * c.thermal_mwh_a / mx).toFixed(1) + '%"></b></span></button>';
+        }).join('') + '</div>';
+    } else if (lens === 'solar') {
+      g = gauge(T.dhw_cover, nf(100 * T.dhw_cover), '%', o.gSolar, '#2A9D8F');
+      kp = kpi(nf(T.collector_m2), t.unit.m2, o.collectors) + kpi(nf(T.solar_heat_gwh, 1), t.unit.gwh, o.solarHeat) + kpi(nf(T.pv_mwp, 1), t.unit.mwp, o.pv) + kpi(nf(T.pv_gwh, 1), t.unit.gwh, o.pvYield);
+      extra = '<p class="sub">' + o.sunMonths + '</p>' + months();
+    } else if (lens === 'transition') {
+      var r = scenarioRow(), d = t.dock;
+      g = gauge(r.roofs_share, nf(100 * r.roofs_share), '%', o.gTransition(nf(T.roofs_in_programme), state.year, d[state.path]), SUN);
+      kp = kpi(nf(r.roofs), '', d.roofs) + kpi(nf(100 * r.dhw_cover), '%', d.sunWater) + kpi(nf(r.pv_mwp, 1), t.unit.mwp, d.pv) + kpi(nf(r.co2_avoided_t), t.unit.t, d.co2);
+      extra = '<p class="note">' + d.sub + '.</p>';
+    } else {
+      g = gauge(K.confidence.high / n, nf(100 * K.confidence.high / n), '%', o.gEvidence, CONF.high);
+      kp = kpi(nf(K.footprint_dataset.OpenStreetMap), '', o.osm) + kpi(nf(K.footprint_dataset['Microsoft ML Buildings']), '', o.ml) + kpi(nf(K.height_source.assumed), '', o.hAssumed) + kpi(nf(K.function_source.assumed), '', o.uAssumed);
+      extra = '<p class="sub">' + o.missingTitle + '</p><ul class="gaps">' + o.missing.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
+    }
+    return '<div class="side-head"><div class="kind">' + o.kind + '</div><h2>' + t.place + '</h2><div class="pills">' + pill(SUN, t.lens[lens]) + '</div></div>' +
+      '<div class="side-body">' + g + '<p class="verdict">' + answer() + '</p><div class="kpis">' + kp + '</div>' + extra + '</div>';
+  }
+  function selection(s) {
+    var c = t.card, R = c.rows, r = s.row, head, body;
     if (s.layer === 'buildings') {
       var assessed = r.solar_fit !== 'not_assessed', e = energy(r.thermal_kwh_a), v = c.verdict[r.solar_fit]({ collector: nf(r.collector_m2), cover: nf(100 * r.solar_cover) });
       var title = r.name ? esc(r.name) : c.unnamed + ' ' + String(r.building_id).slice(0, 8);
       head = '<div class="kind">' + t.cls.use[r.function_group] + '</div><h2>' + title + '</h2>' + (r.street ? '<div class="where">' + esc(r.street) + '</div>' : '') +
         '<div class="pills">' + pill(FIT[r.solar_fit], t.cls.fit[r.solar_fit]) + pill(CONF[r.confidence], t.cls.confShort[r.confidence]) + '</div>';
-      var yr = function (y) { return y >= 9999 ? R.never : y; };
-      body = '<p class="verdict">' + v + '</p><div class="kpis">' +
-        (assessed && r.thermal_kwh_a > 0 ? kpi(e[0], e[1], c.demand) + kpi(nf(100 * r.dhw_kwh_a / r.thermal_kwh_a), '%', c.dhwShare) : kpi('–', '', c.demand + ', ' + c.noDemand)) +
-        (r.collector_m2 > 0 ? kpi(nf(r.collector_m2), t.unit.m2, c.collector) + kpi(nf(100 * r.solar_cover), '%', c.cover) : '') +
-        (r.pv_kwp > 0 ? kpi(nf(r.pv_kwp, 1), t.unit.kwp, c.pv) + kpi(energy(r.pv_kwh_a)[0], energy(r.pv_kwh_a)[1], R.pvYield) : '') + '</div>' +
+      var yr = function (y) { return y >= 9999 ? R.never : y; }, th = r.thermal_kwh_a;
+      body = (r.collector_m2 > 0 ? gauge(r.solar_cover, nf(100 * r.solar_cover), '%', c.cover, FIT[r.solar_fit]) : '') + '<p class="verdict">' + v + '</p><div class="kpis">' +
+        (assessed && th > 0 ? kpi(e[0], e[1], c.demand) : kpi('–', '', c.demand + ', ' + c.noDemand)) +
+        (r.residents > 0 ? kpi(nf(r.residents), '', R.residents) : kpi(nf(r.floor_area_m2), t.unit.m2, R.floor)) +
+        (r.collector_m2 > 0 ? kpi(nf(r.collector_m2), t.unit.m2, c.collector) : '') +
+        (r.pv_kwp > 0 ? kpi(nf(r.pv_kwp, 1), t.unit.kwp, c.pv) : '') + '</div>' +
+        (assessed && th > 0 ? [[R.dhw, r.dhw_kwh_a], [R.cool, r.cooling_kwh_a], [R.heat, r.heating_kwh_a]].map(function (p, i) { return segrow(p[0], p[1] / th, energyText(p[1]), SPLIT[i]); }).join('') : '') +
+        '<div class="actions"><button type="button" class="btn sun" data-fly>' + icon('target') + c.fly + '</button></div>' +
         section(c.secDemand, table([
           [R.use, t.cls.use[r.function_group] + '<small>' + t.cls.usesrc[r.function_source] + '</small>'],
-          r.residents > 0 && [R.residents, nf(r.residents)],
           [R.floor, nf(r.floor_area_m2) + ' ' + t.unit.m2], [R.storeys, nf(r.storeys) + (r.height_source === 'assumed' ? '<small>' + t.assumed + '</small>' : '')],
-          [R.height, nf(r.height_m, 1) + ' ' + t.unit.m],
-          assessed && [R.dhw, energyText(r.dhw_kwh_a)], assessed && [R.cool, energyText(r.cooling_kwh_a)], assessed && [R.heat, energyText(r.heating_kwh_a)]
+          [R.height, nf(r.height_m, 1) + ' ' + t.unit.m]
         ])) +
         section(c.secRoof, table([
           [R.slots, nf(r.roof_slots)], r.collector_need_m2 > 0 && [R.need, nf(r.collector_need_m2) + ' ' + t.unit.m2],
           r.collector_m2 > 0 && [R.placed, nf(r.collector_m2) + ' ' + t.unit.m2], r.solar_heat_kwh_a > 0 && [R.solarHeat, energyText(r.solar_heat_kwh_a)],
-          r.pv_kwp > 0 && [R.pvKwp, nf(r.pv_kwp, 1) + ' ' + t.unit.kwp], [R.shade, r.taller_neighbour ? c.yes : c.no],
+          r.pv_kwh_a > 0 && [R.pvYield, energyText(r.pv_kwh_a)], [R.shade, r.taller_neighbour ? c.yes : c.no],
           [R.coast, t.cls.coast[r.coast_class]], [R.dist, nf(r.coast_distance_m) + ' ' + t.unit.m]
         ])) +
         (r.equip_year < 9999 ? section(c.secPlan, table([
           [R.path, t.cls.path[r.supply_path === 'no_demand' || r.supply_path === 'not_assessed' ? 'pv_only' : r.supply_path]], [R.yearTarget, yr(r.equip_year)], [R.yearTrend, yr(r.equip_year_trend)]])) : '') +
         sourceBlock(r);
     } else if (s.layer === 'streets') {
+      var thr = summary.breaks.line_density_mwh_m_a[1];
       head = '<div class="kind">' + (t.cls.road[r.road_class] || c.street) + '</div><h2>' + (r.name ? esc(r.name) : c.unnamedStreet) + '</h2><div class="pills">' + pill(DENS[r.density_class], t.cls.dens[r.density_class]) + '</div>';
-      body = '<p class="verdict">' + c.verdict.street[r.density_class] + '</p><div class="kpis">' + kpi(nf(r.line_density_mwh_m_a, 2), t.unit.perM, R.density) + kpi(nf(r.thermal_mwh_a), t.unit.mwh, R.thermal) + '</div>' +
-        table([[R.length, nf(r.length_m) + ' ' + t.unit.m], [R.buildings, nf(r.buildings)]]) + sourceBlock(r);
+      body = gauge(r.line_density_mwh_m_a / thr, nf(r.line_density_mwh_m_a, 2), '', c.gStreet(nf(thr, 1)), DENS[r.density_class]) + '<p class="verdict">' + c.verdict.street[r.density_class] + '</p><div class="kpis">' +
+        kpi(nf(r.thermal_mwh_a), t.unit.mwh, R.thermal) + kpi(nf(r.buildings), '', R.buildings) + '</div>' +
+        '<div class="actions"><button type="button" class="btn sun" data-fly>' + icon('target') + c.fly + '</button></div>' + table([[R.length, nf(r.length_m) + ' ' + t.unit.m]]) + sourceBlock(r);
     } else if (s.layer === 'coast') {
       head = '<div class="kind">' + c.zone + '</div><h2>' + t.cls.coast[r.coast_class] + '</h2>';
       body = '<p class="verdict">' + c.verdict.zone[r.coast_class] + '</p><div class="kpis">' + kpi(nf(r.area_ha), t.unit.ha, R.area) + kpi(nf(r.buildings), '', R.buildings.replace(/ .*/, '')) + '</div>' +
@@ -738,42 +891,87 @@
       body = '<p class="verdict">' + c.verdict.site[r.kind] + '</p>' + table([[R.kind, t.cls.site[r.kind]], [R.area, nf(r.area_ha, 1) + ' ' + t.unit.ha],
         [R.siteHeat, r.heat_mwh_a > 0 ? nf(r.heat_mwh_a) + ' ' + t.unit.mwh : R.notReported]]) + sourceBlock(r);
     }
-    card.innerHTML = '<div class="card-head">' + head + '<button type="button" class="icon-btn" data-close aria-label="' + t.close + '">' + icon('close') + '</button></div><div class="card-body">' + body + '</div>';
-    card.hidden = false;
+    return '<div class="side-head">' + head + '<button type="button" class="icon-btn" data-close aria-label="' + t.close + '" title="' + t.close + '">' + icon('close') + '</button></div><div class="side-body">' + body + '</div>';
+  }
+  function renderSide() {
+    var s = state.sel, el = $('side'), body = el.querySelector('.side-body'), keep = body && el.dataset.key === (s ? s.id : 'over-' + state.lens) ? body.scrollTop : 0;
+    document.body.classList.toggle('has-sel', !!s);
+    el.dataset.key = s ? s.id : 'over-' + state.lens;
+    el.innerHTML = s ? selection(s) : overview();
+    if (keep) el.querySelector('.side-body').scrollTop = keep;
   }
 
-  // ------------------------------------------------------------------ interface: timeline dock
+  // ------------------------------------------------------------------ interface: chart row
   function scenarioRow() { var list = summary.scenario[state.path]; return list[state.year - 2025]; }
-  function renderDock() {
-    var dock = $('dock'), on = state.lens === 'transition', d = t.dock;
-    document.body.classList.toggle('has-dock', on);
-    dock.hidden = !on;
-    if (!on) return;
-    var max = summary.scenario.target[20].solar_heat_gwh;
-    function pts(path) { return summary.scenario[path].map(function (r, i) { return (i * 10).toFixed(0) + ',' + (40 - 36 * r.solar_heat_gwh / max).toFixed(1); }).join(' '); }
-    var other = state.path === 'target' ? 'trend' : 'target';
-    dock.innerHTML = '<div class="dock-top"><h3>' + d.title + '<small>' + d.sub + '</small></h3><div class="seg" role="group">' +
+  var deckLang = null, lorenz = null;
+  // buildings sorted from the largest demand down: how much of the city's demand the first share of them holds
+  function concentration() {
+    if (lorenz) return lorenz;
+    var v = rows.buildings.map(function (r) { return r.thermal_kwh_a > 0 ? r.thermal_kwh_a : 0; }).sort(function (a, b) { return b - a; });
+    var n = v.length, total = v.reduce(function (a, b) { return a + b; }, 0) || 1, acc = 0, pts = [[0, 0]], top10 = 0, step = Math.ceil(n / 80);
+    for (var i = 0; i < n; i++) {
+      acc += v[i];
+      if ((i + 1) % step === 0 || i === n - 1) pts.push([(i + 1) / n, acc / total]);
+      if (i + 1 === Math.round(n / 10)) top10 = acc / total;
+    }
+    return (lorenz = { pts: pts, top10: top10 });
+  }
+  function rose() {
+    var m = summary.climate.monthly, g = m.gti_collector_kwh_m2, cd = m.cdd, gmax = Math.max.apply(null, g), cmax = Math.max.apply(null, cd), cx = 75, cy = 75, ri = 15, out = '';
+    var names = []; for (var k = 0; k < 12; k++) names.push(new Intl.DateTimeFormat(state.lang === 'fr' ? 'fr-FR' : 'en-GB', { month: 'long' }).format(new Date(2026, k, 15)));
+    function pt(deg, rad) { var a = (deg - 90) * Math.PI / 180; return (cx + rad * Math.cos(a)).toFixed(1) + ' ' + (cy + rad * Math.sin(a)).toFixed(1); }
+    for (var i = 0; i < 12; i++) {
+      var a1 = i * 30 + 2, a2 = i * 30 + 28, ro = ri + 43 * g[i] / gmax, c = HEAT[Math.min(4, Math.floor(5 * cd[i] / cmax))];
+      out += '<path fill="' + c + '" d="M' + pt(a1, ri) + ' L' + pt(a1, ro) + ' A' + ro.toFixed(1) + ' ' + ro.toFixed(1) + ' 0 0 1 ' + pt(a2, ro) + ' L' + pt(a2, ri) + ' A' + ri + ' ' + ri + ' 0 0 0 ' + pt(a1, ri) + 'Z"><title>' +
+        names[i] + ': ' + nf(g[i]) + ' kWh/m², ' + nf(cd[i]) + ' ' + t.deck.cdd + '</title></path>';
+      out += '<text x="' + pt(i * 30 + 15, 68).replace(' ', '" y="') + '">' + t.mini.months[i] + '</text>';
+    }
+    return '<svg class="rose" viewBox="0 0 150 150" role="img" aria-label="' + t.deck.roseAlt + '"><circle cx="75" cy="75" r="58" class="rose-ring"/>' + out + '</svg>';
+  }
+  function renderDeck() {
+    var s = summary, T = s.totals, K = s.counts, d = t.dock, k = t.deck, lc = concentration();
+    var area = lc.pts.map(function (p) { return (200 * p[0]).toFixed(1) + ',' + (58 - 54 * p[1]).toFixed(1); }).join(' ');
+    var cardA = '<article class="dcard dc-demand"><header><h3>' + k.aTitle + '</h3></header>' +
+      '<div class="big"><b class="num">' + nf(T.thermal_gwh, 1) + '</b><span>' + t.unit.gwh + ' ' + t.unit.year + '</span></div>' +
+      '<div class="area"><svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,58 ' + area + ' 200,58" fill="url(#ga)"/><polyline points="' + area + '" fill="none" stroke="#F5C56B" stroke-width="2" vector-effect="non-scaling-stroke"/>' +
+      '<line x1="20" x2="20" y1="2" y2="58" stroke="#F3EFE4" stroke-width="1" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>' +
+      '<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EE9142" stop-opacity=".55"/><stop offset="1" stop-color="#EE9142" stop-opacity=".04"/></linearGradient></defs></svg>' +
+      '<i class="dot" style="left:10%;top:' + (100 * (58 - 54 * lc.top10) / 60).toFixed(1) + '%"></i><p class="area-note num">' + k.aTop(nf(100 * lc.top10)) + '</p></div>' +
+      '<div class="axis"><span>0 %</span><span>' + k.aAxis + '</span><span>100 %</span></div></article>';
+    var cardB = '<article class="dcard dc-sun"><header><h3>' + k.bTitle + '</h3></header><div class="dc-sun-row"><div class="dc-sun-text"><div class="big"><b class="num">' + nf(s.climate.gti_collector_kwh_m2_a) + '</b><span>' + k.bUnit + '</span></div>' +
+      '<p class="key"><i style="background:' + HEAT[1] + '"></i>' + k.bKey1 + '</p><p class="key"><i style="background:linear-gradient(90deg,' + HEAT[0] + ',' + HEAT[4] + ')"></i>' + k.bKey2 + '</p></div>' + rose() + '</div></article>';
+    var max = s.scenario.target[20].solar_heat_gwh, other = state.path === 'target' ? 'trend' : 'target';
+    function pts(path) { return s.scenario[path].map(function (r, i) { return (i * 10).toFixed(0) + ',' + (40 - 36 * r.solar_heat_gwh / max).toFixed(1); }).join(' '); }
+    var cardC = '<article class="dcard dc-time"><header><h3>' + d.title + '<small>' + d.sub + '</small></h3><div class="seg" role="group">' +
       ['target', 'trend'].map(function (p) { return '<button type="button" data-path="' + p + '" aria-pressed="' + (p === state.path) + '">' + d[p] + '</button>'; }).join('') +
-      '</div><div class="year num" id="dock-year"></div></div>' +
+      '</div><div class="year num" id="dock-year"></div></header>' +
       '<div class="track"><button type="button" class="play" id="dock-play"></button><div class="curve"><svg viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true">' +
       '<polygon points="0,40 ' + pts(state.path) + ' 200,40" fill="rgba(255,194,51,.22)"/><polyline points="' + pts(other) + '" fill="none" stroke="#A9C4C3" stroke-width="1.2" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>' +
       '<polyline points="' + pts(state.path) + '" fill="none" stroke="#FFC233" stroke-width="2" vector-effect="non-scaling-stroke"/><line id="dock-mark" y1="0" y2="40" stroke="#F3EFE4" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>' +
       '<input type="range" id="dock-range" min="2025" max="2045" step="1" value="' + state.year + '" aria-label="' + d.title + '"></div></div>' +
-      '<div class="ticks"><span>2025</span><span>2030</span><span>2035</span><span>2040</span><span>2045</span></div><div class="dock-kpis" id="dock-kpis"></div>';
+      '<div class="ticks"><span>2025</span><span>2030</span><span>2035</span><span>2040</span><span>2045</span></div><div class="tstats" id="dock-kpis"></div></article>';
+    var gaps = [['height', K.height_source.assumed, 'evidence', 'height', 'assumed'], ['ml', K.footprint_dataset['Microsoft ML Buildings'], 'evidence', 'footprint', 'ml'],
+      ['use', K.function_source.assumed, 'evidence', 'usesrc', 'assumed'], ['none', K.solar_fit.not_assessed, 'solar', 'fit', 'not_assessed']];
+    var cardD = '<article class="dcard dc-gaps"><header><h3>' + k.dTitle + '</h3><span class="count num">' + gaps.length + '</span></header><div class="gaprows">' + gaps.map(function (g) {
+      return '<button type="button" data-gap="' + g.slice(2).join(',') + '">' + icon('alert') + '<span>' + k.dRows[g[0]] + '<small>' + k.dShare(nf(100 * g[1] / T.buildings)) + '</small></span><b class="num">' + nf(g[1]) + '</b></button>';
+    }).join('') + '</div></article>';
+    $('deck').innerHTML = cardA + cardB + cardC + cardD;
+    deckLang = state.lang;
     updateDock();
   }
   function updateDock() {
-    if (state.lens !== 'transition') return;
+    if (!$('dock-year')) return;
     var r = scenarioRow(), d = t.dock;
     $('dock-year').textContent = state.year;
     $('dock-range').value = state.year;
     $('dock-mark').setAttribute('x1', (state.year - 2025) * 10); $('dock-mark').setAttribute('x2', (state.year - 2025) * 10);
     $('dock-play').innerHTML = icon(state.playing ? 'pause' : 'play'); $('dock-play').setAttribute('aria-label', state.playing ? d.pause : d.play);
-    $('dock-kpis').innerHTML = kpi(nf(r.roofs), nf(100 * r.roofs_share) + ' %', d.roofs) + kpi(nf(100 * r.dhw_cover), '%', d.sunWater + ', ' + nf(r.solar_heat_gwh, 1) + ' ' + t.unit.gwh) +
-      kpi(nf(r.pv_mwp, 1), t.unit.mwp, d.pv) + kpi(nf(r.co2_avoided_t), t.unit.t, d.co2);
+    $('dock-kpis').innerHTML = [[nf(r.roofs), d.roofs], [nf(100 * r.dhw_cover) + ' %', d.sunWater], [nf(r.pv_mwp, 1) + ' ' + t.unit.mwp, d.pv], [nf(r.co2_avoided_t) + ' ' + t.unit.t, d.co2]]
+      .map(function (x) { return '<div><b class="num">' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('');
   }
   function setYear(y) {
     state.year = y; updateDock(); applyStyles(); renderLegendCounts(); syncUrl();
+    if (!state.sel && state.lens === 'transition') renderSide();
   }
   function renderLegendCounts() {
     if (state.lens !== 'transition') return;
@@ -794,10 +992,12 @@
 
   // ------------------------------------------------------------------ interface: tools, sun
   function renderTools() {
-    var tl = t.tools, list = [['home', 'home', tl.home], ['top', state.top ? 'tilt' : 'top', state.top ? tl.tilt : tl.top], ['zin', 'plus', tl.zin], ['zout', 'minus', tl.zout], ['sun', 'sun', tl.sun]];
+    var tl = t.tools, list = [['home', 'home', tl.home], ['top', state.top ? 'tilt' : 'top', state.top ? tl.tilt : tl.top], ['zin', 'plus', tl.zin], ['zout', 'minus', tl.zout], ['sun', 'sun', tl.sun],
+      ['deck', 'chart', state.deck ? tl.deckHide : tl.deckShow]];
     if (document.fullscreenEnabled) list.push(['full', 'full', tl.full]);
     $('tools').innerHTML = list.map(function (b) {
-      return '<button type="button" class="icon-btn" data-tool="' + b[0] + '" title="' + b[2] + '" aria-label="' + b[2] + '"' + (b[0] === 'sun' ? ' aria-pressed="' + !$('sun-pop').hidden + '"' : '') + '>' + icon(b[1]) + '</button>';
+      var pressed = b[0] === 'sun' ? !$('sun-pop').hidden : (b[0] === 'deck' ? state.deck : null);
+      return '<button type="button" class="icon-btn" data-tool="' + b[0] + '" title="' + b[2] + '" aria-label="' + b[2] + '"' + (pressed == null ? '' : ' aria-pressed="' + pressed + '"') + '>' + icon(b[1]) + '</button>';
     }).join('');
   }
   function hourText(h) { var m = Math.round((h % 1) * 60); return Math.floor(h) + ':' + (m < 10 ? '0' : '') + m; }
@@ -807,16 +1007,24 @@
       '<div class="row"><span>' + s.day + '</span></div><div class="chips" style="margin-top:6px">' + ['jun', 'mar', 'dec'].map(function (k) { return '<button type="button" data-day="' + k + '" aria-pressed="' + (k === state.sun.day) + '">' + s[k] + '</button>'; }).join('') +
       '</div><div class="row"><span>' + s.hour + '</span><b class="num" id="sun-hour">' + hourText(state.sun.hour) + '</b></div><input type="range" id="sun-range" min="7" max="19" step="0.25" value="' + state.sun.hour + '" aria-label="' + s.hour + '"><p>' + s.note + '</p>';
   }
+  function toggleSun() { $('sun-pop').hidden = !$('sun-pop').hidden; renderTools(); renderBar(); }
 
   // ------------------------------------------------------------------ interface: tour and method
   var tourStep = 0;
   function renderTour() {
-    var steps = t.tourSteps, n = steps.length, tab = $('lenses').children[tourStep], box = $('tour');
+    var steps = t.tourSteps, n = steps.length, tab = $('rail').querySelector('[data-lens="' + LENSES[tourStep] + '"]'), box = $('tour');
     box.innerHTML = '<div class="tour-box" role="dialog" aria-modal="true"><div class="step">' + t.step(tourStep + 1, n) + '</div><h3>' + steps[tourStep][0] + '</h3><p>' + steps[tourStep][1] +
       '</p><div class="tour-actions"><button type="button" class="btn quiet" data-skip>' + (tourStep < n - 1 ? t.skip : '') + '</button><button type="button" class="btn" data-next>' + (tourStep < n - 1 ? t.next : t.done) + '</button></div></div>';
     box.hidden = false;
-    var b = box.firstChild.getBoundingClientRect(), r = tab.getBoundingClientRect();
-    box.firstChild.style.setProperty('--arrow', Math.max(18, Math.min(b.width - 18, r.left + r.width / 2 - b.left)) + 'px');
+    var bx = box.firstChild, r = tab.getBoundingClientRect();
+    if (innerWidth >= 780) {                                   // the views sit in the rail on the left: the box points at them from the right
+      var top = Math.max(8, Math.min(innerHeight - bx.offsetHeight - 8, r.top - 14));
+      bx.classList.add('from-left'); bx.style.left = (r.right + 18) + 'px'; bx.style.top = top + 'px';
+      bx.style.setProperty('--arrow', (r.top + r.height / 2 - top) + 'px');
+    } else {
+      var b = bx.getBoundingClientRect();
+      bx.style.setProperty('--arrow', Math.max(18, Math.min(b.width - 18, r.left + r.width / 2 - b.left)) + 'px');
+    }
     box.querySelector('[data-next]').focus();
   }
   function startTour() { tourStep = 0; setLens('demand'); renderTour(); }
@@ -861,7 +1069,9 @@
   // ------------------------------------------------------------------ transitions between states
   function renderAll() {
     t = L[state.lang];
-    renderBar(); renderPanel(); renderCard(); renderDock(); renderTools(); renderSun();
+    renderBar(); renderRail(); renderModes(); renderPanel(); renderSide();
+    if (deckLang !== state.lang) renderDeck(); else updateDock();
+    renderTools(); renderSun();
     $('hint').textContent = t.hint;
     applyStyles(); syncUrl();
   }
@@ -877,38 +1087,75 @@
     if (state.lens === 'solar') state.layers.coast = mode === 'coast';
     renderAll();
   }
+  function setLayer(k, on) { state.layers[k] = on; renderRail(); renderPanel(); applyStyles(); }
 
   function wire() {
-    $('lenses').addEventListener('click', function (e) { var b = e.target.closest('[data-lens]'); if (b) setLens(b.dataset.lens); });
+    $('rail').addEventListener('click', function (e) {
+      var b;
+      if ((b = e.target.closest('[data-lens]'))) setLens(b.dataset.lens);
+      else if ((b = e.target.closest('[data-layer]'))) setLayer(b.dataset.layer, !state.layers[b.dataset.layer]);
+    });
+    $('modes').addEventListener('click', function (e) { var b = e.target.closest('[data-mode]'); if (b) setMode(b.dataset.mode); });
     $('lang').addEventListener('click', function (e) { var b = e.target.closest('[data-lang]'); if (b) { state.lang = b.dataset.lang; renderAll(); } });
+    $('status').addEventListener('click', function (e) { if (e.target.closest('[data-sun]')) toggleSun(); });
     $('btn-about').addEventListener('click', renderAbout);
     $('btn-tour').addEventListener('click', startTour);
+
+    var input = $('search-input');
+    input.addEventListener('input', function () { searchAt = 0; renderSearch(); });
+    input.addEventListener('focus', function () { if (input.value.trim().length >= 2) renderSearch(); });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (searchHits.length) { searchAt = (searchAt + (e.key === 'ArrowDown' ? 1 : searchHits.length - 1)) % searchHits.length; renderSearch(); } }
+      else if (e.key === 'Enter') goHit(searchHits[searchAt]);
+      else if (e.key === 'Escape') { e.stopPropagation(); if ($('search-list').hidden) input.blur(); else closeSearch(); }
+    });
+    $('search-list').addEventListener('click', function (e) { var b = e.target.closest('[data-hit]'); if (b) goHit(searchHits[+b.dataset.hit]); });
+    document.addEventListener('pointerdown', function (e) { if (!e.target.closest('#search')) closeSearch(); });
+
     $('panel').addEventListener('click', function (e) {
       var b;
-      if ((b = e.target.closest('[data-mode]'))) setMode(b.dataset.mode);
-      else if ((b = e.target.closest('[data-class]'))) { var id = b.dataset.class; if (state.filter[id]) delete state.filter[id]; else state.filter[id] = true; renderPanel(); applyStyles(); }
+      if ((b = e.target.closest('[data-class]'))) { var id = b.dataset.class; if (state.filter[id]) delete state.filter[id]; else state.filter[id] = true; renderPanel(); applyStyles(); }
       else if (e.target.closest('[data-clear]')) { state.filter = {}; renderPanel(); applyStyles(); }
       else if (e.target.closest('[data-about]')) renderAbout();
       else if (e.target.closest('#panel-handle')) { var open = $('panel').classList.toggle('open'); $('panel-handle').setAttribute('aria-expanded', open); }
     });
-    $('panel').addEventListener('change', function (e) { var k = e.target.dataset.layer; if (k) { state.layers[k] = e.target.checked; applyStyles(); } });
-    $('card').addEventListener('click', function (e) { if (e.target.closest('[data-close]')) select(null); });
-    $('dock').addEventListener('click', function (e) {
-      var b = e.target.closest('[data-path]');
-      if (b) { state.path = b.dataset.path; renderDock(); applyStyles(); renderLegendCounts(); syncUrl(); }
-      else if (e.target.closest('#dock-play')) play(!state.playing);
+    $('panel').addEventListener('change', function (e) { var k = e.target.dataset.layer; if (k) { state.layers[k] = e.target.checked; renderRail(); applyStyles(); } });
+    $('side').addEventListener('click', function (e) {
+      var b;
+      if (e.target.closest('[data-close]')) select(null);
+      else if (e.target.closest('[data-fly]') && state.sel) flyTo(state.sel.row.lon, state.sel.row.lat, state.sel.layer === 'streets' ? 900 : 620);
+      else if ((b = e.target.closest('[data-top]'))) { var c = summary.top_consumers[+b.dataset.top]; selectRow('buildings', nearestBuilding(c.lonlat)); flyTo(c.lonlat[0], c.lonlat[1], 700); }
     });
-    $('dock').addEventListener('input', function (e) { if (e.target.id === 'dock-range') { var y = parseInt(e.target.value, 10); play(false); setYear(y); } });
+    $('deck').addEventListener('click', function (e) {
+      var b;
+      if ((b = e.target.closest('[data-path]'))) { state.path = b.dataset.path; if (state.lens !== 'transition') setLens('transition'); renderDeck(); renderSide(); applyStyles(); renderLegendCounts(); syncUrl(); }
+      else if (e.target.closest('#dock-play')) { var on = !state.playing; if (state.lens !== 'transition') setLens('transition'); play(on); }
+      else if ((b = e.target.closest('[data-gap]'))) {                 // open the matching evidence view with that class isolated
+        var g = b.dataset.gap.split(',');
+        state.lens = g[0]; state.mode[g[0]] = g[1]; play(false);
+        state.layers.panels = false; state.layers.coast = false;
+        state.filter = {}; state.filter[g[2]] = true;
+        renderAll();
+      }
+    });
+    $('deck').addEventListener('input', function (e) {
+      if (e.target.id !== 'dock-range') return;
+      var y = parseInt(e.target.value, 10);
+      play(false);
+      if (state.lens !== 'transition') setLens('transition');           // the chart row is not rebuilt here, so the drag goes on
+      setYear(y);
+    });
     $('tools').addEventListener('click', function (e) {
       var b = e.target.closest('[data-tool]'); if (!b) return;
       var k = b.dataset.tool;
       if (k === 'home') homeView(); else if (k === 'top') toggleTop(); else if (k === 'zin') zoom(1); else if (k === 'zout') zoom(-1);
-      else if (k === 'sun') { $('sun-pop').hidden = !$('sun-pop').hidden; renderTools(); }
+      else if (k === 'sun') toggleSun();
+      else if (k === 'deck') { state.deck = !state.deck; store('heattwin-dakhla-deck', state.deck ? '1' : '0'); document.body.classList.toggle('no-deck', !state.deck); renderTools(); scene.requestRender(); }
       else if (k === 'full') { try { var req = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); if (req && req.catch) req.catch(function () {}); } catch (err) { /* refused by the host page */ } }
     });
-    $('sun-pop').addEventListener('click', function (e) { var b = e.target.closest('[data-day]'); if (b) { state.sun.day = b.dataset.day; renderSun(); applySun(); } });
+    $('sun-pop').addEventListener('click', function (e) { var b = e.target.closest('[data-day]'); if (b) { state.sun.day = b.dataset.day; renderSun(); applySun(); renderBar(); } });
     $('sun-pop').addEventListener('input', function (e) {
-      if (e.target.id === 'sun-range') { state.sun.hour = parseFloat(e.target.value); $('sun-hour').textContent = hourText(state.sun.hour); applySun(); }
+      if (e.target.id === 'sun-range') { state.sun.hour = parseFloat(e.target.value); $('sun-hour').textContent = hourText(state.sun.hour); applySun(); renderBar(); }
       else if (e.target.id === 'sun-shadows') { state.sun.shadows = e.target.checked; applySun(); }
     });
     $('tour').addEventListener('click', function (e) {
@@ -917,8 +1164,9 @@
     });
     $('modal').addEventListener('click', function (e) { if (e.target.closest('[data-close]') || e.target === $('modal')) $('modal').hidden = true; });
     document.addEventListener('keydown', function (e) {
+      if (e.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) && $('modal').hidden && $('tour').hidden) { e.preventDefault(); input.focus(); input.select(); return; }
       if (e.key !== 'Escape') return;
-      if (!$('modal').hidden) $('modal').hidden = true; else if (!$('tour').hidden) endTour(); else if (!$('sun-pop').hidden) { $('sun-pop').hidden = true; renderTools(); } else if (state.sel) select(null);
+      if (!$('modal').hidden) $('modal').hidden = true; else if (!$('tour').hidden) endTour(); else if (!$('sun-pop').hidden) toggleSun(); else if (state.sel) select(null);
     });
     window.addEventListener('resize', function () { scene.requestRender(); });
   }
@@ -949,9 +1197,10 @@
       rows.buildings = tabs[0]; rows.streets = tabs[1];
       rows.buildings.forEach(function (r) { byId[r.building_id] = r; });
       setLens(state.lens);
+      homeView(0);
       $('hint').hidden = false;
       $('loader').classList.add('done');
-      window.heattwin = { state: state, scene: scene, tilesets: ts, rows: rows, select: select, pickAt: pickAt };
+      window.heattwin = { state: state, scene: scene, tilesets: ts, rows: rows, select: select, pickAt: pickAt, flyTo: flyTo };
       if (qs.get('tour') !== '0' && !store('heattwin-dakhla-tour')) startTour();
     }).catch(fail);
   }

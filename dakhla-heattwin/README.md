@@ -9,7 +9,9 @@ confidence and gaps behind each figure.
 **Open the app:** [index.html](index.html)
 (on GitHub Pages: `https://alabbaci.github.io/adnanelabbaci.github.io/dakhla-heattwin/`)
 
-![Solar roofs view](docs/solar-roofs.jpg)
+![Demand view](docs/demand.jpg)
+
+![A selected roof in the Solar roofs view](docs/solar-roofs.jpg)
 
 ## What it shows
 
@@ -22,10 +24,24 @@ Four tabs, each answering one question.
 | Transition | What changes between 2025 and 2045? | Roofs equipped year by year on a target path and a slower trend |
 | Evidence | How sure is each number? | Confidence, and where height, use and footprint come from |
 
-Select a building, street, coastal band or site to open its card. The card ends
-with "Where this comes from": the source, the confidence and what is assumed or
-missing. The legend doubles as a filter: select a class to isolate it. The page
-is in English and French and works on a phone.
+The page is laid out as a control console over the 3D map:
+
+- **Rail, on the left.** The four views, then the layers (roof panels, coastal
+  bands, thermal sites, place names).
+- **Legend.** Every class is a button that isolates it on the map; the bar under
+  it is its share of buildings.
+- **Side panel, on the right.** The city overview for the view, with a dial for
+  its headline share. Select a building, street, coastal band or site and the
+  panel switches to it: a dial, the key figures, the split between hot water,
+  cooling and heating, and "Where this comes from" (source, confidence, what is
+  assumed or missing).
+- **Chart row, along the bottom.** How concentrated the demand is, the sun on a
+  collector month by month, the 2025 to 2045 timeline, and the four largest data
+  gaps. Each gap opens the matching Evidence view with that class isolated.
+- **Search.** Named buildings, streets and places; press `/` to start typing.
+
+The page is in English and French and works on a phone, where the legend and
+the selection become bottom sheets.
 
 ## What the model says
 

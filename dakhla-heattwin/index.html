@@ -12,30 +12,41 @@
 <div id="scene" aria-label="3D model of Dakhla"></div>
 
 <header id="bar">
-  <div class="brand">
+  <div class="cap brand">
     <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
       <circle cx="21.5" cy="10.5" r="5.5" fill="#FFC233"/>
       <path d="M3 27V16.5l8-4.5 8 4.5V27z" fill="#F3EFE4"/>
       <path d="M19 27V18h10v9z" fill="#A9C4C3"/>
       <path d="M6.2 17.8l4.8-2.7 4.8 2.7" fill="none" stroke="#0E3B43" stroke-width="1.6" stroke-linecap="round"/>
     </svg>
-    <span class="brand-text"><b>HeatTwin3D</b><span id="brand-place">Dakhla</span></span>
+    <b>HeatTwin3D</b>
   </div>
-  <nav id="lenses" role="tablist" aria-label="View"></nav>
-  <div class="bar-end">
-    <div id="lang" class="seg" role="group" aria-label="Language"></div>
-    <button id="btn-about" class="icon-btn" type="button"></button>
-    <button id="btn-tour" class="icon-btn" type="button"></button>
+  <div class="cap" id="place"></div>
+  <div class="cap" id="search" role="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-list">
+    <kbd aria-hidden="true">/</kbd>
+    <div id="search-list" role="listbox" hidden></div>
   </div>
+  <div class="bar-gap"></div>
+  <div id="status"></div>
+  <div id="lang" class="cap seg" role="group" aria-label="Language"></div>
+  <button id="btn-about" class="cap icon-cap" type="button"></button>
+  <button id="btn-tour" class="cap icon-cap" type="button"></button>
 </header>
 
-<aside id="panel" aria-label="Legend and layers">
-  <button id="panel-handle" type="button" aria-expanded="false"></button>
-  <div id="panel-body"></div>
-</aside>
+<nav id="rail" aria-label="Views and layers"></nav>
 
-<section id="card" aria-live="polite" hidden></section>
-<section id="dock" hidden></section>
+<div id="left">
+  <div id="modes" class="cap" role="group"></div>
+  <aside id="panel" aria-label="Legend">
+    <button id="panel-handle" type="button" aria-expanded="false"></button>
+    <div id="panel-body"></div>
+  </aside>
+</div>
+
+<section id="side" aria-live="polite"></section>
+<section id="deck" aria-label="City charts"></section>
 <nav id="tools" aria-label="Map tools"></nav>
 <div id="sun-pop" hidden></div>
 <div id="hint" hidden></div>

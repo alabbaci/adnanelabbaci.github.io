@@ -231,6 +231,8 @@ SCHEMA = {
                 "building_id": _s("Overture GERS id"),
                 "name": _s("Mapped name", required=False),
                 "street": _s("Nearest named street", required=False),
+                "lon": _n("FLOAT32", "Longitude of a point inside the footprint (degrees, WGS 84)"),
+                "lat": _n("FLOAT32", "Latitude of a point inside the footprint (degrees, WGS 84)"),
                 "function_group": _e("FunctionGroup", "Use of the building"),
                 "function_source": _e("FunctionSource", "Where the use comes from"),
                 "height_m": _n("FLOAT32", "Height above ground (m)"),
@@ -282,6 +284,8 @@ SCHEMA = {
                 "segment_id": _s("Overture GERS id of the segment and the piece number"),
                 "name": _s("Street name", required=False),
                 "road_class": _s("Overture road class"),
+                "lon": _n("FLOAT32", "Longitude of the midpoint (degrees, WGS 84)"),
+                "lat": _n("FLOAT32", "Latitude of the midpoint (degrees, WGS 84)"),
                 "length_m": _n("FLOAT32", "Length of the piece (m)"),
                 "buildings": _n("UINT16", "Buildings within the connection distance"),
                 "thermal_mwh_a": _n("FLOAT32", "Thermal demand of those buildings attributed to the piece (MWh/a)"),
@@ -790,8 +794,10 @@ def main() -> int:
     recs_b = []
     for i, r in enumerate(b.itertuples()):
         mb.add_prism(r.geometry, 0.0, float(r.h), frame, i)
+        pt = r.geometry.representative_point()
+        lon, lat = to_ll(pt.x, pt.y)
         recs_b.append({
-            "building_id": r.id, "name": r.name, "street": r.street, "function_group": r.fn,
+            "building_id": r.id, "name": r.name, "street": r.street, "lon": lon, "lat": lat, "function_group": r.fn,
             "function_source": r.fn_src, "height_m": r.h, "height_source": r.height_source, "storeys": int(r.storeys),
             "footprint_area_m2": r.fp, "floor_area_m2": r.gfa, "residents": r.residents, "dhw_kwh_a": r.dhw,
             "cooling_kwh_a": r.cool, "heating_kwh_a": r.heat, "thermal_kwh_a": r.thermal,
@@ -832,8 +838,10 @@ def main() -> int:
     widths = {"primary": 9.0, "secondary": 8.0, "tertiary": 7.0, "service": 3.0}
     for i, p in enumerate(pieces):
         ribbon(mr, frame, p["geom"], widths.get(p["cls"], 5.0), 0.6, i)
+        mid = p["geom"].interpolate(0.5, normalized=True)
+        lon, lat = to_ll(mid.x, mid.y)
         recs_r.append({
-            "segment_id": p["id"], "name": p["name"], "road_class": p["cls"], "length_m": p["len"],
+            "segment_id": p["id"], "name": p["name"], "road_class": p["cls"], "lon": lon, "lat": lat, "length_m": p["len"],
             "buildings": min(p["n"], 65535), "thermal_mwh_a": p["mwh"], "line_density_mwh_m_a": p["dens"],
             "density_class": p["dc"], "source": f"{OVERTURE_SRC}, transportation; demand from the building model",
             "confidence": "low",

@@ -261,6 +261,18 @@
      "noData": "",
      "default": ""
     },
+    "lon": {
+     "type": "SCALAR",
+     "componentType": "FLOAT32",
+     "required": true,
+     "description": "Longitude of a point inside the footprint (degrees, WGS 84)"
+    },
+    "lat": {
+     "type": "SCALAR",
+     "componentType": "FLOAT32",
+     "required": true,
+     "description": "Latitude of a point inside the footprint (degrees, WGS 84)"
+    },
     "function_group": {
      "type": "ENUM",
      "enumType": "FunctionGroup",
@@ -539,6 +551,18 @@
      "type": "STRING",
      "required": true,
      "description": "Overture road class"
+    },
+    "lon": {
+     "type": "SCALAR",
+     "componentType": "FLOAT32",
+     "required": true,
+     "description": "Longitude of the midpoint (degrees, WGS 84)"
+    },
+    "lat": {
+     "type": "SCALAR",
+     "componentType": "FLOAT32",
+     "required": true,
+     "description": "Latitude of the midpoint (degrees, WGS 84)"
     },
     "length_m": {
      "type": "SCALAR",
