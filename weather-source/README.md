@@ -4,7 +4,11 @@ The browser app is in `../weather/`; the existing Dakhla homepage is unchanged.
 
 Run `uv sync --python 3.12 --frozen`, then `uv run python -m sweep --no-ai --out ../weather/data` from this directory to regenerate the forecast. Exit 3 means the latest run is already included.
 
-The Africa workflow deploys the entire existing static website plus `/weather/` at 08:20 and 20:20 UTC. It does not commit runtime forecast assets back to Git. A failed refresh stops deployment and preserves the last successful live version.
+The Africa workflow (`.github/workflows/africa-weather.yml`) deploys the entire existing static website plus `/weather/` from `main`: at 08:20 and 20:20 UTC, on every push to `main`, after each Morocco energy forecast run, and on manual runs. It does not commit runtime forecast assets back to Git. If a forecast refresh fails, the site is still deployed with the forecast data committed on `main`, and the run carries a warning.
+
+Only `main` may deploy to the `github-pages` environment. Scheduled runs and the runs that follow the energy forecast start on the repository's default branch; while that is not `main`, their `relay` job starts the workflow on `main` and the deployment happens in that second run.
+
+While Settings > Pages > Source is still "Deploy from a branch", GitHub also publishes the raw `main` branch after every push, with the forecast data committed there. This workflow deploys again after each of those builds, but only setting Source to "GitHub Actions" (step 2 below) removes the overlap.
 
 ## GitHub Pages and Namecheap
 
