@@ -338,7 +338,16 @@
     "fixed": 1
    },
    "model_src": "open_meteo"
+  },
+  "20261212_S1D_R060_ASC": {
+   "t_mid_utc": "2026-12-12T19:11:42Z",
+   "fail_count": 1,
+   "last_error": "RetryError: GET https://planetarycomputer.microsoft.com/api/sas/v1/token/sentinel-1-grd HTTP 502 after 180s of retries",
+   "updated_utc": "2026-12-13T09:20:04Z",
+   "attempts": 1,
+   "next_retry_utc": "2026-12-13T11:20:04Z",
+   "status": "failed"
   }
  },
- "updated_utc": "2026-12-09T06:06:04Z"
+ "updated_utc": "2026-12-13T09:20:07Z"
 }
