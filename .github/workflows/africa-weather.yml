@@ -6,19 +6,17 @@ on:
   # Every change on main is published by this workflow, whatever it touches.
   push:
     branches: [main]
-  # The energy forecast commits with the workflow token, which starts no push
-  # workflow; publish its new data when it finishes.
-  workflow_run:
-    workflows: ['Morocco energy forecast']
-    types: [completed]
+  # The energy forecast and coast monitor commit with the workflow token,
+  # which starts no push workflow; they start this one themselves
+  # (workflow_dispatch) after each commit.
 permissions: {}
 jobs:
   # The github-pages environment only accepts deployments from main, but
-  # schedule and workflow_run events run on the repository's default branch,
-  # which is not main. Those runs (and manual runs from any other branch)
+  # scheduled runs start on the repository's default branch, which is not
+  # main. Those runs (and manual runs from any other branch)
   # hand over to a run on main instead of failing before their first step.
   relay:
-    if: github.ref != 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    if: github.ref != 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -29,7 +27,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run africa-weather.yml --repo "$GITHUB_REPOSITORY" --ref main
   publish:
-    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
