@@ -341,13 +341,17 @@
   },
   "20261212_S1D_R060_ASC": {
    "t_mid_utc": "2026-12-12T19:11:42Z",
-   "fail_count": 3,
-   "last_error": "RetryError: GET https://planetarycomputer.microsoft.com/api/sas/v1/token/sentinel-1-grd HTTP 502 after 180s of retries",
-   "updated_utc": "2026-12-14T20:01:38Z",
-   "attempts": 3,
-   "next_retry_utc": "2026-12-15T04:01:38Z",
-   "status": "failed"
+   "updated_utc": "2026-12-15T15:41:06Z",
+   "attempts": 4,
+   "status": "published",
+   "counts": {
+    "slicks": 57,
+    "slicks_with_source": 10,
+    "vessels": 19,
+    "fixed": 1
+   },
+   "model_src": "open_meteo"
   }
  },
- "updated_utc": "2026-12-14T20:01:40Z"
+ "updated_utc": "2026-12-15T15:41:12Z"
 }

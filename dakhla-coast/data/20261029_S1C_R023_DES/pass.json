@@ -27,8 +27,8 @@
   "slicks_with_source": 1,
   "vessels": 31,
   "fixed": 5,
-  "slicks_recurring": 6,
-  "slicks_calm": 5
+  "slicks_recurring": 7,
+  "slicks_calm": 4
  },
  "vessels_detected": true,
  "model_src": "open_meteo",

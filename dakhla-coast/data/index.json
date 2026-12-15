@@ -1,6 +1,6 @@
 {
  "product": "Dakhla Coast Monitor",
- "generated_utc": "2026-12-09T06:06:04Z",
+ "generated_utc": "2026-12-15T15:41:12Z",
  "study": {
   "name": "Dakhla coast",
   "bbox": [
@@ -50,7 +50,7 @@
    "name": "shelf 25 km west of Dakhla"
   }
  },
- "default_pass": "20261207_S1D_R162_ASC",
+ "default_pass": "20261212_S1D_R060_ASC",
  "orbits": [
   {
    "code": "R023_DES",
@@ -79,8 +79,8 @@
    "repeat_days": 6,
    "resolution_m": 40.0,
    "note": "Evening wide-swath pass, 40 m. Covers the whole study box including the offshore shelf.",
-   "last_utc": "2026-12-06T19:11:29Z",
-   "n_passes": 13
+   "last_utc": "2026-12-12T19:11:42Z",
+   "n_passes": 14
   }
  ],
  "passes": [
@@ -109,11 +109,11 @@
     "north": 24.61551
    },
    "counts": {
-    "slicks": 13,
+    "slicks": 12,
     "slicks_with_source": 2,
     "vessels": 17,
     "fixed": 2,
-    "slicks_recurring": 5,
+    "slicks_recurring": 6,
     "slicks_calm": 12
    },
    "vessels_detected": true,
@@ -453,11 +453,11 @@
     "north": 24.60694
    },
    "counts": {
-    "slicks": 1,
-    "slicks_with_source": 1,
+    "slicks": 0,
+    "slicks_with_source": 0,
     "vessels": 36,
     "fixed": 3,
-    "slicks_recurring": 3,
+    "slicks_recurring": 4,
     "slicks_calm": 0
    },
    "vessels_detected": true,
@@ -654,8 +654,8 @@
     "slicks_with_source": 1,
     "vessels": 31,
     "fixed": 5,
-    "slicks_recurring": 6,
-    "slicks_calm": 5
+    "slicks_recurring": 7,
+    "slicks_calm": 4
    },
    "vessels_detected": true,
    "model_src": "open_meteo",
@@ -700,11 +700,11 @@
     "north": 24.61551
    },
    "counts": {
-    "slicks": 8,
-    "slicks_with_source": 4,
+    "slicks": 7,
+    "slicks_with_source": 3,
     "vessels": 16,
     "fixed": 2,
-    "slicks_recurring": 4,
+    "slicks_recurring": 5,
     "slicks_calm": 2
    },
    "vessels_detected": true,
@@ -1194,8 +1194,8 @@
    "counts": {
     "slicks": 0,
     "slicks_with_source": 0,
-    "vessels": 30,
-    "fixed": 2,
+    "vessels": 29,
+    "fixed": 3,
     "slicks_recurring": 1,
     "slicks_calm": 0
    },
@@ -1293,8 +1293,8 @@
    "counts": {
     "slicks": 0,
     "slicks_with_source": 0,
-    "vessels": 18,
-    "fixed": 1,
+    "vessels": 17,
+    "fixed": 2,
     "slicks_recurring": 3,
     "slicks_calm": 0
    },
@@ -1363,11 +1363,60 @@
    "transfer_mb": 107,
    "processed_utc": "2026-12-09T06:06:01Z",
    "process_sec": 63
+  },
+  {
+   "pass_id": "20261212_S1D_R060_ASC",
+   "rev": "20261215T154106",
+   "date_utc": "2026-12-12T19:11:42Z",
+   "t_start_utc": "2026-12-12T19:11:10",
+   "t_end_utc": "2026-12-12T19:12:15",
+   "platform": "S1D",
+   "relative_orbit": 60,
+   "orbit_direction": "ASCENDING",
+   "orbit_code": "R060_ASC",
+   "mode": "EW",
+   "resolution_m": 40.0,
+   "heading_deg": 347.7,
+   "incidence_deg": [
+    19.86,
+    47.02
+   ],
+   "sea_km2": 24368,
+   "bounds": {
+    "west": -17.03069,
+    "south": 22.78796,
+    "east": -15.25723,
+    "north": 24.61551
+   },
+   "counts": {
+    "slicks": 1,
+    "slicks_with_source": 0,
+    "vessels": 18,
+    "fixed": 2,
+    "slicks_recurring": 8,
+    "slicks_calm": 48
+   },
+   "vessels_detected": true,
+   "model_src": "open_meteo",
+   "wind_detail": "Open-Meteo forecast API (ecmwf_ifs025)",
+   "wind_available": true,
+   "wind": {
+    "model_ms": 4.6,
+    "model_mean6h_ms": 3.5,
+    "radar_ms": 3.2
+   },
+   "assessable_pct": 90.8,
+   "slices": [
+    "S1D_EW_GRDM_1SDV_20261212T191110_20261212T191215_005876_00B54E"
+   ],
+   "transfer_mb": 51,
+   "processed_utc": "2026-12-15T15:41:06Z",
+   "process_sec": 44
   }
  ],
  "fixed_objects": {
   "file": "static_targets.geojson",
-  "n": 13,
+  "n": 14,
   "rule": "static_targets_v1",
   "match_m": 80.0,
   "min_passes": 3,

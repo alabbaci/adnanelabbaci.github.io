@@ -23,11 +23,11 @@
   "north": 24.60694
  },
  "counts": {
-  "slicks": 1,
-  "slicks_with_source": 1,
+  "slicks": 0,
+  "slicks_with_source": 0,
   "vessels": 36,
   "fixed": 3,
-  "slicks_recurring": 3,
+  "slicks_recurring": 4,
   "slicks_calm": 0
  },
  "vessels_detected": true,
