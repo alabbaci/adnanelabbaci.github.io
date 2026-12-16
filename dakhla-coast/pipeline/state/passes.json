@@ -351,7 +351,20 @@
     "fixed": 1
    },
    "model_src": "open_meteo"
+  },
+  "20261216_S1C_R023_DES": {
+   "counts": {
+    "slicks": 4,
+    "slicks_with_source": 3,
+    "vessels": 25,
+    "fixed": 2
+   },
+   "model_src": "open_meteo",
+   "t_mid_utc": "2026-12-16T06:54:53Z",
+   "updated_utc": "2026-12-16T19:38:13Z",
+   "attempts": 1,
+   "status": "published"
   }
  },
- "updated_utc": "2026-12-15T15:41:12Z"
+ "updated_utc": "2026-12-16T19:38:18Z"
 }
