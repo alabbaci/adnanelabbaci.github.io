@@ -1,6 +1,6 @@
 {
  "product": "Dakhla Coast Monitor",
- "generated_utc": "2026-12-16T19:38:18Z",
+ "generated_utc": "2026-12-19T09:37:04Z",
  "study": {
   "name": "Dakhla coast",
   "bbox": [
@@ -50,7 +50,7 @@
    "name": "shelf 25 km west of Dakhla"
   }
  },
- "default_pass": "20261216_S1C_R023_DES",
+ "default_pass": "20261218_S1C_R060_ASC",
  "orbits": [
   {
    "code": "R023_DES",
@@ -79,8 +79,8 @@
    "repeat_days": 6,
    "resolution_m": 40.0,
    "note": "Evening wide-swath pass, 40 m. Covers the whole study box including the offshore shelf.",
-   "last_utc": "2026-12-12T19:11:42Z",
-   "n_passes": 14
+   "last_utc": "2026-12-18T19:11:29Z",
+   "n_passes": 15
   }
  ],
  "passes": [
@@ -1462,6 +1462,55 @@
    "transfer_mb": 191,
    "processed_utc": "2026-12-16T19:38:13Z",
    "process_sec": 77
+  },
+  {
+   "pass_id": "20261218_S1C_R060_ASC",
+   "rev": "20261219T093657",
+   "date_utc": "2026-12-18T19:11:29Z",
+   "t_start_utc": "2026-12-18T19:10:57",
+   "t_end_utc": "2026-12-18T19:12:01",
+   "platform": "S1C",
+   "relative_orbit": 60,
+   "orbit_direction": "ASCENDING",
+   "orbit_code": "R060_ASC",
+   "mode": "EW",
+   "resolution_m": 40.0,
+   "heading_deg": 347.7,
+   "incidence_deg": [
+    19.86,
+    47.02
+   ],
+   "sea_km2": 24368,
+   "bounds": {
+    "west": -17.03069,
+    "south": 22.78796,
+    "east": -15.25723,
+    "north": 24.61551
+   },
+   "counts": {
+    "slicks": 0,
+    "slicks_with_source": 0,
+    "vessels": 19,
+    "fixed": 0,
+    "slicks_recurring": 2,
+    "slicks_calm": 0
+   },
+   "vessels_detected": true,
+   "model_src": "open_meteo",
+   "wind_detail": "Open-Meteo forecast API (ecmwf_ifs025)",
+   "wind_available": true,
+   "wind": {
+    "model_ms": 9.3,
+    "model_mean6h_ms": 8.3,
+    "radar_ms": 7.8
+   },
+   "assessable_pct": 99.9,
+   "slices": [
+    "S1C_EW_GRDM_1SDV_20261218T191057_20261218T191201_010833_015B07"
+   ],
+   "transfer_mb": 53,
+   "processed_utc": "2026-12-19T09:36:57Z",
+   "process_sec": 38
   }
  ],
  "fixed_objects": {

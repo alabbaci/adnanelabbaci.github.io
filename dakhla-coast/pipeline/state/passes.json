@@ -364,7 +364,20 @@
    "updated_utc": "2026-12-16T19:38:13Z",
    "attempts": 1,
    "status": "published"
+  },
+  "20261218_S1C_R060_ASC": {
+   "counts": {
+    "slicks": 2,
+    "slicks_with_source": 0,
+    "vessels": 19,
+    "fixed": 0
+   },
+   "model_src": "open_meteo",
+   "t_mid_utc": "2026-12-18T19:11:29Z",
+   "updated_utc": "2026-12-19T09:36:57Z",
+   "attempts": 1,
+   "status": "published"
   }
  },
- "updated_utc": "2026-12-16T19:38:18Z"
+ "updated_utc": "2026-12-19T09:37:04Z"
 }
