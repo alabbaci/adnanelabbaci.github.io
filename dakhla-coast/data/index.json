@@ -1,6 +1,6 @@
 {
  "product": "Dakhla Coast Monitor",
- "generated_utc": "2026-12-25T11:01:54Z",
+ "generated_utc": "2026-12-28T22:56:54Z",
  "study": {
   "name": "Dakhla coast",
   "bbox": [
@@ -50,7 +50,7 @@
    "name": "shelf 25 km west of Dakhla"
   }
  },
- "default_pass": "20261224_S1D_R060_ASC",
+ "default_pass": "20261228_S1C_R023_DES",
  "orbits": [
   {
    "code": "R023_DES",
@@ -59,8 +59,8 @@
    "repeat_days": 12,
    "resolution_m": 20.0,
    "note": "Morning pass, 20 m. Covers the peninsula, the bay and the shelf out to about 16.4 W.",
-   "last_utc": "2026-12-16T06:54:53Z",
-   "n_passes": 7
+   "last_utc": "2026-12-28T06:54:53Z",
+   "n_passes": 8
   },
   {
    "code": "R162_ASC",
@@ -1440,8 +1440,8 @@
    "counts": {
     "slicks": 0,
     "slicks_with_source": 0,
-    "vessels": 23,
-    "fixed": 4,
+    "vessels": 24,
+    "fixed": 3,
     "slicks_recurring": 4,
     "slicks_calm": 0
    },
@@ -1609,6 +1609,56 @@
    "transfer_mb": 51,
    "processed_utc": "2026-12-25T11:01:48Z",
    "process_sec": 57
+  },
+  {
+   "pass_id": "20261228_S1C_R023_DES",
+   "rev": "20261228T225645",
+   "date_utc": "2026-12-28T06:54:53Z",
+   "t_start_utc": "2026-12-28T06:54:28",
+   "t_end_utc": "2026-12-28T06:55:18",
+   "platform": "S1C",
+   "relative_orbit": 23,
+   "orbit_direction": "DESCENDING",
+   "orbit_code": "R023_DES",
+   "mode": "IW",
+   "resolution_m": 20.0,
+   "heading_deg": 192.4,
+   "incidence_deg": [
+    30.76,
+    46.63
+   ],
+   "sea_km2": 9115,
+   "bounds": {
+    "west": -16.43658,
+    "south": 22.79714,
+    "east": -15.19488,
+    "north": 24.60694
+   },
+   "counts": {
+    "slicks": 0,
+    "slicks_with_source": 0,
+    "vessels": 71,
+    "fixed": 2,
+    "slicks_recurring": 0,
+    "slicks_calm": 0
+   },
+   "vessels_detected": true,
+   "model_src": "open_meteo",
+   "wind_detail": "Open-Meteo forecast API (ecmwf_ifs025)",
+   "wind_available": true,
+   "wind": {
+    "model_ms": 7.5,
+    "model_mean6h_ms": 7.5,
+    "radar_ms": 8.4
+   },
+   "assessable_pct": 99.6,
+   "slices": [
+    "S1C_IW_GRDH_1SDV_20261228T065428_20261228T065453_010971_015FAC",
+    "S1C_IW_GRDH_1SDV_20261228T065453_20261228T065518_010971_015FAC"
+   ],
+   "transfer_mb": 197,
+   "processed_utc": "2026-12-28T22:56:45Z",
+   "process_sec": 82
   }
  ],
  "fixed_objects": {

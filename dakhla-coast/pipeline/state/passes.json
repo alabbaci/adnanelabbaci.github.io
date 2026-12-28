@@ -403,7 +403,20 @@
    "updated_utc": "2026-12-25T11:01:48Z",
    "attempts": 1,
    "status": "published"
+  },
+  "20261228_S1C_R023_DES": {
+   "counts": {
+    "slicks": 0,
+    "slicks_with_source": 0,
+    "vessels": 71,
+    "fixed": 2
+   },
+   "model_src": "open_meteo",
+   "t_mid_utc": "2026-12-28T06:54:53Z",
+   "updated_utc": "2026-12-28T22:56:45Z",
+   "attempts": 1,
+   "status": "published"
   }
  },
- "updated_utc": "2026-12-25T11:01:54Z"
+ "updated_utc": "2026-12-28T22:56:54Z"
 }
