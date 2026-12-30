@@ -1,0 +1,261 @@
+{
+  "registry_metadata": {
+    "registry_id": "urban_observatory_formula_registry",
+    "version": "0.1.0",
+    "formula_language": "safe_json_dsl",
+    "allowed_operations": ["value", "add", "subtract", "multiply", "divide", "round", "completeness_pct"],
+    "notes": "Expressions are JSON data structures only. The runner never evaluates arbitrary Python source."
+  },
+  "formulas": [
+    {
+      "formula_id": "formula_direct_total_population",
+      "version": "1.0.0",
+      "description": "Return total urban population.",
+      "variables": ["VAR_POP_TOTAL"],
+      "expression": {
+        "op": "value",
+        "args": ["VAR_POP_TOTAL"]
+      },
+      "output_unit": "people",
+      "validation_rules": ["VAR_POP_TOTAL must be present", "Value must be non-negative"],
+      "methodology_reference": "SRC_LOCAL_OBSERVATORY",
+      "assumptions": ["The reporting boundary is already agreed before the value is supplied."],
+      "notes": "Direct reported indicator."
+    },
+    {
+      "formula_id": "formula_population_density",
+      "version": "1.0.0",
+      "description": "Population divided by urban area.",
+      "variables": ["VAR_POP_TOTAL", "VAR_URBAN_AREA_SQKM"],
+      "expression": {
+        "op": "round",
+        "args": [
+          {
+            "op": "divide",
+            "args": ["VAR_POP_TOTAL", "VAR_URBAN_AREA_SQKM"]
+          },
+          2
+        ]
+      },
+      "output_unit": "people_per_sqkm",
+      "validation_rules": ["VAR_URBAN_AREA_SQKM must be greater than zero"],
+      "methodology_reference": "SRC_UMF",
+      "assumptions": ["The same urban boundary is used for population and area."],
+      "notes": "Uses the agreed reporting boundary."
+    },
+    {
+      "formula_id": "formula_public_transport_access_rate",
+      "version": "1.0.0",
+      "description": "Share of population with convenient public transport access.",
+      "variables": ["VAR_POP_PT_ACCESS", "VAR_POP_TOTAL"],
+      "expression": {
+        "op": "round",
+        "args": [
+          {
+            "op": "multiply",
+            "args": [
+              {
+                "op": "divide",
+                "args": ["VAR_POP_PT_ACCESS", "VAR_POP_TOTAL"]
+              },
+              100
+            ]
+          },
+          1
+        ]
+      },
+      "output_unit": "percent",
+      "validation_rules": ["VAR_POP_TOTAL must be greater than zero", "Access population should not exceed total population"],
+      "methodology_reference": "SRC_UNSD_SDG_METADATA",
+      "assumptions": ["The public transport access population is precomputed outside this no-database demo."],
+      "notes": "Input access population is estimated in the demo."
+    },
+    {
+      "formula_id": "formula_green_space_per_capita",
+      "version": "1.0.0",
+      "description": "Square meters of public green/open space per person.",
+      "variables": ["VAR_GREEN_SPACE_SQM", "VAR_POP_TOTAL"],
+      "expression": {
+        "op": "round",
+        "args": [
+          {
+            "op": "divide",
+            "args": ["VAR_GREEN_SPACE_SQM", "VAR_POP_TOTAL"]
+          },
+          2
+        ]
+      },
+      "output_unit": "sqm_per_person",
+      "validation_rules": ["VAR_POP_TOTAL must be greater than zero"],
+      "methodology_reference": "SRC_UNSD_SDG_METADATA",
+      "assumptions": ["Only public green/open space area is counted.", "Accessibility and spatial distribution are not modeled in this demo."],
+      "notes": "Can later use spatially measured park polygons."
+    },
+    {
+      "formula_id": "formula_basic_services_rate",
+      "version": "1.0.0",
+      "description": "Share of households with bundled basic services.",
+      "variables": ["VAR_HOUSEHOLDS_BASIC_SERVICES", "VAR_HOUSEHOLDS_TOTAL"],
+      "expression": {
+        "op": "round",
+        "args": [
+          {
+            "op": "multiply",
+            "args": [
+              {
+                "op": "divide",
+                "args": ["VAR_HOUSEHOLDS_BASIC_SERVICES", "VAR_HOUSEHOLDS_TOTAL"]
+              },
+              100
+            ]
+          },
+          1
+        ]
+      },
+      "output_unit": "percent",
+      "validation_rules": ["VAR_HOUSEHOLDS_TOTAL must be greater than zero"],
+      "methodology_reference": "SRC_UNSD_SDG_METADATA",
+      "assumptions": ["Basic services are represented as one bundled demo variable."],
+      "notes": "Pending input quality is preserved in result metadata."
+    },
+    {
+      "formula_id": "formula_waste_collection_coverage",
+      "version": "1.0.0",
+      "description": "Share of households served by solid waste collection.",
+      "variables": ["VAR_WASTE_COLLECTED_HH", "VAR_HOUSEHOLDS_TOTAL"],
+      "expression": {
+        "op": "round",
+        "args": [
+          {
+            "op": "multiply",
+            "args": [
+              {
+                "op": "divide",
+                "args": ["VAR_WASTE_COLLECTED_HH", "VAR_HOUSEHOLDS_TOTAL"]
+              },
+              100
+            ]
+          },
+          1
+        ]
+      },
+      "output_unit": "percent",
+      "validation_rules": ["VAR_HOUSEHOLDS_TOTAL must be greater than zero"],
+      "methodology_reference": "SRC_ISO_37120",
+      "assumptions": ["Household service coverage is used as the first demo denominator."],
+      "notes": "Starter municipal service indicator."
+    },
+    {
+      "formula_id": "formula_water_access_rate",
+      "version": "1.0.0",
+      "description": "Share of households connected to safe water service.",
+      "variables": ["VAR_WATER_CONNECTED_HH", "VAR_HOUSEHOLDS_TOTAL"],
+      "expression": {
+        "op": "round",
+        "args": [
+          {
+            "op": "multiply",
+            "args": [
+              {
+                "op": "divide",
+                "args": ["VAR_WATER_CONNECTED_HH", "VAR_HOUSEHOLDS_TOTAL"]
+              },
+              100
+            ]
+          },
+          1
+        ]
+      },
+      "output_unit": "percent",
+      "validation_rules": ["VAR_HOUSEHOLDS_TOTAL must be greater than zero"],
+      "methodology_reference": "SRC_ISO_37120",
+      "assumptions": ["Connection to safe water service is used as a proxy for access."],
+      "notes": "Starter water service indicator."
+    },
+    {
+      "formula_id": "formula_traffic_fatalities_rate",
+      "version": "1.0.0",
+      "description": "Road traffic fatalities per 100,000 people.",
+      "variables": ["VAR_TRAFFIC_FATALITIES", "VAR_POP_TOTAL"],
+      "expression": {
+        "op": "round",
+        "args": [
+          {
+            "op": "multiply",
+            "args": [
+              {
+                "op": "divide",
+                "args": ["VAR_TRAFFIC_FATALITIES", "VAR_POP_TOTAL"]
+              },
+              100000
+            ]
+          },
+          2
+        ]
+      },
+      "output_unit": "per_100k_people",
+      "validation_rules": ["VAR_POP_TOTAL must be greater than zero"],
+      "methodology_reference": "SRC_UNSD_SDG_METADATA",
+      "assumptions": ["Fatalities are assigned to the city reporting period before calculation."],
+      "notes": "Pending fatality quality is preserved in result metadata."
+    },
+    {
+      "formula_id": "formula_direct_pm25",
+      "version": "1.0.0",
+      "description": "Return annual PM2.5 average.",
+      "variables": ["VAR_PM25_ANNUAL"],
+      "expression": {
+        "op": "value",
+        "args": ["VAR_PM25_ANNUAL"]
+      },
+      "output_unit": "ug_m3",
+      "validation_rules": ["VAR_PM25_ANNUAL must be present"],
+      "methodology_reference": "SRC_UNSD_SDG_METADATA",
+      "assumptions": ["The annual PM2.5 mean is worked out before the value is supplied; the Sources page says how."],
+      "notes": "Missing in demo values to show the missing-data path."
+    },
+    {
+      "formula_id": "formula_indicator_update_completeness",
+      "version": "1.0.0",
+      "description": "Share of starter variables that have usable values for the reporting period.",
+      "variables": [
+        "VAR_POP_TOTAL",
+        "VAR_URBAN_AREA_SQKM",
+        "VAR_POP_PT_ACCESS",
+        "VAR_GREEN_SPACE_SQM",
+        "VAR_HOUSEHOLDS_TOTAL",
+        "VAR_HOUSEHOLDS_BASIC_SERVICES",
+        "VAR_WASTE_COLLECTED_HH",
+        "VAR_WATER_CONNECTED_HH",
+        "VAR_TRAFFIC_FATALITIES",
+        "VAR_PM25_ANNUAL"
+      ],
+      "expression": {
+        "op": "round",
+        "args": [
+          {
+            "op": "completeness_pct",
+            "args": [
+              "VAR_POP_TOTAL",
+              "VAR_URBAN_AREA_SQKM",
+              "VAR_POP_PT_ACCESS",
+              "VAR_GREEN_SPACE_SQM",
+              "VAR_HOUSEHOLDS_TOTAL",
+              "VAR_HOUSEHOLDS_BASIC_SERVICES",
+              "VAR_WASTE_COLLECTED_HH",
+              "VAR_WATER_CONNECTED_HH",
+              "VAR_TRAFFIC_FATALITIES",
+              "VAR_PM25_ANNUAL"
+            ]
+          },
+          1
+        ]
+      },
+      "output_unit": "percent",
+      "validation_rules": ["Missing variables are counted as incomplete, not as zero"],
+      "methodology_reference": "SRC_LOCAL_OBSERVATORY",
+      "assumptions": ["A variable is counted as complete only when it has a non-missing value for the current period."],
+      "notes": "The only starter formula allowed to inspect missing variables without failing."
+    }
+  ]
+}

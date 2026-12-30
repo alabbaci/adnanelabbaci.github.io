@@ -1,0 +1,366 @@
+/* SPDX-FileCopyrightText: 2026 Mohamed Abdelrahman Ebrahim
+   SPDX-License-Identifier: MIT */
+
+/* ============================================================
+   Urban Observatory — design tokens & base
+   Two registers, one system (see css/DESIGN.md):
+     stage — deep ink, glass over imagery, display numerals (theme-invariant --stage-*)
+     desk  — solid surfaces on hairlines, quiet colour that means state
+   Themes: light "survey paper" (default) and dark "observatory night"
+   (<html data-theme="dark">). Arabic RTL first, English LTR.
+   ============================================================ */
+
+:root {
+  /* ---------- stage register (theme-invariant: same in light and dark) ---------- */
+  --stage-bg: #0b0e19;
+  --stage-bg-2: #12162a;
+  --stage-ink: #eef0fa;
+  --stage-ink-dim: #c9d0e4;
+  --stage-ink-faint: #8d97b8;
+  --stage-accent: #c4ccff;
+  --stage-accent-ink: #12162a;
+  --stage-line: rgba(255, 255, 255, 0.12);
+  --stage-line-strong: rgba(255, 255, 255, 0.2);
+  --stage-glass: linear-gradient(150deg, rgba(26, 31, 52, 0.55), rgba(14, 17, 31, 0.38));
+  --stage-glass-filter: blur(22px) saturate(1.5) brightness(0.9);
+  --stage-shadow: 0 28px 70px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(0, 0, 0, 0.2);
+  --stage-rim: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --stage-text-shadow: 0 2px 16px rgba(0, 0, 0, 0.6);
+  --stage-num-glow: 0 6px 40px rgba(0, 0, 0, 0.6), 0 0 90px rgba(154, 168, 255, 0.35);
+  --scrim-up: linear-gradient(to top, rgba(4, 6, 14, 0.78), rgba(4, 6, 14, 0.25) 50%, transparent);
+
+  /* ---------- desk surfaces (light "survey paper") ---------- */
+  --bg: #f2f3f8;
+  --bg-soft: #ebeef5;
+  --surface: #ffffff;
+  --surface-2: #f7f8fb;            /* wells, table heads, group rows */
+  --surface-3: #eef0f7;            /* raised / hover tint */
+  --surface-solid: #ffffff;
+  --float: var(--surface);         /* menus, popovers, modal (dark: --surface-3) */
+  --chrome: #ffffff;               /* sidebar / top bar / bottom bar — quieter than content */
+  --chrome-line: var(--line);
+  --line: #e2e6ef;
+  --line-strong: #d0d6e4;
+
+  /* text — every step passes AA on --surface and --bg */
+  --ink-hi: #0f1530;
+  --ink: #39425f;
+  --ink-dim: #59617f;              /* 6.1:1 on white */
+  --ink-faint: #636b88;            /* 4.75:1 on --bg, 5.3:1 on white */
+
+  /* primary accent — deep civic indigo */
+  --accent: #3346c0;
+  --accent-strong: #26379e;
+  --accent-soft: #edf0fb;
+  --accent-ink: #ffffff;
+
+  /* navy inverse panels (toast, brand mark) */
+  --navy: #1b2a55;
+  --navy-2: #233567;
+
+  /* status palette — base values for dots, bars, fills */
+  --gold: #b9821d;          /* pending / mid */
+  --gold-soft: #faf3e3;
+  --teal: #0d9488;          /* ready / positive secondary */
+  --teal-soft: #e6f5f3;
+  --sage: #2f9e44;          /* validated / computed */
+  --sage-soft: #e9f6ec;
+  --coral: #d6453d;         /* missing / alert */
+  --coral-soft: #fbeceb;
+  --peri: #7c86a3;          /* indexed / neutral */
+  --peri-soft: #f0f2f7;
+  --lilac: #6741d9;         /* estimated / derived */
+  --lilac-soft: #f1edfc;
+  --sky: #1971c2;           /* SDG / links */
+  --sky-soft: #e7f1fa;
+
+  /* status *text* — use these when the status colour is the text itself (AA on white) */
+  --sage-ink: #23803a;
+  --gold-ink: #946512;
+  --coral-ink: #b8362f;
+  --lilac-ink: #5a35c9;
+  --sky-ink: #155fa6;
+  --teal-ink: #0b7a70;
+  --peri-ink: #5f6886;
+
+  /* status mapping */
+  --st-operational: var(--accent);
+  --st-ready: var(--teal);
+  --st-indexed: var(--peri);
+  --st-validated: var(--sage);
+  --st-estimated: var(--lilac);
+  --st-pending: var(--gold);
+  --st-missing: var(--coral);
+
+  /* ---------- data-viz ---------- */
+  --viz-1: #3346c0; --viz-2: #0d9488; --viz-3: #b9821d;
+  --viz-4: #c2410c; --viz-5: #7c3aed; --viz-6: #0f766e;
+  /* sequential = the map / presentation ramp ("intensity" looks the same everywhere) */
+  --viz-seq-1: #2b1449; --viz-seq-2: #8a2f5e; --viz-seq-3: #d0603f; --viz-seq-4: #f0a865; --viz-seq-5: #f9e6c4;
+  --viz-grid: rgba(15, 21, 48, 0.07);
+  --viz-axis: var(--ink-faint);
+  --viz-track: var(--bg-soft);
+  --good: var(--sage);       /* deltas are direction-aware: goodness = sign(delta) × direction */
+  --bad: var(--coral);
+  --neutral: var(--ink-dim);
+
+  /* ---------- geometry ---------- */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px;
+  --section-gap: 48px;
+  /* radius follows hierarchy: stage > glass card > panel > card > control */
+  --radius-stage: 28px;
+  --radius-xl: 22px;
+  --radius-lg: 18px;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --radius-pill: 999px;
+  /* control heights */
+  --h-sm: 32px; --h-md: 40px; --h-lg: 48px;
+  --gap: 18px;
+  --content-w: 1280px;
+  --nav-w: 250px;
+
+  /* ---------- type — Cairo (Arabic) + Inter (Latin & all numerals) ---------- */
+  --f-display-en: 'Inter', system-ui, sans-serif;
+  --f-body-en: 'Inter', system-ui, sans-serif;
+  --f-display-ar: 'Cairo', 'Inter', system-ui, sans-serif;
+  --f-body-ar: 'Cairo', 'Inter', system-ui, sans-serif;
+  --f-mono: 'Inter', 'Cairo', system-ui, sans-serif; /* numerals (Arabic words that land in a numeric cell still get Cairo) */
+  --f-num: var(--f-mono);
+  /* scale (Arabic values here; English overrides below) */
+  --fs-display: clamp(40px, 4.6vw, 64px);  --lh-display: 1.35;
+  --fs-h1: clamp(30px, 3vw, 40px);         --lh-h1: 1.45;
+  --fs-h2: 22px;                           --lh-h2: 1.5;
+  --fs-h3: 17px;                           --lh-h3: 1.6;
+  --fs-body: 15.5px;                       --lh-body: 1.85;
+  --fs-small: 13.5px;
+  --fs-micro: 12.5px;                      /* Arabic minimum */
+  --fs-eyebrow: 13px;
+  --fs-num-hero: clamp(48px, 5vw, 76px);
+  --fs-num-xl: clamp(32px, 3.2vw, 44px);
+  --fs-num-l: 26px;
+  --fs-num-m: 18px;
+
+  /* ---------- motion ---------- */
+  --ease-out: cubic-bezier(.18, .82, .22, 1);   /* the presentation's curve */
+  --ease-std: cubic-bezier(.4, 0, .2, 1);
+  --t-fast: 140ms;
+  --t-med: 260ms;
+  --t-slow: 600ms;
+  /* legacy aliases (shorthand duration + curve) — keep until every screen migrates */
+  --fast: var(--t-fast) var(--ease-std);
+  --slow: 520ms var(--ease-out);
+
+  /* ---------- helper tokens ---------- */
+  --track: #e9ecf5;                       /* empty chart track */
+  --grid-line: rgba(27, 42, 85, 0.035);   /* blueprint grid */
+  --scroll-thumb: #cdd3e3;
+  --scroll-thumb-hover: #b3bbd2;
+  --veil: rgba(20, 28, 52, 0.45);
+  --glass: rgba(255, 255, 255, 0.92);
+  --hover-line: #c2c9dd;
+  --invert-bg: var(--navy);              /* "on" state of toggles & pills */
+  --invert-ink: #ffffff;
+  --on-fill: #ffffff;                     /* text on a saturated status fill */
+  --accent-glow: rgba(53, 82, 196, 0.28);
+  --focus-ring: rgba(53, 82, 196, 0.13);
+  --soft-panel-a: #f7f9ff;
+  --soft-panel-b: #eef2fc;
+  --soft-panel-line: #dee6f8;
+  --chip-bg: #ffffff;
+  --chip-line: #d4ddf6;
+
+  /* control glyphs. --chevron is a theme-tinted image for bare <select> (no pseudo-elements);
+     the *-mask shapes are painted with currentColor via mask-image (see components.css) */
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2359617f' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --chevron-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='black' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --search-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M21 21l-4.3-4.3'/%3E%3C/svg%3E");
+  --check-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+
+  color-scheme: light;
+
+  /* ---------- elevation: cards sit on hairlines; shadows are for things that float ---------- */
+  --card-rim: 0 1px 2px rgba(15, 21, 48, 0.04);
+  --shadow-card: var(--card-rim);
+  --shadow-raise: 0 6px 16px rgba(15, 21, 48, 0.08);
+  --shadow-pop: 0 10px 24px rgba(22, 29, 54, 0.08), 0 28px 64px rgba(22, 29, 54, 0.12);
+}
+
+/* English type scale: tighter leading, slightly smaller micro sizes */
+html[lang="en"] {
+  --lh-display: 1.1; --lh-h1: 1.2; --lh-h2: 1.3; --lh-h3: 1.35;
+  --fs-body: 15px; --lh-body: 1.6;
+  --fs-small: 13px;
+  --fs-micro: 11.5px;
+  --fs-eyebrow: 11.5px;
+}
+
+/* ---------------- dark theme — "observatory night" ----------------
+   Near the presentation's stage: deep ink, the chrome darker than the content,
+   surfaces separated by small steps + hairlines, lavender accent. */
+:root[data-theme="dark"] {
+  --bg: #0e1122;
+  --bg-soft: #121629;
+  --surface: #151a2e;
+  --surface-2: #1b2139;
+  --surface-3: #222947;
+  --surface-solid: #151a2e;
+  --float: var(--surface-3);
+  --chrome: #0a0d1b;
+  --chrome-line: #1c2240;
+  --line: #252c47;
+  --line-strong: #323a5c;
+
+  --ink-hi: #eef0fa;       /* 15.2:1 on surface */
+  --ink: #c6cbe0;          /* 10.7:1 */
+  --ink-dim: #959cb9;      /* 6.3:1 */
+  --ink-faint: #8088a8;    /* 4.9:1 on surface, 4.5:1 on surface-2 */
+
+  --accent: #aab6ff;
+  --accent-strong: #c4ccff;
+  --accent-soft: rgba(170, 182, 255, 0.12);
+  --accent-ink: #0d1020;
+
+  --navy: #1d2442;
+  --navy-2: #283160;
+
+  --gold: #e8b357;
+  --teal: #4cc8b8;
+  --sage: #6fcf86;
+  --coral: #f58479;
+  --peri: #a3abc8;
+  --lilac: #b29cff;
+  --sky: #6fb3f2;
+  --gold-soft: color-mix(in srgb, var(--gold) 13%, var(--surface));
+  --teal-soft: color-mix(in srgb, var(--teal) 13%, var(--surface));
+  --sage-soft: color-mix(in srgb, var(--sage) 13%, var(--surface));
+  --coral-soft: color-mix(in srgb, var(--coral) 13%, var(--surface));
+  --peri-soft: color-mix(in srgb, var(--peri) 11%, var(--surface));
+  --lilac-soft: color-mix(in srgb, var(--lilac) 13%, var(--surface));
+  --sky-soft: color-mix(in srgb, var(--sky) 13%, var(--surface));
+
+  /* in dark the base colours already read as text */
+  --sage-ink: var(--sage); --gold-ink: var(--gold); --coral-ink: var(--coral);
+  --lilac-ink: var(--lilac); --sky-ink: var(--sky); --teal-ink: var(--teal); --peri-ink: var(--peri);
+
+  --viz-1: #aab6ff; --viz-2: #4cc8b8; --viz-3: #e8b357;
+  --viz-4: #f39a6b; --viz-5: #b29cff; --viz-6: #7fd6c2;
+  --viz-grid: rgba(196, 204, 255, 0.07);
+  --viz-track: var(--surface-2);
+
+  --track: #232a45;
+  --grid-line: rgba(180, 190, 255, 0.03);
+  --scroll-thumb: #2a3150;
+  --scroll-thumb-hover: #3a4268;
+  --veil: rgba(5, 7, 15, 0.66);
+  --glass: rgba(21, 26, 46, 0.9);
+  --hover-line: #434c76;
+  --invert-bg: #e9ebf6;
+  --invert-ink: #0e1122;
+  --on-fill: #0d1020;
+  --accent-glow: rgba(170, 182, 255, 0.2);
+  --focus-ring: rgba(170, 182, 255, 0.28);
+  --soft-panel-a: #1b2139;
+  --soft-panel-b: #151a2e;
+  --soft-panel-line: #2a3252;
+  --chip-bg: #1b2139;
+  --chip-line: #323a5c;
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23959cb9' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  color-scheme: dark;
+
+  --card-rim: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  --shadow-card: var(--card-rim);
+  --shadow-raise: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-pop: 0 12px 28px rgba(2, 3, 10, 0.45), 0 30px 70px rgba(2, 3, 10, 0.45);
+}
+
+@media (max-width: 760px) {
+  :root { --section-gap: 32px; }
+}
+
+
+/* ============================================================
+   Base
+   ============================================================ */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+html[lang="ar"] body { font-family: var(--f-body-ar); }
+html[lang="en"] body { font-family: var(--f-body-en); }
+
+h1, h2, h3, h4 { margin: 0; color: var(--ink-hi); line-height: 1.3; font-weight: 700; }
+html[lang="ar"] :is(h1, h2, h3, h4) { font-family: var(--f-display-ar); line-height: 1.5; }
+html[lang="en"] :is(h1, h2, h3, h4) { font-family: var(--f-display-en); }
+
+p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; background: none; border: none; padding: 0; }
+input, select, textarea { font: inherit; }
+::selection { background: var(--focus-ring); }
+
+/* faint blueprint grid texture at the very top */
+.app-shell::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: radial-gradient(ellipse 85% 45% at 50% 0%, black 0%, transparent 75%);
+  z-index: 0;
+}
+
+/* numerals use Inter everywhere; keep figures aligned in tables & KPIs */
+body { font-variant-numeric: tabular-nums; }
+.num { font-family: var(--f-num); font-variant-numeric: tabular-nums; }
+
+/* scrollbars */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 8px; border: 2px solid var(--bg); }
+::-webkit-scrollbar-thumb:hover { background: var(--scroll-thumb-hover); }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* boot splash — the presentation's curtain: stage ink + lavender ring */
+.boot-splash {
+  position: fixed; inset: 0; display: grid; place-content: center; gap: 18px;
+  justify-items: center; z-index: 99; background: var(--stage-bg);
+}
+.boot-mark {
+  width: 52px; height: 52px; border-radius: 50%;
+  border: 3px solid rgba(196, 204, 255, 0.18);
+  border-top-color: var(--stage-accent);
+  animation: spin 0.9s linear infinite;
+}
+.boot-text { color: var(--stage-ink-dim); font-size: 13px; }
+html[lang="en"] .boot-ar { display: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.anim-rise { animation: rise var(--slow) both; }

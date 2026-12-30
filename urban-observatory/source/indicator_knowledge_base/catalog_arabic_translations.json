@@ -1,0 +1,1960 @@
+{
+ "generated_at": "2026-06-10T10:44:09Z",
+ "translations": [
+  {
+   "indicator_id": "ind_obs_pop_001",
+   "definition_ar": "إجمالي عدد السكان الذين يعيشون داخل حدود الإبلاغ الحضرية المتفق عليها خلال الفترة المختارة.",
+   "formula_description_ar": "إرجاع إجمالي عدد السكان الحضريين كما هو.",
+   "disaggregation_ar": [],
+   "assumptions_ar": [
+    "حدود الإبلاغ متفق عليها مسبقًا قبل تقديم القيمة."
+   ]
+  },
+  {
+   "indicator_id": "ind_obs_pop_002",
+   "definition_ar": "عدد سكان الحضر لكل كيلومتر مربع من حدود الإبلاغ الحضرية المتفق عليها.",
+   "formula_description_ar": "عدد السكان مقسومًا على مساحة المنطقة الحضرية.",
+   "disaggregation_ar": [],
+   "assumptions_ar": [
+    "تُستخدم الحدود الحضرية نفسها لكل من السكان والمساحة."
+   ]
+  },
+  {
+   "indicator_id": "ind_obs_trn_001",
+   "definition_ar": "النسبة المئوية لسكان الحضر الذين يتوفر لهم وصول ميسّر إلى وسائل النقل العام استنادًا إلى عدد سكان وصول محسوب مسبقًا.",
+   "formula_description_ar": "حصة السكان الذين يتوفر لهم وصول ميسّر إلى النقل العام.",
+   "disaggregation_ar": [],
+   "assumptions_ar": [
+    "عدد السكان الذين يمكنهم الوصول إلى النقل العام محسوب مسبقًا خارج هذا العرض التجريبي غير المعتمد على قاعدة بيانات."
+   ]
+  },
+  {
+   "indicator_id": "ind_obs_grn_001",
+   "definition_ar": "عدد الأمتار المربعة من المساحات الخضراء والمفتوحة العامة المتاحة لكل ساكن من سكان الحضر.",
+   "formula_description_ar": "الأمتار المربعة من المساحات الخضراء/المفتوحة العامة لكل شخص.",
+   "disaggregation_ar": [],
+   "assumptions_ar": [
+    "تُحتسب مساحة المساحات الخضراء/المفتوحة العامة فقط.",
+    "لا تجري نمذجة إمكانية الوصول والتوزيع المكاني في هذا العرض التجريبي."
+   ]
+  },
+  {
+   "indicator_id": "ind_obs_hsg_001",
+   "definition_ar": "النسبة المئوية للأسر المعيشية المبلَّغ عن حصولها على حزمة الخدمات الأساسية الدنيا المستخدمة في العرض التجريبي.",
+   "formula_description_ar": "حصة الأسر المعيشية التي لديها حزمة الخدمات الأساسية.",
+   "disaggregation_ar": [],
+   "assumptions_ar": [
+    "تُمثَّل الخدمات الأساسية بمتغير تجريبي واحد مجمَّع في حزمة."
+   ]
+  },
+  {
+   "indicator_id": "ind_obs_wst_001",
+   "definition_ar": "النسبة المئوية للأسر المعيشية المشمولة بخدمة جمع منتظم للنفايات الصلبة.",
+   "formula_description_ar": "حصة الأسر المعيشية المشمولة بخدمة جمع النفايات الصلبة.",
+   "disaggregation_ar": [],
+   "assumptions_ar": [
+    "تُستخدم تغطية الخدمة على مستوى الأسر المعيشية بوصفها المقام الأول في العرض التجريبي."
+   ]
+  },
+  {
+   "indicator_id": "ind_obs_wat_001",
+   "definition_ar": "النسبة المئوية للأسر المعيشية الموصولة بخدمة مياه آمنة داخل حدود الإبلاغ.",
+   "formula_description_ar": "حصة الأسر المعيشية الموصولة بخدمة مياه آمنة.",
+   "disaggregation_ar": [],
+   "assumptions_ar": [
+    "يُستخدم التوصيل بخدمة المياه الآمنة مؤشرًا بديلًا عن إمكانية الحصول عليها."
+   ]
+  },
+  {
+   "indicator_id": "ind_obs_mob_001",
+   "definition_ar": "عدد الوفيات السنوية الناجمة عن حوادث المرور لكل 000 100 من سكان الحضر.",
+   "formula_description_ar": "وفيات حوادث المرور لكل 000 100 شخص.",
+   "disaggregation_ar": [],
+   "assumptions_ar": [
+    "تُنسب الوفيات إلى فترة الإبلاغ الخاصة بالمدينة قبل إجراء الحساب."
+   ]
+  },
+  {
+   "indicator_id": "ind_obs_air_001",
+   "definition_ar": "المتوسط السنوي لتركيز الجسيمات الدقيقة PM2.5 خلال فترة الإبلاغ الخاصة بالمدينة.",
+   "formula_description_ar": "إرجاع المتوسط السنوي لتركيز PM2.5 كما هو.",
+   "disaggregation_ar": [],
+   "assumptions_ar": [
+    "يُحسب المتوسط السنوي لتركيز PM2.5 قبل إدخال القيمة، وتوضح صفحة المصادر طريقة حسابه."
+   ]
+  },
+  {
+   "indicator_id": "ind_obs_gov_001",
+   "definition_ar": "النسبة المئوية للمتغيرات الأولية التي تتوفر لها قيم قابلة للاستخدام لفترة الإبلاغ الحالية.",
+   "formula_description_ar": "حصة المتغيرات الأولية التي لها قيم قابلة للاستخدام لفترة الإبلاغ.",
+   "disaggregation_ar": [],
+   "assumptions_ar": [
+    "يُعد المتغير مكتملًا فقط عندما تكون له قيمة غير مفقودة للفترة الحالية."
+   ]
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_1_1_1",
+   "definition_ar": "",
+   "formula_description_ar": "عدد السكان الذين يعيشون دون خط الفقر الدولي مقسومًا على إجمالي السكان، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_1_2_1",
+   "definition_ar": "",
+   "formula_description_ar": "عدد السكان الذين يعيشون دون خط الفقر الوطني مقسومًا على إجمالي السكان، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_1_2_2",
+   "definition_ar": "",
+   "formula_description_ar": "عدد السكان الذين يعانون الفقر المتعدد الأبعاد وفقًا للتعاريف الوطنية مقسومًا على إجمالي السكان، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_1_3_1",
+   "definition_ar": "",
+   "formula_description_ar": "عدد السكان المشمولين باستحقاق واحد على الأقل من استحقاقات الحماية الاجتماعية مقسومًا على إجمالي السكان، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_01_04_01",
+   "definition_ar": "حصة السكان الذين يعيشون في أسر معيشية يمكنها الحصول على الخدمات الأساسية.",
+   "formula_description_ar": "عدد السكان الذين يحصلون على الخدمات الأساسية مقسومًا على إجمالي السكان، مضروبًا في 100.",
+   "disaggregation_ar": [
+    "نوع الخدمة",
+    "جنس رب الأسرة المعيشية حيثما توافر",
+    "الدخل حيثما توافر"
+   ],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_1_4_2",
+   "definition_ar": "",
+   "formula_description_ar": "عدد السكان البالغين الذين لديهم حقوق مضمونة لحيازة الأرض (موثقة بمستندات معترف بها قانونًا أو يعتبرونها مضمونة) مقسومًا على إجمالي السكان البالغين، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_1_5_1",
+   "definition_ar": "",
+   "formula_description_ar": "عدد الأشخاص المتوفين والمفقودين ومن تضرروا مباشرة بسبب الكوارث مقسومًا على إجمالي السكان، مضروبًا في 000 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_1_5_2",
+   "definition_ar": "",
+   "formula_description_ar": "الخسائر الاقتصادية المباشرة التي تعزى إلى الكوارث مقسومة على الناتج المحلي الإجمالي، مضروبة في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_1_5_3",
+   "definition_ar": "",
+   "formula_description_ar": "عدد الحكومات المحلية التي تعتمد وتنفذ استراتيجيات محلية للحد من مخاطر الكوارث متسقة مع الاستراتيجيات الوطنية، مقسومًا على إجمالي عدد الحكومات المحلية، مضروبًا في 100 (سلسلة مرصد إطار سنداي SG_DSR_SILS).",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_1_5_4",
+   "definition_ar": "",
+   "formula_description_ar": "عدد الحكومات المحلية التي تعتمد وتنفذ استراتيجيات محلية للحد من مخاطر الكوارث مقسومًا على إجمالي عدد الحكومات المحلية، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_1_A_1",
+   "definition_ar": "",
+   "formula_description_ar": "مجموع منح المساعدة الإنمائية الرسمية التي تركز على الحد من الفقر مقسومًا على إجمالي الدخل القومي، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_1_A_2",
+   "definition_ar": "",
+   "formula_description_ar": "الإنفاق الحكومي على الخدمات الأساسية (التعليم والصحة والحماية الاجتماعية) مقسومًا على مجموع الإنفاق الحكومي، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_1_B_1",
+   "definition_ar": "",
+   "formula_description_ar": "الإنفاق الحكومي على الخدمات الأساسية (التعليم والصحة والتحويلات المباشرة/الحماية الاجتماعية) الذي يعود بالنفع على الفقراء، مقسومًا على إجمالي الإنفاق الحكومي على تلك الخدمات الأساسية، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_2_1_1",
+   "definition_ar": "",
+   "formula_description_ar": "عدد الأشخاص الذين يعانون من نقص التغذية (تقدير نمذجة منظمة الأغذية والزراعة) مقسومًا على إجمالي السكان، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_2_1_2",
+   "definition_ar": "",
+   "formula_description_ar": "تقدير قائم على مقياس المعاناة من انعدام الأمن الغذائي (FIES) لعدد الأشخاص الذين يعانون من انعدام الأمن الغذائي المتوسط أو الشديد، مقسومًا على إجمالي السكان، مضروبًا في 100. وتُحسب نسبة الانتشار رسميًا كمجموع مرجح، عبر المجيبين على الاستقصاء، لاحتمال نموذج راش لكون الشخص يعاني انعدام أمن غذائي متوسطًا أو شديدًا (بأوزان ما بعد التقسيم الطبقي)؛ وتُعيد هذه الصيغة إنتاج النسبة المنشورة عندما يكون البسط هو التقدير السكاني الرسمي القائم على المقياس.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_2_2_1",
+   "definition_ar": "",
+   "formula_description_ar": "عدد الأطفال دون سن الخامسة الذين يقل مؤشر الطول بالنسبة للعمر لديهم عن سالب نقطتين من الانحراف المعياري عن متوسط معايير نمو الطفل لمنظمة الصحة العالمية مقسومًا على إجمالي عدد الأطفال دون سن الخامسة، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_2_2_2",
+   "definition_ar": "",
+   "formula_description_ar": "عدد الأطفال دون سن الخامسة الذين يزيد مؤشر الوزن بالنسبة للطول لديهم عن موجب نقطتين أو يقل عن سالب نقطتين من الانحراف المعياري عن متوسط معايير نمو الطفل لمنظمة الصحة العالمية مقسومًا على إجمالي عدد الأطفال دون سن الخامسة، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_2_2_3",
+   "definition_ar": "",
+   "formula_description_ar": "عدد النساء اللاتي تتراوح أعمارهن بين 15 و49 سنة المصابات بفقر الدم مقسومًا على إجمالي عدد النساء اللاتي تتراوح أعمارهن بين 15 و49 سنة، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_2_2_4",
+   "definition_ar": "",
+   "formula_description_ar": "عدد الأفراد في الفئة السكانية المستهدفة الذين يستوفون الحد الأدنى من التنوع الغذائي مقسومًا على إجمالي عدد الأفراد في تلك الفئة، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_2_3_1",
+   "definition_ar": "",
+   "formula_description_ar": "قيمة الإنتاج الزراعي والرعوي والحرجي مقسومة على عدد وحدات العمل المشاركة في الإنتاج.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_2_3_2",
+   "definition_ar": "",
+   "formula_description_ar": "مجموع دخل صغار منتجي الأغذية مقسومًا على عدد صغار منتجي الأغذية للحصول على متوسط الدخل.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_2_4_1",
+   "definition_ar": "",
+   "formula_description_ar": "المساحة الزراعية المصنفة على أنها مخصصة للزراعة المنتجة والمستدامة مقسومة على إجمالي المساحة الزراعية، مضروبة في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_2_5_1",
+   "definition_ar": "",
+   "formula_description_ar": "مجموع الموارد الجينية النباتية والحيوانية للأغذية والزراعة المودعة في مرافق للحفظ على المدى المتوسط أو الطويل.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_2_5_2",
+   "definition_ar": "",
+   "formula_description_ar": "عدد السلالات المحلية والعابرة للحدود المصنفة على أنها معرضة لخطر الانقراض مقسومًا على إجمالي عدد السلالات المحلية والعابرة للحدود التي جرى تقييمها، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_2_A_1",
+   "definition_ar": "",
+   "formula_description_ar": "حصة الزراعة من الإنفاق الحكومي مقسومة على حصة الزراعة من الناتج المحلي الإجمالي للحصول على مؤشر التوجه في المجال الزراعي.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_2_A_2",
+   "definition_ar": "",
+   "formula_description_ar": "مجموع المساعدة الإنمائية الرسمية مضافًا إليها التدفقات الرسمية الأخرى الموجهة إلى القطاع الزراعي خلال الفترة المرجعية.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_2_B_1",
+   "definition_ar": "",
+   "formula_description_ar": "مجموع المخصصات المنفقة من الميزانية على إعانات الصادرات الزراعية وفقًا لما أُبلغ عنه للفترة المرجعية.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_2_C_1",
+   "definition_ar": "",
+   "formula_description_ar": "قيمة محسوبة مسبقًا لمؤشر مفارقات أسعار الأغذية للسوق المشمولة بالإبلاغ وفترة الإبلاغ.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_3_1_1",
+   "definition_ar": "",
+   "formula_description_ar": "عدد الوفيات النفاسية مقسومًا على عدد المواليد الأحياء، مضروبًا في 000 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_3_1_2",
+   "definition_ar": "",
+   "formula_description_ar": "عدد الولادات التي يشرف عليها أخصائيون صحيون مهرة مقسومًا على إجمالي عدد المواليد الأحياء، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_3_2_1",
+   "definition_ar": "",
+   "formula_description_ar": "عدد وفيات الأطفال دون سن الخامسة مقسومًا على عدد المواليد الأحياء، مضروبًا في 000 1.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_3_2_2",
+   "definition_ar": "",
+   "formula_description_ar": "عدد وفيات المواليد خلال الأيام الثمانية والعشرين الأولى من العمر مقسومًا على عدد المواليد الأحياء، مضروبًا في 000 1.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_3_3_1",
+   "definition_ar": "",
+   "formula_description_ar": "عدد الإصابات الجديدة بفيروس نقص المناعة البشرية مقسومًا على عدد السكان غير المصابين، مضروبًا في 000 1.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_3_3_2",
+   "definition_ar": "",
+   "formula_description_ar": "عدد حالات الإصابة بداء السل الجديدة والمنتكسة مقسومًا على إجمالي السكان، مضروبًا في 000 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_3_3_3",
+   "definition_ar": "",
+   "formula_description_ar": "عدد حالات الإصابة بالملاريا مقسومًا على عدد السكان المعرضين لخطر الملاريا مضروبًا في 1,000.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_3_3_4",
+   "definition_ar": "",
+   "formula_description_ar": "عدد الحالات الجديدة للإصابة بالتهاب الكبد الوبائي باء مقسومًا على إجمالي عدد السكان مضروبًا في 100,000.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_3_3_5",
+   "definition_ar": "",
+   "formula_description_ar": "العدد الإجمالي للأشخاص الذين يستلزمون تدخلات العلاج والرعاية لمكافحة الأمراض المدارية المهملة في السنة المرجعية.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_3_4_1",
+   "definition_ar": "",
+   "formula_description_ar": "الاحتمال غير المشروط للوفاة بين سن 30 و70 عامًا بالضبط بسبب أمراض القلب والأوعية الدموية أو السرطان أو السكري أو أمراض الجهاز التنفسي المزمنة، محسوبًا بطريقة جداول الحياة لمنظمة الصحة العالمية: لكل فئة عمرية خمسية من 30-34 إلى 65-69 يُحسب معدل وفيات الأمراض غير السارية النوعي للعمر M (وفيات الأمراض غير السارية مقسومة على سكان الفئة العمرية) ثم يُحوَّل إلى احتمال وفاة q = 5M / (1 + 2.5M)، ويكون المؤشر (1 − حاصل ضرب (1 − q) عبر الفئات العمرية الثماني) × 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_3_4_2",
+   "definition_ar": "",
+   "formula_description_ar": "عدد الوفيات الناجمة عن الانتحار في سنة الإبلاغ مقسومًا على إجمالي عدد السكان، مضروبًا في 100,000.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_3_5_1",
+   "definition_ar": "",
+   "formula_description_ar": "عدد الأشخاص الذين يعانون من اضطرابات ناشئة عن تعاطي المواد المخدرة والذين تلقوا تدخلات علاجية مقسومًا على العدد التقديري للأشخاص الذين يعانون من هذه الاضطرابات، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_3_5_2",
+   "definition_ar": "",
+   "formula_description_ar": "إجمالي اللترات المستهلكة من الكحول الصافي خلال السنة التقويمية مقسومًا على عدد السكان الذين تبلغ أعمارهم 15 سنة فأكثر.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_03_06_01",
+   "definition_ar": "عدد الوفيات الناجمة عن حوادث المرور على الطرق لكل 100,000 من السكان.",
+   "formula_description_ar": "عدد الوفيات الناجمة عن حوادث المرور على الطرق مقسومًا على إجمالي عدد السكان، مضروبًا في 100,000.",
+   "disaggregation_ar": [
+    "الجنس",
+    "العمر",
+    "فئة مستخدمي الطريق",
+    "الموقع"
+   ],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_3_7_1",
+   "definition_ar": "",
+   "formula_description_ar": "عدد النساء اللاتي تتراوح أعمارهن بين 15 و49 سنة واللاتي يستخدمن وسائل حديثة لتنظيم الأسرة مقسومًا على عدد النساء اللاتي تتراوح أعمارهن بين 15 و49 سنة واللاتي لديهن حاجة إلى تنظيم الأسرة، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_3_7_2",
+   "definition_ar": "",
+   "formula_description_ar": "عدد المواليد الأحياء للنساء اللاتي تتراوح أعمارهن بين 15 و19 سنة مقسومًا على عدد النساء اللاتي تتراوح أعمارهن بين 15 و19 سنة، مضروبًا في 1,000.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_3_8_1",
+   "definition_ar": "",
+   "formula_description_ar": "قيمة مؤشر تغطية الخدمات في إطار التغطية الصحية الشاملة، وهو مؤشر مركّب يُحسب بالمتوسط الهندسي لمؤشرات تغطية الخدمات التتبعية على مقياس من 0 إلى 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_3_8_2",
+   "definition_ar": "",
+   "formula_description_ar": "عدد الأفراد في الأسر المعيشية التي يتجاوز إنفاقها من الجيب الخاص على الصحة نسبة 40 في المائة من الميزانية التقديرية للأسرة المعيشية مقسومًا على إجمالي عدد السكان، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_3_9_1",
+   "definition_ar": "",
+   "formula_description_ar": "عدد الوفيات المنسوبة إلى تلوث الهواء داخل الأسر المعيشية وتلوث الهواء المحيط مقسومًا على إجمالي عدد السكان، مضروبًا في 100,000.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_3_9_2",
+   "definition_ar": "",
+   "formula_description_ar": "عدد الوفيات المنسوبة إلى المياه غير المأمونة وخدمات الصرف الصحي غير المأمونة والافتقار إلى النظافة الصحية مقسومًا على إجمالي عدد السكان، مضروبًا في 100,000.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_3_9_3",
+   "definition_ar": "",
+   "formula_description_ar": "عدد الوفيات الناجمة عن التسمم غير المتعمد مقسومًا على إجمالي عدد السكان، مضروبًا في 100,000.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_3_A_1",
+   "definition_ar": "",
+   "formula_description_ar": "عدد مستعملي التبغ حاليًا الذين تبلغ أعمارهم 15 سنة فأكثر مقسومًا على عدد السكان الذين تبلغ أعمارهم 15 سنة فأكثر، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_3_B_1",
+   "definition_ar": "",
+   "formula_description_ar": "عدد الأفراد من السكان المستهدفين الذين تلقوا جميع اللقاحات المشمولة بالبرنامج الوطني للتحصين مقسومًا على إجمالي عدد السكان المستهدفين، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_3_B_2",
+   "definition_ar": "",
+   "formula_description_ar": "إجمالي صافي مدفوعات المساعدة الإنمائية الرسمية المقدمة إلى البحوث الطبية والقطاعات الصحية الأساسية في سنة الإبلاغ.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_3_B_3",
+   "definition_ar": "",
+   "formula_description_ar": "قيمة مؤشر الوصول إلى المنتجات الصحية الذي يقيس مدى توافر المنتجات الصحية الأساسية والقدرة على تحمل تكلفتها.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_3_C_1",
+   "definition_ar": "",
+   "formula_description_ar": "عدد العاملين الصحيين (الأطباء وموظفو التمريض والقبالة) مقسومًا على إجمالي عدد السكان، مضروبًا في 1,000.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_3_D_1",
+   "definition_ar": "",
+   "formula_description_ar": "متوسط الدرجات المحرزة في القدرات الأساسية للوائح الصحية الدولية وفق التقييم الذاتي السنوي، معبّرًا عنه على مقياس من 0 إلى 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_3_D_2",
+   "definition_ar": "",
+   "formula_description_ar": "عدد إصابات مجرى الدم الناجمة عن كائنات مختارة مقاوِمة لمضادات الميكروبات مقسومًا على إجمالي عدد إصابات مجرى الدم التي تتوافر لها نتائج مخبرية، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_4_1_1",
+   "definition_ar": "",
+   "formula_description_ar": "عدد الأطفال والشباب الذين يحققون على الأقل الحد الأدنى من مستوى الكفاءة في القراءة أو الرياضيات مقسومًا على إجمالي عدد الخاضعين للتقييم في المرحلة المعنية، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_4_1_2",
+   "definition_ar": "",
+   "formula_description_ar": "عدد الأطفال والشباب الذين أكملوا مرحلة تعليمية معينة مقسومًا على عدد السكان في الفئة العمرية المرجعية المناظرة، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_4_2_1",
+   "definition_ar": "",
+   "formula_description_ar": "عدد الأطفال الذين تتراوح أعمارهم بين 24 و59 شهرًا الماضين على المسار الصحيح من حيث النمو في مجالات الصحة والتعلم والرفاه النفسي والاجتماعي مقسومًا على إجمالي عدد الأطفال الذين تتراوح أعمارهم بين 24 و59 شهرًا، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_4_2_2",
+   "definition_ar": "",
+   "formula_description_ar": "عدد الأطفال المشاركين في التعلُّم المنظَّم قبل سنة واحدة من سن الالتحاق الرسمي بالتعليم الابتدائي مقسومًا على إجمالي عدد الأطفال في تلك السن، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_4_3_1",
+   "definition_ar": "",
+   "formula_description_ar": "عدد الشباب والكبار الذين شاركوا في التعليم والتدريب الرسمي أو غير الرسمي خلال الاثني عشر شهرًا السابقة مقسومًا على إجمالي عدد الشباب والكبار، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_4_4_1",
+   "definition_ar": "",
+   "formula_description_ar": "عدد الشباب والبالغين الذين قاموا بنشاط واحد محدد على الأقل من أنشطة تكنولوجيا المعلومات والاتصالات مقسومًا على إجمالي عدد الشباب والبالغين، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_4_5_1",
+   "definition_ar": "",
+   "formula_description_ar": "مؤشر التكافؤ الذي يُحسب بقسمة قيمة المؤشر التعليمي الأساسي للفئة الأقل حظًا على قيمة المؤشر نفسه للفئة الأوفر حظًا.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_4_6_1",
+   "definition_ar": "",
+   "formula_description_ar": "عدد الأشخاص الملمين بالقراءة والكتابة في الفئة العمرية المعنية مقسومًا على إجمالي عدد السكان في تلك الفئة العمرية، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_4_7_1",
+   "definition_ar": "",
+   "formula_description_ar": "درجة مركّبة تعكس مدى تعميم تعليم المواطنة العالمية والتعليم من أجل التنمية المستدامة في السياسات الوطنية والمناهج الدراسية وتدريب المعلمين وتقييم الطلاب.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_4_A_1",
+   "definition_ar": "",
+   "formula_description_ar": "عدد المدارس التي تقدم خدمة أساسية معينة مقسومًا على إجمالي عدد المدارس، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_4_B_1",
+   "definition_ar": "",
+   "formula_description_ar": "مجموع المدفوعات الإجمالية من المساعدة الإنمائية الرسمية المخصصة للمنح الدراسية وتكاليف الطلاب في سنة الإبلاغ.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_4_C_1",
+   "definition_ar": "",
+   "formula_description_ar": "عدد المعلمين الحاصلين على الأقل على الحد الأدنى من المؤهلات اللازمة مقسومًا على إجمالي عدد المعلمين في المستوى التعليمي المعني، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_5_1_1",
+   "definition_ar": "",
+   "formula_description_ar": "درجة نوعية مباشرة تقيّم ما إذا كانت ثمة أطر قانونية قائمة من أجل تعزيز وإنفاذ ورصد المساواة وعدم التمييز على أساس الجنس.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_5_2_1",
+   "definition_ar": "",
+   "formula_description_ar": "عدد النساء والفتيات المعاشرات في الخامسة عشرة وما فوق اللاتي تعرضن لعنف بدني أو جنسي أو نفسي من عشير حالي أو سابق خلال الاثني عشر شهرًا السابقة، مقسومًا على إجمالي عدد النساء والفتيات المعاشرات في الخامسة عشرة وما فوق، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_5_2_2",
+   "definition_ar": "",
+   "formula_description_ar": "عدد النساء والفتيات في الخامسة عشرة وما فوق اللاتي تعرضن لعنف جنسي من أشخاص غير العشير خلال الاثني عشر شهرًا السابقة، مقسومًا على إجمالي عدد النساء والفتيات في الخامسة عشرة وما فوق، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_5_3_1",
+   "definition_ar": "",
+   "formula_description_ar": "عدد النساء اللاتي تتراوح أعمارهن بين 20 و24 سنة واللاتي تزوجن أو ارتبطن بقرين لأول مرة قبل بلوغ سن الثامنة عشرة، مقسومًا على إجمالي عدد النساء اللاتي تتراوح أعمارهن بين 20 و24 سنة، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_5_3_2",
+   "definition_ar": "",
+   "formula_description_ar": "عدد الفتيات والنساء اللاتي تتراوح أعمارهن بين 15 و49 سنة واللاتي خضعن لعملية تشويه الأعضاء التناسلية الأنثوية، مقسومًا على إجمالي عدد الفتيات والنساء اللاتي تتراوح أعمارهن بين 15 و49 سنة، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_5_4_1",
+   "definition_ar": "",
+   "formula_description_ar": "متوسط عدد الساعات المخصصة يوميًا للأعمال المنزلية وأعمال الرعاية غير المدفوعة الأجر، مقسومًا على 24 ساعة، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_5_5_1",
+   "definition_ar": "",
+   "formula_description_ar": "عدد المقاعد التي تشغلها النساء في مجلس الحكومة المحلية مقسومًا على إجمالي عدد مقاعد مجلس الحكومة المحلية، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_5_5_2",
+   "definition_ar": "",
+   "formula_description_ar": "عدد النساء في المناصب الإدارية مقسومًا على إجمالي عدد الأشخاص في المناصب الإدارية، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_5_6_1",
+   "definition_ar": "",
+   "formula_description_ar": "عدد النساء اللاتي تتراوح أعمارهن بين 15 و49 سنة واللاتي يتخذن بأنفسهن قرارات مستنيرة بشأن العلاقات الجنسية واستخدام وسائل منع الحمل والرعاية المتعلقة بالصحة الإنجابية، مقسومًا على إجمالي عدد النساء اللاتي تتراوح أعمارهن بين 15 و49 سنة، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_5_6_2",
+   "definition_ar": "",
+   "formula_description_ar": "درجة نوعية مباشرة تقيّم مدى كفالة القوانين والأنظمة حصول النساء والرجال الذين في سن 15 سنة فأكثر على خدمات الرعاية والمعلومات والتثقيف في مجال الصحة الجنسية والإنجابية على نحو كامل وعلى قدم المساواة.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_5_A_1",
+   "definition_ar": "",
+   "formula_description_ar": "عدد الأفراد من السكان الزراعيين الذين يمتلكون أراضي زراعية أو لديهم حقوق مضمونة فيها مقسومًا على مجموع السكان الزراعيين، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_5_A_2",
+   "definition_ar": "",
+   "formula_description_ar": "درجة نوعية مباشرة تقيّم مدى كفالة الإطار القانوني، بما في ذلك القانون العرفي، للمرأة المساواة في الحقوق في ملكية الأراضي و/أو السيطرة عليها.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_5_B_1",
+   "definition_ar": "",
+   "formula_description_ar": "عدد الأفراد الذين يملكون هاتفًا محمولًا مقسومًا على مجموع السكان، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_5_C_1",
+   "definition_ar": "",
+   "formula_description_ar": "درجة نوعية مباشرة تقيّم ما إذا كانت الحكومة تشغّل نظمًا لتتبع المخصصات العامة المرصودة للمساواة بين الجنسين وتمكين المرأة والإعلان عنها.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_06_01_01",
+   "definition_ar": "حصة السكان الذين يستفيدون من خدمات مياه الشرب التي تدار بطريقة مأمونة.",
+   "formula_description_ar": "عدد السكان الذين يستفيدون من مياه الشرب المدارة بطريقة مأمونة مقسومًا على مجموع السكان، مضروبًا في 100.",
+   "disaggregation_ar": [
+    "حضر/ريف",
+    "مستوى الخدمة",
+    "خصائص الأسرة المعيشية"
+   ],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_06_02_01",
+   "definition_ar": "حصة السكان الذين يستفيدون من خدمات الصرف الصحي التي تدار بطريقة مأمونة.",
+   "formula_description_ar": "عدد السكان الذين يستفيدون من خدمات الصرف الصحي المدارة بطريقة مأمونة مقسومًا على مجموع السكان، مضروبًا في 100.",
+   "disaggregation_ar": [
+    "حضر/ريف",
+    "مستوى الخدمة",
+    "خصائص الأسرة المعيشية"
+   ],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_6_3_1",
+   "definition_ar": "",
+   "formula_description_ar": "حجم تدفقات مياه الصرف الصحي المنزلية والصناعية المعالجة بطريقة آمنة مقسومًا على الحجم الكلي لتدفقات مياه الصرف الصحي المتولدة، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_6_3_2",
+   "definition_ar": "",
+   "formula_description_ar": "عدد الكتل المائية المقيَّمة المصنفة على أنها ذات نوعية مياه محيطة جيدة مقسومًا على العدد الكلي للكتل المائية المقيَّمة، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_6_4_1",
+   "definition_ar": "",
+   "formula_description_ar": "كفاءة استخدام المياه في الفترة الحالية مطروحًا منها كفاءة استخدام المياه في الفترة السابقة، مقسومًا على كفاءة استخدام المياه في الفترة السابقة، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_6_4_2",
+   "definition_ar": "",
+   "formula_description_ar": "إجمالي المياه العذبة المسحوبة من جانب جميع القطاعات الاقتصادية مقسومًا على إجمالي موارد المياه العذبة المتاحة بعد احتساب متطلبات التدفق البيئي، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_6_5_1",
+   "definition_ar": "",
+   "formula_description_ar": "درجة مباشرة (من 0 إلى 100) تقيس درجة تنفيذ الإدارة المتكاملة للموارد المائية.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_6_5_2",
+   "definition_ar": "",
+   "formula_description_ar": "مساحة الأحواض العابرة للحدود المشمولة بترتيبات تنفيذية تتعلق بالتعاون في مجال المياه مقسومةً على المساحة الكلية للأحواض العابرة للحدود، مضروبةً في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_6_6_1",
+   "definition_ar": "",
+   "formula_description_ar": "نطاق النظم الإيكولوجية المتصلة بالمياه في الفترة الحالية مطروحًا منه نطاقها في فترة الأساس، مقسومًا على نطاق فترة الأساس، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_6_A_1",
+   "definition_ar": "",
+   "formula_description_ar": "المقدار الإجمالي للمساعدة الإنمائية الرسمية المتصلة بالمياه والصرف الصحي التي تشكل جزءًا من خطة إنفاق تتولى الحكومة تنسيقها.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_6_B_1",
+   "definition_ar": "",
+   "formula_description_ar": "عدد الوحدات الإدارية المحلية التي لديها سياسات وإجراءات راسخة وموضوعة قيد التنفيذ في ما يتعلق بمشاركة المجتمعات المحلية في إدارة المياه والصرف الصحي مقسومًا على العدد الكلي للوحدات الإدارية المحلية، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_07_01_01",
+   "definition_ar": "حصة السكان المستفيدين من خدمات الكهرباء.",
+   "formula_description_ar": "عدد السكان المستفيدين من خدمات الكهرباء مقسومًا على مجموع السكان، مضروبًا في 100.",
+   "disaggregation_ar": [
+    "حضر/ريف",
+    "خصائص الأسرة المعيشية"
+   ],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_7_1_2",
+   "definition_ar": "",
+   "formula_description_ar": "عدد الأشخاص الذين تعتمد أسرهم المعيشية أساسًا على الوقود والتكنولوجيا النظيفين في الطهي والتدفئة والإضاءة مقسومًا على مجموع السكان، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_7_2_1",
+   "definition_ar": "",
+   "formula_description_ar": "استهلاك الطاقة المتجددة مقسومًا على مجموع الاستهلاك النهائي للطاقة، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_7_3_1",
+   "definition_ar": "",
+   "formula_description_ar": "إجمالي إمدادات الطاقة الأولية مقسومًا على الناتج المحلي الإجمالي، بما يعطي مقدار الطاقة المستخدمة لكل وحدة من الناتج الاقتصادي.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_7_A_1",
+   "definition_ar": "",
+   "formula_description_ar": "إجمالي التدفقات المالية الدولية المتلقاة لدعم أنشطة البحث والتطوير في مجال الطاقة النظيفة وإنتاج الطاقة المتجددة، بما في ذلك النظم الهجينة.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_7_B_1",
+   "definition_ar": "",
+   "formula_description_ar": "قدرة توليد الكهرباء المتجددة المنشأة مقسومةً على مجموع السكان، بما يعطي نصيب الفرد من هذه القدرة.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_8_1_1",
+   "definition_ar": "",
+   "formula_description_ar": "نصيب الفرد من الناتج المحلي الإجمالي الحقيقي في السنة الحالية مطروحًا منه نصيب الفرد من الناتج المحلي الإجمالي الحقيقي في السنة السابقة، مقسومًا على نصيب الفرد من الناتج المحلي الإجمالي الحقيقي في السنة السابقة، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_8_2_1",
+   "definition_ar": "",
+   "formula_description_ar": "التغير المئوي في الناتج المحلي الإجمالي الحقيقي لكل شخص عامل بين الفترة الحالية والفترة السابقة: نسبة (الناتج المحلي الإجمالي الحقيقي مقسومًا على عدد العاملين) في الفترة الحالية إلى النسبة نفسها في الفترة السابقة، مطروحًا منها 1، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_8_3_1",
+   "definition_ar": "",
+   "formula_description_ar": "عدد الأشخاص المنخرطين في العمالة غير الرسمية مقسومًا على مجموع العمالة، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_8_4_1",
+   "definition_ar": "",
+   "formula_description_ar": "إجمالي الأثر المادي (مكافئات المواد الخام للطلب النهائي) مقسومًا على مجموع السكان.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_8_4_2",
+   "definition_ar": "",
+   "formula_description_ar": "إجمالي الاستهلاك المادي المحلي مقسومًا على مجموع السكان.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_8_5_1",
+   "definition_ar": "",
+   "formula_description_ar": "قياس مباشر لمتوسط الدخل في الساعة للعاملين، يُبلَّغ عنه بعملة موحدة.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_8_5_2",
+   "definition_ar": "",
+   "formula_description_ar": "عدد العاطلين عن العمل مقسومًا على القوى العاملة، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_8_6_1",
+   "definition_ar": "",
+   "formula_description_ar": "عدد الشباب الذين تتراوح أعمارهم بين 15 و24 سنة ممن هم خارج دائرة التعليم والعمالة والتدريب مقسومًا على مجموع الشباب الذين تتراوح أعمارهم بين 15 و24 سنة، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_8_7_1",
+   "definition_ar": "",
+   "formula_description_ar": "عدد الأطفال الذين تتراوح أعمارهم بين 5 سنوات و17 سنة المنخرطين في عمل الأطفال مقسومًا على العدد الكلي للأطفال الذين تتراوح أعمارهم بين 5 سنوات و17 سنة، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_8_8_1",
+   "definition_ar": "",
+   "formula_description_ar": "معدل حدوث الإصابات المهنية وفق صيغة منظمة العمل الدولية: الحالات الجديدة للإصابات المهنية خلال السنة المرجعية مقسومة على عدد العاملين في الفئة المرجعية، مضروبة في 000 100. وتُجمع هنا الإصابات المميتة وغير المميتة في معدل إجمالي واحد، في حين تنشر منظمة العمل الدولية معدلي الإصابات المميتة وغير المميتة كسلسلتين منفصلتين.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_8_8_2",
+   "definition_ar": "",
+   "formula_description_ar": "درجة نوعية مباشرة لمستوى الامتثال الوطني لحقوق العمل الأساسية (حرية تكوين الجمعيات والمفاوضة الجماعية)، تُرمَّز استنادًا إلى نصوص منظمة العمل الدولية والتشريعات الوطنية.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_8_9_1",
+   "definition_ar": "",
+   "formula_description_ar": "الناتج المحلي الإجمالي للسياحة المباشرة مقسومًا على مجموع الناتج المحلي الإجمالي، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_8_9_2",
+   "definition_ar": "",
+   "formula_description_ar": "حصر مباشر لعدد الأشخاص العاملين في الصناعات السياحية.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_8_10_1",
+   "definition_ar": "",
+   "formula_description_ar": "عدد فروع المصارف التجارية مقسومًا على عدد السكان البالغين (15 سنة فأكثر)، مضروبًا في 000 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_8_10_2",
+   "definition_ar": "",
+   "formula_description_ar": "عدد البالغين (15 سنة فأكثر) الذين لهم حساب مصرفي أو حساب في مؤسسة مالية أخرى أو لدى مقدم خدمات مالية متنقلة مقسومًا على مجموع السكان البالغين، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_8_A_1",
+   "definition_ar": "",
+   "formula_description_ar": "قياس مباشر لإجمالي المدفوعات المتلقاة من المعونة المقدمة من أجل التجارة، بدولارات الولايات المتحدة الثابتة.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_8_B_1",
+   "definition_ar": "",
+   "formula_description_ar": "درجة نوعية مباشرة تعكس وجود استراتيجية وطنية لتشغيل الشباب ومستوى وضعها قيد التنفيذ.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_9_1_1",
+   "definition_ar": "",
+   "formula_description_ar": "عدد سكان الريف الذين يعيشون على بعد كيلومترين من طريق صالحة للاستعمال في جميع الفصول مقسومًا على مجموع سكان الريف، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_9_1_2",
+   "definition_ar": "",
+   "formula_description_ar": "قياس مباشر لإجمالي حجم نقل الركاب بالراكب-كيلومتر مجموعًا عبر جميع وسائط النقل في الفترة المرجعية، بما يتسق مع وحدة القياس الرسمية لأحجام الركاب.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_9_2_1",
+   "definition_ar": "",
+   "formula_description_ar": "القيمة المضافة التصنيعية مقسومةً على مجموع الناتج المحلي الإجمالي، مضروبةً في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_9_2_2",
+   "definition_ar": "",
+   "formula_description_ar": "عدد العاملين في الصناعة التحويلية مقسومًا على مجموع العمالة، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_9_3_1",
+   "definition_ar": "",
+   "formula_description_ar": "القيمة المضافة للصناعات الصغيرة الحجم مقسومةً على إجمالي القيمة المضافة من الصناعات، مضروبةً في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_9_3_2",
+   "definition_ar": "",
+   "formula_description_ar": "عدد الصناعات الصغيرة الحجم التي لها قرض قائم أو خط ائتمان مقسومًا على العدد الكلي للصناعات الصغيرة الحجم، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_9_4_1",
+   "definition_ar": "",
+   "formula_description_ar": "إجمالي انبعاثات ثاني أكسيد الكربون مقسومًا على إجمالي القيمة المضافة (الناتج المحلي الإجمالي)، بما يعطي الانبعاثات لكل وحدة من الناتج الاقتصادي.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_9_5_1",
+   "definition_ar": "",
+   "formula_description_ar": "إجمالي الإنفاق على البحث والتطوير مقسومًا على مجموع الناتج المحلي الإجمالي، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_9_5_2",
+   "definition_ar": "",
+   "formula_description_ar": "عدد العاملين في مجال البحث بمكافئ الدوام الكامل مقسومًا على مجموع السكان، مضروبًا في 100,000.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_9_A_1",
+   "definition_ar": "",
+   "formula_description_ar": "مجموع المساعدة الإنمائية الرسمية والتدفقات الرسمية الأخرى المصروفة للهياكل الأساسية، بدولارات الولايات المتحدة الثابتة.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_9_B_1",
+   "definition_ar": "",
+   "formula_description_ar": "مجموع القيمة المضافة للأنشطة الاقتصادية ذات التكنولوجيا المتوسطة والعالية مقسومًا على إجمالي القيمة المضافة للصناعة التحويلية، مضروبًا في 100، وفق طريقة الحساب المعتمدة لدى منظمة الأمم المتحدة للتنمية الصناعية (اليونيدو).",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_9_C_1",
+   "definition_ar": "",
+   "formula_description_ar": "عدد السكان الذين يعيشون ضمن نطاق تغطية إشارة شبكة الهاتف المحمول مقسومًا على مجموع السكان، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_10_1_1",
+   "definition_ar": "",
+   "formula_description_ar": "معدل النمو السنوي لنصيب الفرد من إنفاق الأسر المعيشية أو دخلها ضمن أدنى 40 في المائة من السكان، ويُبلَّغ عنه كقياس مباشر.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_10_2_1",
+   "definition_ar": "",
+   "formula_description_ar": "عدد السكان الذين يعيشون دون 50 في المائة من متوسط الدخل مقسومًا على مجموع السكان، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_10_3_1",
+   "definition_ar": "",
+   "formula_description_ar": "عدد المجيبين على الاستقصاء الذين أبلغوا عن تعرضهم شخصيًا لممارسات تمييزية أو تحرش خلال الاثني عشر شهرًا السابقة مقسومًا على مجموع المجيبين على الاستقصاء، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_10_4_1",
+   "definition_ar": "",
+   "formula_description_ar": "مجموع تعويضات العاملين مقسومًا على الناتج المحلي الإجمالي، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_10_4_2",
+   "definition_ar": "",
+   "formula_description_ar": "مؤشر جيني للدخل قبل التدخل المالي (دخل السوق) مطروحًا منه مؤشر جيني للدخل بعد التدخل المالي (الدخل المتاح)، بما يقيس أثر السياسة المالية من حيث إعادة التوزيع.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_10_5_1",
+   "definition_ar": "",
+   "formula_description_ar": "مؤشر مركّب للسلامة المالية يلخّص المجموعة الرسمية من مؤشرات السلامة المالية، ويُبلَّغ عنه كقياس مباشر.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_10_6_1",
+   "definition_ar": "",
+   "formula_description_ar": "حقوق التصويت التي تملكها البلدان النامية في المنظمات الدولية مقسومةً على مجموع حقوق التصويت، مضروبةً في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_10_7_1",
+   "definition_ar": "",
+   "formula_description_ar": "تكاليف الاستقدام التي يتحملها الموظف مقسومةً على الدخل الشهري المكتسب في بلد المقصد.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_10_7_2",
+   "definition_ar": "",
+   "formula_description_ar": "متوسط غير مرجح لقيم الفئات الفرعية الثلاثين لسياسات الهجرة ضمن المجالات الستة (نعم = 1، جزئيًا = 0.5، لا = 0): يُقسم مجموع قيم الفئات الفرعية على 30 ثم يُضرب في 100، لتنتج قيمة بين صفر و100 في المائة.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_10_7_3",
+   "definition_ar": "",
+   "formula_description_ar": "العدد الإجمالي للأشخاص الذين لقوا حتفهم أو اختفوا أثناء عملية الهجرة إلى وجهة دولية، ويُبلَّغ عنه كعدد مباشر.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_10_7_4",
+   "definition_ar": "",
+   "formula_description_ar": "عدد اللاجئين مقسومًا على مجموع سكان البلد الأصلي، مضروبًا في 100,000.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_10_A_1",
+   "definition_ar": "",
+   "formula_description_ar": "عدد بنود التعريفات الجمركية المطبقة على الواردات من أقل البلدان نموًا والبلدان النامية المعفاة تمامًا من الرسوم الجمركية مقسومًا على العدد الإجمالي لبنود التعريفات الجمركية المنطبقة، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_10_B_1",
+   "definition_ar": "",
+   "formula_description_ar": "مجموع تدفقات الموارد المخصصة للتنمية (المساعدة الإنمائية الرسمية، والاستثمار الأجنبي المباشر، والتدفقات الأخرى)، ويُبلَّغ عنه كمجموع نقدي مباشر.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_10_C_1",
+   "definition_ar": "",
+   "formula_description_ar": "تكلفة إرسال التحويل المالي مقسومةً على المبلغ المحوَّل، مضروبةً في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_11_01_01",
+   "definition_ar": "النسبة المئوية للسكان الحضريين الذين يعيشون في أحياء فقيرة أو مستوطنات غير رسمية أو مساكن غير لائقة.",
+   "formula_description_ar": "عدد السكان الذين يعيشون في أحياء فقيرة أو مستوطنات غير رسمية أو مساكن غير لائقة مقسومًا على عدد السكان الحضريين، مضروبًا في 100.",
+   "disaggregation_ar": [
+    "الموقع",
+    "الجنس",
+    "العمر",
+    "الدخل حيثما توافر"
+   ],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_11_02_01",
+   "definition_ar": "النسبة المئوية للسكان الذين يعيشون ضمن مسافة وصول ميسّر محددة إلى وسائل النقل العام.",
+   "formula_description_ar": "عدد السكان الذين تتوافر لهم وسائل النقل العام على نحو ميسّر مقسومًا على مجموع السكان، مضروبًا في 100.",
+   "disaggregation_ar": [
+    "الجنس",
+    "العمر",
+    "الإعاقة",
+    "الوحدة المكانية"
+   ],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_11_03_01",
+   "definition_ar": "نسبة تقارن معدل استهلاك الأراضي بمعدل النمو السكاني.",
+   "formula_description_ar": "معدل استهلاك الأراضي مقسومًا على معدل النمو السكاني.",
+   "disaggregation_ar": [
+    "المدينة",
+    "المنطقة الحضرية الوظيفية",
+    "الفترة الزمنية"
+   ],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_11_03_02",
+   "definition_ar": "حصة المدن المقيَّمة التي لديها هياكل للمشاركة المباشرة تعمل بانتظام وبطريقة ديمقراطية.",
+   "formula_description_ar": "عدد المدن التي لديها هيكل مشاركة مستوفٍ للشروط مقسومًا على عدد المدن المقيَّمة، مضروبًا في 100.",
+   "disaggregation_ar": [
+    "المدينة",
+    "نوع هيكل المشاركة"
+   ],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_11_04_01",
+   "definition_ar": "نصيب الفرد من الإنفاق على صون التراث الثقافي والطبيعي وحمايته وحفظه.",
+   "formula_description_ar": "مجموع الإنفاق على التراث مقسومًا على مجموع السكان.",
+   "disaggregation_ar": [
+    "مصدر التمويل",
+    "نوع التراث",
+    "مستوى الحكم"
+   ],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_11_05_01",
+   "definition_ar": "عدد الأشخاص المتوفين والمفقودين ومن تأثروا مباشرة بسبب الكوارث من بين كل 100,000 شخص من السكان.",
+   "formula_description_ar": "عدد الأشخاص المتوفين والمفقودين والمتأثرين بسبب الكوارث مقسومًا على مجموع السكان، مضروبًا في 100,000.",
+   "disaggregation_ar": [
+    "نوع الخطر",
+    "الجنس",
+    "العمر",
+    "الإعاقة حيثما توافرت"
+   ],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_11_05_02",
+   "definition_ar": "الخسائر الاقتصادية المباشرة التي تُعزى إلى الكوارث منسوبةً إلى الناتج المحلي الإجمالي أو ناتج اقتصادي مماثل.",
+   "formula_description_ar": "الخسائر الاقتصادية المباشرة الناجمة عن الكوارث مقسومةً على الناتج المحلي الإجمالي، مضروبةً في 100.",
+   "disaggregation_ar": [
+    "نوع الخطر",
+    "فئة الأصول",
+    "القطاع"
+   ],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_11_05_03",
+   "definition_ar": "الأضرار التي لحقت بالهياكل الأساسية الحيوية والأعطال التي لحقت بالخدمات الأساسية بسبب الكوارث.",
+   "formula_description_ar": "يُبلَّغ عن حوادث الأضرار التي تلحق بالهياكل الأساسية الحيوية وأعداد الأعطال في الخدمات الأساسية بوصفهما مكوّنين متلازمين.",
+   "disaggregation_ar": [
+    "نوع الخطر",
+    "نوع الهياكل الأساسية",
+    "نوع الخدمة"
+   ],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_11_06_01",
+   "definition_ar": "حصة النفايات الصلبة الحضرية المتولدة التي يتم جمعها وإدارتها في منشآت خاضعة للمراقبة.",
+   "formula_description_ar": "كمية النفايات الصلبة الحضرية المُدارة في منشآت خاضعة للمراقبة مقسومةً على مجموع النفايات الصلبة الحضرية المتولدة، مضروبةً في 100.",
+   "disaggregation_ar": [
+    "مسار النفايات",
+    "نوع المنشأة",
+    "المدينة"
+   ],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_11_06_02",
+   "definition_ar": "المتوسط السنوي لمستويات الجسيمات الدقيقة، بما في ذلك الجسيمات من الفئة 2.5 والجسيمات من الفئة 10 حيثما توافرت، مرجَّحًا حسب السكان.",
+   "formula_description_ar": "تُستخدم القيمة السنوية للجسيمات من الفئة 2.5 المرجَّحة حسب السكان بوصفها القياس الأساسي القابل للقراءة الآلية؛ وتُدرج الجسيمات من الفئة 10 كمتغير مصاحب للجسيمات الدقيقة حيثما توافرت.",
+   "disaggregation_ar": [
+    "المدينة",
+    "الملوِّث",
+    "السنة"
+   ],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_11_07_01",
+   "definition_ar": "حصة المنطقة العمرانية التي تمثل فضاءً مفتوحًا للاستخدام العام للجميع.",
+   "formula_description_ar": "مساحة الفضاء المفتوح للاستخدام العام مقسومةً على مساحة المنطقة العمرانية، مضروبةً في 100.",
+   "disaggregation_ar": [
+    "الجنس",
+    "العمر",
+    "الإعاقة",
+    "إمكانية الوصول حيثما توافرت"
+   ],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_11_07_02",
+   "definition_ar": "حصة الأشخاص المشمولين بالاستقصاء الذين أبلغوا عن تعرضهم لتحرش جنسي أو غير جنسي خلال الاثني عشر شهرًا السابقة.",
+   "formula_description_ar": "عدد ضحايا التحرش مقسومًا على عدد المجيبين على الاستقصاء، مضروبًا في 100.",
+   "disaggregation_ar": [
+    "الجنس",
+    "العمر",
+    "الإعاقة",
+    "مكان الحدوث"
+   ],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_UMF_NATIONAL_URBAN_POLICY_01",
+   "definition_ar": "درجة امتثال تقيس مواءمة السياسة الحضرية الوطنية أو خطة التنمية الإقليمية مع الديناميات السكانية، والتنمية الإقليمية المتوازنة، والحيز المالي المحلي.",
+   "formula_description_ar": "تُستخدم درجة الامتثال المعتمدة للسياسة.",
+   "disaggregation_ar": [
+    "مكوّن السياسة",
+    "البلد",
+    "سنة الإبلاغ"
+   ],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_11_B_1",
+   "definition_ar": "",
+   "formula_description_ar": "درجة التقدم في استراتيجية الحد من مخاطر الكوارث (مؤشر سنداي E-1): المتوسط الحسابي لمستويات الإنجاز في العناصر الرئيسية العشرة للاستراتيجية المتسقة مع إطار سنداي، وتُقيَّم كل منها من 0 إلى 1؛ يُقسم مجموع درجات العناصر العشرة على 10 لتنتج درجة بين 0 و1.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_UMF_LOCAL_DRR_01",
+   "definition_ar": "ما إذا كانت الحكومة المحلية تعتمد وتنفذ استراتيجية محلية للحد من مخاطر الكوارث متوائمة مع الاستراتيجيات الوطنية.",
+   "formula_description_ar": "دليل تنفيذ ثنائي القيمة يُمثَّل بالقيمة 1 للإجابة بنعم والقيمة 0 للإجابة بلا.",
+   "disaggregation_ar": [
+    "المدينة",
+    "حالة الاستراتيجية",
+    "تاريخ الدليل"
+   ],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_11_C_1",
+   "definition_ar": "",
+   "formula_description_ar": "إجمالي التدفقات الرسمية للبنية التحتية الحضرية: مدفوعات المساعدة الإنمائية الرسمية مضافًا إليها التدفقات الرسمية الأخرى الموجهة إلى قطاعات البنية التحتية الحضرية، مجمعة عبر جميع الجهات المانحة، معبرًا عنها بالدولار الأمريكي بالأسعار الثابتة.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_12_1_1",
+   "definition_ar": "",
+   "formula_description_ar": "عدد صكوك السياسات الموضوعة أو المعتمدة أو المنفَّذة لدعم التحول إلى الاستهلاك والإنتاج المستدامين، ويُبلَّغ عنه كعدد مباشر.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_12_2_1",
+   "definition_ar": "",
+   "formula_description_ar": "يُحسب نصيب الفرد من الأثر المادي بقسمة مجموع الأثر المادي المنسوب إلى الطلب النهائي على مجموع السكان.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_12_2_2",
+   "definition_ar": "",
+   "formula_description_ar": "يُحسب نصيب الفرد من الاستهلاك المادي المحلي بقسمة مجموع الاستهلاك المادي المحلي على مجموع السكان.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_12_3_1",
+   "definition_ar": "",
+   "formula_description_ar": "نصيب الفرد من هدر الأغذية: إجمالي هدر الأغذية الناشئ عن الأسر المعيشية وخدمات الأغذية وتجارة التجزئة (بالطن سنويًا) مقسومًا على إجمالي السكان ومضروبًا في 1000 للتعبير عنه بالكيلوغرام للفرد سنويًا، بما يماثل المستوى الذي يقيسه مؤشر برنامج الأمم المتحدة للبيئة لهدر الأغذية (الجزء (ب) من المؤشر).",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_12_4_1",
+   "definition_ar": "",
+   "formula_description_ar": "معدل الامتثال للإبلاغ: عدد التقارير وعمليات إحالة المعلومات المقدمة فعليًا بموجب الاتفاقات البيئية المتعددة الأطراف بشأن النفايات الخطرة والمواد الكيميائية الأخرى، مقسومًا على العدد المطلوب في دورة الإبلاغ، مضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_12_4_2",
+   "definition_ar": "",
+   "formula_description_ar": "نصيب الفرد من النفايات الخطرة المولَّدة (الجزء (أ)): إجمالي النفايات الخطرة المولدة خلال سنة الإبلاغ — النفايات التي تجمعها الخدمات البلدية أو الشركات المتخصصة، والنفايات التي يسلمها المولدون مباشرة إلى مرافق المعالجة أو التخلص، إضافة إلى تقدير للنفايات الخطرة غير المحسوبة، شاملة الصادرات ومستبعدة الواردات — مقسومًا على إجمالي السكان ومضروبًا في 1000 للتعبير عنه بالكيلوغرام للفرد.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_12_5_1",
+   "definition_ar": "",
+   "formula_description_ar": "معدل إعادة التدوير هو كمية المواد المعاد تدويرها مقسومةً على مجموع النفايات الصلبة الحضرية المتولدة، مضروبةً في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_12_6_1",
+   "definition_ar": "",
+   "formula_description_ar": "يُبلَّغ عن المؤشر مباشرة كعدد الشركات التي تنشر تقارير تتعلق بالاستدامة.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_12_7_1",
+   "definition_ar": "",
+   "formula_description_ar": "يُبلَّغ عن هذا المؤشر مباشرةً في صورة درجة تعكس مدى تنفيذ السياسات وخطط العمل المتعلقة بالشراء العمومي المستدام.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_12_8_1",
+   "definition_ar": "",
+   "formula_description_ar": "يُبلَّغ عن هذا المؤشر مباشرةً في صورة درجة تعكس مدى تعميم تعليم المواطنة العالمية والتعليم من أجل التنمية المستدامة في السياسات التعليمية والمناهج الدراسية وتدريب المعلمين وتقييم الطلاب.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_12_A_1",
+   "definition_ar": "",
+   "formula_description_ar": "يُحسب نصيب الفرد من قدرة توليد الطاقة المتجددة المنشأة بقسمة إجمالي القدرة المنشأة لتوليد الطاقة المتجددة على مجموع السكان.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_12_B_1",
+   "definition_ar": "",
+   "formula_description_ar": "عدد جداول المحاسبة السياحية القياسية التي يجمّعها نطاق الاختصاص، من أصل الجداول السبعة التي يغطيها المؤشر الرسمي (جداول حساب السياحة الفرعي والحسابات ذات الصلة بالسياحة في نظام المحاسبة البيئية والاقتصادية)، ويُبلَّغ عنه كحصر مباشر.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_12_C_1",
+   "definition_ar": "",
+   "formula_description_ar": "يُحسب مقدار إعانات الوقود الأحفوري لكل وحدة من الناتج المحلي الإجمالي بقسمة المبلغ الإجمالي لإعانات الوقود الأحفوري (الإنتاج والاستهلاك) على الناتج المحلي الإجمالي، ثم يُضرب الناتج في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_13_1_1",
+   "definition_ar": "",
+   "formula_description_ar": "يُقسم عدد الأشخاص المتوفين والمفقودين ومن تضرروا مباشرة بسبب الكوارث على مجموع السكان، ثم يُضرب الناتج في 000 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_13_1_2",
+   "definition_ar": "",
+   "formula_description_ar": "الدرجة الرسمية لمؤشر سنداي E-1 لاعتماد وتنفيذ الاستراتيجية الوطنية للحد من مخاطر الكوارث: المتوسط الحسابي لدرجات التنفيذ عبر العناصر الرئيسية العشرة للاستراتيجية، على مقياس من 0 إلى 1، كما يُبلَّغ عنها في مرصد إطار سنداي.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_13_1_3",
+   "definition_ar": "",
+   "formula_description_ar": "يُقسم عدد الحكومات المحلية التي تعتمد وتنفذ استراتيجيات محلية للحد من مخاطر الكوارث تتواءم مع الاستراتيجية الوطنية على مجموع عدد الحكومات المحلية، ثم يُضرب الناتج في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_13_2_1",
+   "definition_ar": "",
+   "formula_description_ar": "درجة امتثال تقريبية لإعداد وتقديم تقارير وخطط المناخ المنطبقة على نطاق الاختصاص بموجب اتفاق باريس (تقرير الشفافية لفترة السنتين، والمساهمة المحددة وطنيًا، وخطة التكيف الوطنية، والاستراتيجية طويلة الأجل خفيضة الانبعاثات، وبلاغ التكيف).",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_13_2_2",
+   "definition_ar": "",
+   "formula_description_ar": "يُبلَّغ عن هذا المؤشر مباشرةً في صورة مجموع الانبعاثات السنوية لغازات الدفيئة معبَّرًا عنه بالأطنان من مكافئ ثاني أكسيد الكربون.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_13_3_1",
+   "definition_ar": "",
+   "formula_description_ar": "درجة مركّبة لتعميم التعليم من أجل التنمية المستدامة والمواطنة العالمية، تُحسب بالمتوسط الحسابي لدرجات المكونات الرسمية الأربعة لليونسكو (سياسات التعليم الوطنية، والمناهج الدراسية، وإعداد المعلمين، وتقييم الطلاب)، وكل منها درجة مستمدة من الاستقصاء بين 0 و1.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_13_A_1",
+   "definition_ar": "",
+   "formula_description_ar": "يُبلَّغ عن هذا المؤشر مباشرةً في صورة مبلغ التمويل المناخي المقدَّم والمعبأ بدولارات الولايات المتحدة سنويًا.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_13_B_1",
+   "definition_ar": "",
+   "formula_description_ar": "درجة توافر تقريبية للمساهمات المحددة وطنيًا والاستراتيجيات طويلة الأجل وخطط التكيف الوطنية وبلاغات التكيف المنطبقة على نطاق الاختصاص.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_14_1_1",
+   "definition_ar": "",
+   "formula_description_ar": "يُبلَّغ عن مؤشر التخثث الساحلي (الجزء (أ)) للمياه الساحلية المعنية. يُحسب المؤشر الرسمي نمذجةً من نسب أحمال المغذيات؛ ويُبلَّغ عن كثافة الحطام البلاستيكي (الجزء (ب)) بشكل منفصل.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_14_2_1",
+   "definition_ar": "",
+   "formula_description_ar": "يُبلَّغ عن هذا المؤشر مباشرةً في صورة درجة تعكس تطبيق النُّهج القائمة على مراعاة النظم الإيكولوجية في إدارة المناطق البحرية الخاضعة لنطاق الاختصاص المعني.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_14_3_1",
+   "definition_ar": "",
+   "formula_description_ar": "يُبلَّغ عن هذا المؤشر مباشرةً في صورة متوسط الحموضة البحرية (الرقم الهيدروجيني) المقيس في المجموعة المتفق عليها من المحطات التمثيلية لأخذ العينات.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_14_4_1",
+   "definition_ar": "",
+   "formula_description_ar": "يُقسم عدد الأرصدة السمكية المقيَّمة الموجودة ضمن المستويات المستدامة بيولوجيًا على مجموع عدد الأرصدة السمكية المقيَّمة، ثم يُضرب الناتج في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_14_5_1",
+   "definition_ar": "",
+   "formula_description_ar": "تُقسم مساحة المناطق البحرية المحمية على مجموع المساحة البحرية الخاضعة لنطاق الاختصاص المعني، ثم يُضرب الناتج في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_14_6_1",
+   "definition_ar": "",
+   "formula_description_ar": "يُبلَّغ عن درجة تنفيذ الصكوك الدولية الرامية إلى مكافحة صيد الأسماك غير المشروع وغير المبلغ عنه وغير المنظم على مقياس منظمة الأغذية والزراعة من 1 إلى 5.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_14_7_1",
+   "definition_ar": "",
+   "formula_description_ar": "تُقسم القيمة المضافة لمصائد الأسماك المستدامة على الناتج المحلي الإجمالي، ثم يُضرب الناتج في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_14_A_1",
+   "definition_ar": "",
+   "formula_description_ar": "تُقسم الميزانية البحثية المخصصة للبحوث في مجال التكنولوجيا البحرية على مجموع ميزانية البحوث، ثم يُضرب الناتج في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_14_B_1",
+   "definition_ar": "",
+   "formula_description_ar": "يُبلَّغ عن درجة تطبيق إطار قانوني أو تنظيمي أو سياساتي أو مؤسسي يعترف بحقوق وصول مصايد الأسماك الصغيرة النطاق ويحميها، على مقياس منظمة الأغذية والزراعة من 1 إلى 5.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_14_C_1",
+   "definition_ar": "",
+   "formula_description_ar": "يُبلَّغ عن هذا المؤشر في صورة درجة تقدم تعكس مدى التصديق على الأطر القانونية والسياساتية والمؤسسية المتعلقة بالمحيطات التي تنفذ قانون البحار، وقبول تلك الأطر وتنفيذها.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_15_1_1",
+   "definition_ar": "",
+   "formula_description_ar": "مساحة الغابات مقسومة على مجموع مساحة اليابسة، معبَّرًا عنها كنسبة مئوية.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_15_1_2",
+   "definition_ar": "",
+   "formula_description_ar": "مساحة المواقع الهامة للتنوع البيولوجي لليابسة والمياه العذبة التي تشملها المناطق المحمية مقسومة على مجموع مساحة تلك المواقع الهامة، معبَّرًا عنها كنسبة مئوية.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_15_2_1",
+   "definition_ar": "",
+   "formula_description_ar": "درجة مركّبة تلخص التقدم نحو الإدارة المستدامة للغابات عبر المؤشرات الفرعية الرسمية.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_15_3_1",
+   "definition_ar": "",
+   "formula_description_ar": "مساحة الأراضي المتدهورة مقسومة على مجموع مساحة اليابسة، معبَّرًا عنها كنسبة مئوية.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_15_4_1",
+   "definition_ar": "",
+   "formula_description_ar": "مساحة المواقع المهمة للتنوع البيولوجي الجبلي التي تشملها المناطق المحمية مقسومة على مجموع مساحة تلك المواقع المهمة، معبَّرًا عنها كنسبة مئوية.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_15_4_2",
+   "definition_ar": "",
+   "formula_description_ar": "مؤشر الغطاء الأخضر الجبلي (الجزء (أ)): مساحة الغطاء النباتي الأخضر داخل المناطق الجبلية كنسبة مئوية من إجمالي مساحة المناطق الجبلية، وفق تعريف منظمة الأغذية والزراعة (يشمل الغطاء الأخضر الغابات والشجيرات والمراعي والأراضي الزراعية المصنفة من بيانات الغطاء الأرضي/الاستشعار عن بعد).",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_15_5_1",
+   "definition_ar": "",
+   "formula_description_ar": "يُبلَّغ عنه مباشرةً في صورة قيمة مؤشر القائمة الحمراء المستمدة من التغيرات في حالة خطر انقراض الأنواع.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_15_6_1",
+   "definition_ar": "",
+   "formula_description_ar": "يُبلَّغ عنه في صورة درجة تعكس اعتماد أطر تشريعية وإدارية وسياساتية تكفل تقاسم المنافع الناشئة عن الموارد الجينية على نحو عادل ومنصف.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_15_7_1",
+   "definition_ar": "",
+   "formula_description_ar": "حجم الأحياء البرية المتجر بها التي جرى صيدها أو الاتجار بها على نحو غير مشروع مقسومًا على مجموع الأحياء البرية المتجر بها، معبَّرًا عنه كنسبة مئوية.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_15_8_1",
+   "definition_ar": "",
+   "formula_description_ar": "درجة تعكس ما إذا كانت التشريعات ذات الصلة بمنع الأنواع الغريبة الغازية أو مكافحتها قد اعتُمدت وخُصصت لها موارد كافية.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_15_9_1",
+   "definition_ar": "",
+   "formula_description_ar": "يُبلَّغ عنه في صورة درجة تعكس وضع أهداف وطنية للتنوع البيولوجي ودمج التنوع البيولوجي في نظم المحاسبة والإبلاغ الوطنية.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_15_A_1",
+   "definition_ar": "",
+   "formula_description_ar": "مجموع المساعدة الإنمائية الرسمية المخصصة للتنوع البيولوجي والإيرادات المحقَّقة أو الأموال المجمَّعة من الأدوات الاقتصادية ذات الصلة بالتنوع البيولوجي.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_15_B_1",
+   "definition_ar": "",
+   "formula_description_ar": "مجموع المساعدة الإنمائية الرسمية المخصصة للتنوع البيولوجي والإيرادات المحقَّقة أو الأموال المجمَّعة من الأدوات الاقتصادية ذات الصلة بالتنوع البيولوجي.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_15_C_1",
+   "definition_ar": "",
+   "formula_description_ar": "حجم الأحياء البرية المتجر بها التي جرى صيدها أو الاتجار بها على نحو غير مشروع مقسومًا على مجموع الأحياء البرية المتجر بها، معبَّرًا عنه كنسبة مئوية.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_16_1_1",
+   "definition_ar": "",
+   "formula_description_ar": "يُقسم عدد ضحايا القتل العمد على مجموع السكان، ثم يُضرب الناتج في 000 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_16_1_2",
+   "definition_ar": "",
+   "formula_description_ar": "يُقسم عدد الوفيات المتصلة بالنزاعات على مجموع السكان، ثم يُضرب الناتج في 000 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_16_1_3",
+   "definition_ar": "",
+   "formula_description_ar": "عدد السكان الذين تعرضوا للعنف البدني و/أو النفسي و/أو الجنسي خلال الاثني عشر شهرًا السابقة مقسومًا على مجموع السكان، معبَّرًا عنه كنسبة مئوية.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_16_1_4",
+   "definition_ar": "",
+   "formula_description_ar": "يُقسم عدد المجيبين الذين يشعرون بالأمان عند تجوالهم على الأقدام بمفردهم في المنطقة التي يعيشون فيها بعد حلول الظلام على مجموع عدد المجيبين على الاستقصاء، معبَّرًا عنه كنسبة مئوية.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_16_2_1",
+   "definition_ar": "",
+   "formula_description_ar": "يُقسم عدد الأطفال الذين تتراوح أعمارهم بين سنة واحدة و17 سنة والذين تعرضوا لعقاب بدني و/أو اعتداء نفسي من جانب مقدمي الرعاية في الشهر السابق على مجموع عدد الأطفال في الفئة العمرية نفسها، معبَّرًا عنه كنسبة مئوية.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_16_2_2",
+   "definition_ar": "",
+   "formula_description_ar": "يُقسم عدد ضحايا الاتجار بالبشر على مجموع السكان، ثم يُضرب الناتج في 000 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_16_2_3",
+   "definition_ar": "",
+   "formula_description_ar": "يُقسم عدد الشابات والشبان الذين تتراوح أعمارهم بين 18 و29 سنة والذين تعرضوا للعنف الجنسي قبل بلوغ سن الثامنة عشرة على مجموع السكان في الفئة العمرية نفسها، معبَّرًا عنه كنسبة مئوية.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_16_3_1",
+   "definition_ar": "",
+   "formula_description_ar": "عدد ضحايا العنف خلال الاثني عشر شهرًا السابقة الذين أبلغوا السلطات المختصة أو آليات تسوية النزاعات المعترف بها عمّا تعرضوا له من إيذاء مقسومًا على العدد الإجمالي لضحايا العنف، معبَّرًا عنه كنسبة مئوية.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_16_3_2",
+   "definition_ar": "",
+   "formula_description_ar": "عدد المحتجزين غير المحكوم عليهم مقسومًا على مجموع السجناء، معبَّرًا عنه كنسبة مئوية.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_16_3_3",
+   "definition_ar": "",
+   "formula_description_ar": "عدد الأشخاص الذين عانوا من نزاع في العامين الماضيين واستفادوا من آلية رسمية أو غير رسمية لتسوية المنازعات مقسومًا على العدد الإجمالي للأشخاص الذين عانوا من نزاع، معبَّرًا عنه كنسبة مئوية.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_16_4_1",
+   "definition_ar": "",
+   "formula_description_ar": "القيمة الإجمالية للتدفقات المالية غير المشروعة محسوبةً كمجموع التدفقات المالية غير المشروعة الداخلة والخارجة، بالقيمة الحالية لدولارات الولايات المتحدة.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_16_4_2",
+   "definition_ar": "",
+   "formula_description_ar": "عدد الأسلحة المضبوطة أو المعثور عليها أو المسلَّمة التي جرى التحري عن مصدرها غير المشروع/ظروفها أو التثبت من ذلك مقسومًا على العدد الإجمالي للأسلحة المضبوطة أو المعثور عليها أو المسلَّمة، معبَّرًا عنه كنسبة مئوية.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_16_5_1",
+   "definition_ar": "",
+   "formula_description_ar": "يُقسم عدد الأشخاص الذين دفعوا رشوة لمسؤول حكومي أو طُلب منهم دفع رشوة خلال الاثني عشر شهرًا السابقة على عدد الأشخاص الذين اتصلوا مرة واحدة على الأقل بمسؤول حكومي خلال الفترة نفسها، ثم يُضرب الناتج في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_16_5_2",
+   "definition_ar": "",
+   "formula_description_ar": "يُقسم عدد الأعمال التجارية التي دفعت رشوة لمسؤول حكومي أو طُلب منها دفع رشوة خلال الاثني عشر شهرًا السابقة على عدد الأعمال التجارية التي اتصلت مرة واحدة على الأقل بمسؤول حكومي خلال الفترة نفسها، ثم يُضرب الناتج في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_16_6_1",
+   "definition_ar": "",
+   "formula_description_ar": "تُقسم النفقات الحكومية الرئيسية الفعلية على الميزانية الأصلية المعتمدة للفترة والقطاع نفسيهما، ثم يُضرب الناتج في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_16_06_02",
+   "definition_ar": "حصة السكان المشمولين بالاستقصاء الراضين عن تجربتهم الأخيرة في الاستفادة من الخدمات العامة.",
+   "formula_description_ar": "عدد مستخدمي الخدمات العامة الراضين مقسومًا على عدد المجيبين على الاستقصاء، مضروبًا في 100.",
+   "disaggregation_ar": [
+    "نوع الخدمة",
+    "الجنس",
+    "العمر",
+    "الإعاقة",
+    "الدخل حيثما توافر"
+   ],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_16_7_1",
+   "definition_ar": "",
+   "formula_description_ar": "الطريقة الرسمية: تُقسم حصة الفئة المستهدفة من المناصب في المؤسسة (مثل المقاعد المشغولة في الهيئة التشريعية مقسومة على إجمالي المقاعد) على حصة الفئة نفسها من السكان في سن الأهلية أو أعلى. تشير النسبة 1 إلى تمثيل متناسب، وما دونها إلى تمثيل ناقص، وما فوقها إلى تمثيل زائد.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_16_7_2",
+   "definition_ar": "",
+   "formula_description_ar": "يُقسم عدد المجيبين على الاستقصاء الذين يعتقدون أن صنع القرار عملية شاملة للجميع وملبية للاحتياجات على العدد الإجمالي للمجيبين على الاستقصاء، ثم يُضرب الناتج في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_16_8_1",
+   "definition_ar": "",
+   "formula_description_ar": "بالنسبة لمنظمة دولية معينة، تُقسم حقوق التصويت التي تملكها البلدان النامية على إجمالي حقوق التصويت في تلك المنظمة، ثم يُضرب الناتج في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_16_9_1",
+   "definition_ar": "",
+   "formula_description_ar": "يُقسم عدد الأطفال دون سن الخامسة الذين سُجلت ولاداتهم لدى سلطة القيد المدني على العدد الإجمالي للأطفال دون سن الخامسة، ثم يُضرب الناتج في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_16_10_1",
+   "definition_ar": "",
+   "formula_description_ar": "العدد الإجمالي لما تم التحقق منه من حالات القتل والاختطاف والاختفاء القسري والاحتجاز التعسفي والتعذيب للصحفيين والعاملين في الوسط الإعلامي والنقابيين والمدافعين عن حقوق الإنسان خلال الاثني عشر شهرًا السابقة.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_16_10_2",
+   "definition_ar": "",
+   "formula_description_ar": "يُبلَّغ عن درجة نوعية تعكس اعتماد وتنفيذ الضمانات الدستورية و/أو القانونية و/أو السياساتية لحق الجمهور في الاطلاع على المعلومات في نطاق الاختصاص.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_16_A_1",
+   "definition_ar": "",
+   "formula_description_ar": "يُبلَّغ عن درجة امتثال تعكس وجود مؤسسة وطنية مستقلة لحقوق الإنسان وحالة اعتمادها وفقًا لمبادئ باريس.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_16_B_1",
+   "definition_ar": "",
+   "formula_description_ar": "يُقسم عدد المجيبين على الاستقصاء الذين أبلغوا عن تعرضهم شخصيًا لممارسات تمييزية أو تحرش خلال الاثني عشر شهرًا السابقة على أساس محظور من أسباب التمييز على العدد الإجمالي للمجيبين على الاستقصاء، ثم يُضرب الناتج في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_17_1_1",
+   "definition_ar": "",
+   "formula_description_ar": "يُقسم مجموع الإيرادات الحكومية على الناتج المحلي الإجمالي للفترة نفسها، ثم يُضرب الناتج في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_17_1_2",
+   "definition_ar": "",
+   "formula_description_ar": "تُقسم الإيرادات الضريبية المحلية على مجموع نفقات الميزانية المحلية للفترة نفسها، ثم يُضرب الناتج في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_17_2_1",
+   "definition_ar": "",
+   "formula_description_ar": "يُقسم صافي المساعدة الإنمائية الرسمية المصروفة على الدخل القومي الإجمالي للجهة المانحة للفترة نفسها، ثم يُضرب الناتج في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_17_3_1",
+   "definition_ar": "",
+   "formula_description_ar": "تُجمع تدفقات المتحصلات الإجمالية الستة المحددة في إطار القياس المشترك بين منظمة التعاون والتنمية في الميدان الاقتصادي والأونكتاد: المنح الرسمية للتنمية المستدامة، والقروض الرسمية الميسرة للتنمية المستدامة، والقروض الرسمية غير الميسرة للتنمية المستدامة، وتدفقات الاستثمار الأجنبي المباشر الواردة, والتمويل الخاص المحشود بتدخلات رسمية، والمنح الخاصة، معبرًا عنها جميعًا بالدولار الأمريكي.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_17_3_2",
+   "definition_ar": "",
+   "formula_description_ar": "يُقسم حجم التحويلات المالية الشخصية المتلقاة على الناتج المحلي الإجمالي للفترة نفسها، ثم يُضرب الناتج في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_17_4_1",
+   "definition_ar": "",
+   "formula_description_ar": "يُقسم مجموع مدفوعات خدمة الدين على قيمة صادرات السلع والخدمات والدخل الأولي للفترة نفسها، ثم يُضرب الناتج في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_17_5_1",
+   "definition_ar": "",
+   "formula_description_ar": "يُبلَّغ عن درجة تعكس ما إذا كان نطاق الاختصاص قد اعتمد نظامًا لتشجيع الاستثمار لصالح البلدان النامية، بما فيها أقل البلدان نموًا، ويقوم بتنفيذه.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_17_6_1",
+   "definition_ar": "",
+   "formula_description_ar": "عدد الاشتراكات في النطاق العريض الثابت مقسومًا على مجموع السكان ومضروبًا في 100 للتعبير عن عدد الاشتراكات لكل 100 من السكان.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_17_7_1",
+   "definition_ar": "",
+   "formula_description_ar": "المبلغ الإجمالي المبلَّغ عنه من التمويل المعتمد أو المصروف خلال الفترة من أجل تعزيز تطوير التكنولوجيات السليمة بيئيًا ونقلها ونشرها وانتشارها.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_17_8_1",
+   "definition_ar": "",
+   "formula_description_ar": "عدد الأفراد الذين استخدموا الإنترنت خلال الفترة المرجعية مقسومًا على مجموع السكان ومضروبًا في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_17_9_1",
+   "definition_ar": "",
+   "formula_description_ar": "القيمة الدولارية الإجمالية للمساعدة الإنمائية الرسمية الملتزم بها للبلدان النامية خلال الفترة المرجعية.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_17_10_1",
+   "definition_ar": "",
+   "formula_description_ar": "يُبلَّغ عن متوسط معدل التعريفات الجمركية المرجح بحجم التجارة المطبق على جميع المنتجات والشركاء التجاريين، كما تحسبه الجهة الجمركية أو التجارية المختصة.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_17_11_1",
+   "definition_ar": "",
+   "formula_description_ar": "تُقسم قيمة صادرات البلدان النامية (أو نطاق الاختصاص المبلِّغ) على قيمة مجموع الصادرات العالمية، ثم يُضرب الناتج في 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_17_12_1",
+   "definition_ar": "",
+   "formula_description_ar": "يُبلَّغ عن متوسط معدل التعريفات الجمركية المرجح بحجم التجارة الذي تواجهه صادرات البلدان النامية وأقل البلدان نموًا والدول الجزرية الصغيرة النامية، كما تحسبه الجهة الجمركية أو التجارية المختصة.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_17_13_1",
+   "definition_ar": "",
+   "formula_description_ar": "يُبلَّغ عن مؤشر مركّب للوحة متابعة حالة الاقتصاد الكلي يلخص أهم مقاييس استقرار الاقتصاد الكلي في نطاق الاختصاص.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_17_14_1",
+   "definition_ar": "",
+   "formula_description_ar": "يُبلَّغ عن درجة من 0 إلى 100 تعكس مدى وجود آليات لتعزيز اتساق السياسات من أجل التنمية المستدامة في نطاق الاختصاص.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_17_15_1",
+   "definition_ar": "",
+   "formula_description_ar": "يُحسب متوسط النسب المئوية للمكونات الرسمية الثلاثة: حصة أهداف التدخلات الإنمائية الجديدة المستمدة من أطر النتائج المملوكة للبلد، وحصة مؤشرات نتائجها المستمدة من تلك الأطر، وحصة مؤشرات النتائج التي تُرصد باستخدام البيانات والنظم الإحصائية الحكومية. ويعبّر المتوسط عن مدى الاستخدام على مقياس من 0 إلى 100.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_17_16_1",
+   "definition_ar": "",
+   "formula_description_ar": "يُبلَّغ عن درجة تعكس ما إذا كان نطاق الاختصاص يبلغ عن إحراز تقدم في أطر رصد فعالية التنمية لأصحاب المصلحة المتعددين الداعمة لتحقيق أهداف التنمية المستدامة.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_17_17_1",
+   "definition_ar": "",
+   "formula_description_ar": "يُبلَّغ عن المبلغ الإجمالي بدولارات الولايات المتحدة المرصود للشراكات بين القطاعين العام والخاص في مجال البنى التحتية خلال الفترة المرجعية.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_17_18_1",
+   "definition_ar": "",
+   "formula_description_ar": "يُبلَّغ عن المؤشر المركب للقدرة الإحصائية الخاص بالنظام الإحصائي لنطاق الاختصاص.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_17_18_2",
+   "definition_ar": "",
+   "formula_description_ar": "يُبلَّغ عن درجة امتثال تعكس ما إذا كانت التشريعات الإحصائية الوطنية تتقيد بالمبادئ الأساسية للإحصاءات الرسمية.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_17_18_3",
+   "definition_ar": "",
+   "formula_description_ar": "يُبلَّغ عن درجة تعكس ما إذا كانت توجد خطة إحصائية وطنية ممولة بالكامل وقيد التنفيذ.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_17_19_1",
+   "definition_ar": "",
+   "formula_description_ar": "يُبلَّغ عن القيمة الدولارية الإجمالية لجميع الموارد المتاحة لتعزيز القدرات الإحصائية خلال الفترة المرجعية.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_SDG_INDEX_17_19_2",
+   "definition_ar": "",
+   "formula_description_ar": "يُجمع معياران ثنائيان يعكسان جزأي المؤشر الرسمي: (أ) إجراء تعداد واحد على الأقل للسكان والمساكن خلال السنوات العشر الأخيرة (1 عند التحقق و0 عند عدمه)، و(ب) بلوغ تسجيل المواليد 100 في المائة وتسجيل الوفيات 80 في المائة على الأقل (1 عند التحقق و0 عند عدمه)، لتنتج درجة امتثال بين 0 و2.",
+   "disaggregation_ar": [],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_UMF_WATER_QUALITY_01",
+   "definition_ar": "حصة عينات جودة مياه الشرب المستوفية لمعيار السلامة المعمول به.",
+   "formula_description_ar": "عدد عينات مياه الشرب المجتازة للفحص مقسومًا على العدد الإجمالي للعينات، مضروبًا في 100.",
+   "disaggregation_ar": [
+    "موقع أخذ العينات",
+    "شبكة المياه",
+    "المتغير المقيس"
+   ],
+   "assumptions_ar": []
+  },
+  {
+   "indicator_id": "OKB_UMF_RENEWABLE_ENERGY_01",
+   "definition_ar": "حصة الطاقة المتجددة من الاستهلاك النهائي للطاقة.",
+   "formula_description_ar": "استهلاك الطاقة المتجددة مقسومًا على إجمالي الاستهلاك النهائي للطاقة، مضروبًا في 100.",
+   "disaggregation_ar": [
+    "ناقل الطاقة",
+    "القطاع"
+   ],
+   "assumptions_ar": []
+  }
+ ]
+}

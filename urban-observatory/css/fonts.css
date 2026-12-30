@@ -1,0 +1,23 @@
+/* SPDX-FileCopyrightText: 2026 Mohamed Abdelrahman Ebrahim
+   SPDX-License-Identifier: MIT */
+
+/* Local fonts — no network requests.
+   Cairo for Arabic, Inter for Latin text and all numerals. */
+
+@font-face {
+  font-family: 'Cairo';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("../assets/fonts/Cairo-Arabic-400-800.woff2") format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+08E3-08FF, U+200C-200E, U+2010-2011, U+FB50-FDFF, U+FE70-FEFC;
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("../assets/fonts/Inter-Latin-400-800.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+00D7, U+2000-206F, U+20AC, U+2122, U+2190-21FF, U+2212, U+2260-2265, U+25B2, U+25B4, U+25BC, U+25BE, U+FEFF, U+FFFD;
+}

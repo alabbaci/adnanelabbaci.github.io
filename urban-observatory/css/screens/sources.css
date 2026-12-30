@@ -1,0 +1,64 @@
+/* SPDX-FileCopyrightText: 2026 Mohamed Abdelrahman Ebrahim
+   SPDX-License-Identifier: MIT */
+
+/* ============================================================
+   Sources and license: the published/computed table, one card per dataset,
+   the notes on comparing years, the application's license.
+   ============================================================ */
+
+.src-section { margin-top: var(--section-gap); }
+.src-screen .page-head + .src-section { margin-top: 0; }
+.src-head { display: flex; flex-direction: column; gap: 4px; margin-bottom: var(--s-4); }
+.src-head .card-sub { font-size: var(--fs-small); max-width: 80ch; }
+.src-screen [data-src] { scroll-margin-top: var(--s-6); }
+
+/* the table */
+.src-values td { vertical-align: top; }
+.src-values td.key { min-width: 170px; }
+.src-values td.key a:hover { color: var(--accent); }
+.src-values td:nth-child(2), .src-values td:nth-child(3) { width: 33%; }
+.src-values tr.is-target td { background: var(--accent-soft); }
+.src-how { margin: 4px 0 0; font-size: 13px; line-height: 1.7; color: var(--ink-dim); text-wrap: pretty; }
+.src-values .origin { color: var(--ink); }
+.src-inputs { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.src-input { font-size: 13px; font-weight: 600; line-height: 1.5; color: var(--accent); }
+.src-input:hover, .src-ext:hover span { text-decoration: underline; text-underline-offset: 3px; }
+
+/* the dataset cards */
+/* two columns the cards fill in turn: one long card (four BBGA codes) stands beside three short ones */
+.src-cards { columns: 2; column-gap: var(--gap); }
+.src-cards > * { break-inside: avoid; margin-bottom: var(--gap); }
+.src-card { display: flex; flex-direction: column; gap: var(--s-4); min-width: 0; }
+.src-card .card-title { margin-bottom: 2px; }
+.src-facts { margin: 0; }
+.src-facts > div { display: grid; grid-template-columns: minmax(0, 0.32fr) minmax(0, 1fr); gap: 12px; padding: 7px 0; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.65; }
+.src-facts > div:first-child { border-top: none; }
+.src-facts dt { color: var(--ink-dim); }
+.src-facts dd { margin: 0; min-width: 0; color: var(--ink-hi); display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; }
+.src-facts dd > p { flex-basis: 100%; margin: 0; }
+.src-ext { display: inline-flex; align-items: baseline; gap: 5px; min-width: 0; font-weight: 600; color: var(--accent); }
+.src-ext .ico { width: 12px; height: 12px; flex: none; align-self: center; opacity: 0.75; }
+.src-url span { overflow-wrap: anywhere; }
+.src-code { font-family: var(--f-mono); font-size: 12px; overflow-wrap: anywhere; }
+.src-items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s-4); }
+.src-items > li { padding: var(--s-4); border-radius: var(--radius); background: var(--bg-soft); border: 1px solid var(--line); }
+.src-items > li.is-target, .src-card.is-target { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.src-items h4 { margin: 0 0 4px; font-size: 14.5px; font-weight: 800; color: var(--ink-hi); }
+.src-note { margin: 8px 0 0; font-size: 13px; line-height: 1.75; color: var(--ink-dim); text-wrap: pretty; }
+.src-card > .src-note { margin: 0; }
+.src-lead { margin: 0; font-size: 15px; line-height: 1.8; color: var(--ink-hi); text-wrap: pretty; }
+.src-files { gap: 8px 24px; }
+.src-own { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 6px 24px; font-size: 13px; line-height: 1.65; }
+.src-own a { font-weight: 600; color: var(--accent); }
+.src-own .src-code { color: var(--ink-dim); white-space: nowrap; }
+
+@media (max-width: 1100px) { .src-cards { columns: 1; } }
+@media (max-width: 760px) {
+  /* a value per block: its name, then district, city, inputs, each under its column's name */
+  .src-values, .src-values tbody, .src-values tr, .src-values td { display: block; width: auto !important; min-width: 0 !important; }
+  .src-values thead { display: none; }
+  .src-values tr:not(.group) { padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  .src-values tr:not(.group) td { height: auto; padding: 4px 0; border: 0; }
+  .src-values td[data-label]::before { content: attr(data-label); display: block; font-size: 12.5px; color: var(--ink-faint); }
+  .src-facts > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}

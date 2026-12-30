@@ -1,0 +1,285 @@
+Sources of the Dakhla data
+Urban Observatory for Dakhla, https://alabbaci.github.io/adnanelabbaci.github.io/urban-observatory/
+
+Where the numbers and map layers in this folder come from, under which
+license, and which values the Urban Observatory computed. Licenses checked on
+the providers' pages on 2026-12-30. The site's MIT license does not cover this
+data. The same list, in Arabic and English:
+https://alabbaci.github.io/adnanelabbaci.github.io/urban-observatory/?lang=en#/sources
+
+------------------------------------------------------------------------------
+Inputs
+------------------------------------------------------------------------------
+
+Population and households, 2024 census, 2024
+  Provider      Haut-Commissariat au Plan (HCP), Morocco
+  Dataset       Recensement général de la population et de l'habitat (RGPH)
+                2024
+  Code          Population légale, Dakhla (municipalité)
+  Address       https://www.hcp.ma/file/242341/
+  Page          https://communes.pages.dev/
+  Retrieved     2026-12-30
+  License       CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+  Confirmed at  https://www.hcp.ma/Conditions-generales-d-utilisation-Version-1-0_a2194.html
+  Note          Legal population on 1 September 2024: 165,463 people and
+                45,401 households. Read through a cleaned copy of HCP's files
+                (communes.pages.dev). Without the groups counted separately
+                the municipal population is 161,723.
+
+Population and households, 2014 census, 2014
+  Provider      Haut-Commissariat au Plan (HCP), Morocco
+  Dataset       Recensement général de la population et de l'habitat (RGPH)
+                2014
+  Code          Population légale, Dakhla (municipalité)
+  Address       https://www.hcp.ma/file/230057/
+  Page          https://communes.pages.dev/
+  Retrieved     2026-12-30
+  License       CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+  Confirmed at  https://www.hcp.ma/Conditions-generales-d-utilisation-Version-1-0_a2194.html
+  Note          106,277 people and 25,469 households on 1 September 2014. Used
+                with the 2024 census to estimate the years in between.
+
+Running water and waste disposal, 2024 census, 2024
+  Provider      Haut-Commissariat au Plan (HCP), Morocco
+  Dataset       RGPH 2024, Indicateurs démographiques et socioéconomiques
+  Code          Eau courante · Mode d'évacuation des déchets ménagers
+  Address       https://www.hcp.ma/file/242671/
+  Page          https://communes.pages.dev/
+  Retrieved     2026-12-30
+  License       CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+  Confirmed at  https://www.hcp.ma/Conditions-generales-d-utilisation-Version-1-0_a2194.html
+  Note          Shares from a sample of 20% of households: 98.4% have running
+                water, 82.5% use a municipal bin and 14.2% a collection truck.
+
+Road deaths, 2020–2024
+  Provider      Agence Nationale de la Sécurité Routière (NARSA), with the
+                Centre National d'Études et de Recherches Routières (CNER)
+  Dataset       Recueil des statistiques des accidents corporels de la
+                circulation
+  Code          Agglomérations: Dakhla, tués
+  Address       https://www.cner.ma/Recueils-Accidents/Recueil-2024.pdf
+  Files         Recueil-2020.pdf, Recueil-2021.pdf, Recueil-2022.pdf,
+                Recueil-2023.pdf, Recueil-2024.pdf
+  Page          https://www.cner.ma/
+  Retrieved     2026-12-30
+  License       No license stated, https://www.cner.ma/
+  Confirmed at  https://www.cner.ma/
+  Note          Deaths in crashes inside the agglomeration of Dakhla. The
+                provider states no license; five figures are quoted here with
+                their source.
+
+Boundary of the municipality
+  Provider      Overture Maps Foundation, from OpenStreetMap contributors
+  Dataset       Overture Maps 2026-12-16.0
+  Code          division_area: locality, Dakhla
+  Address       s3://overturemaps-us-west-2/release/2026-12-16.0/theme=divisions/type=division_area/
+  Page          https://docs.overturemaps.org/guides/divisions/
+  Retrieved     2026-12-30
+  License       ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+  Confirmed at  https://docs.overturemaps.org/attribution/
+  Note          57.62 km² of land. This is OpenStreetMap's boundary, not an
+                official document.
+
+Roads and land use
+  Provider      Overture Maps Foundation, from OpenStreetMap contributors
+  Dataset       Overture Maps 2026-12-16.0
+  Code          segment · land_use
+  Address       s3://overturemaps-us-west-2/release/2026-12-16.0/theme=transportation/
+                · theme=base/
+  Page          https://docs.overturemaps.org/guides/
+  Retrieved     2026-12-30
+  License       ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+  Confirmed at  https://docs.overturemaps.org/attribution/
+  Note          The main roads cut the 16 districts used here, which are a
+                frame for analysis and not an administrative division. The
+                mapped parks and squares come from here too.
+
+Buildings and their floors
+  Provider      Overture Maps Foundation, from OpenStreetMap and Microsoft
+  Dataset       Overture Maps 2026-12-16.0
+  Code          building: num_floors
+  Address       s3://overturemaps-us-west-2/release/2026-12-16.0/theme=buildings/type=building/
+  Page          https://docs.overturemaps.org/guides/buildings/
+  Retrieved     2026-12-30
+  License       ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+  Confirmed at  https://docs.overturemaps.org/attribution/
+  Note          4,041 buildings inside the municipality, 864 with a floor
+                count or height; the rest are given two floors. The map is
+                incomplete, above all in Ennahda, where most of the
+                neighbourhood is missing.
+
+Built-up land and the ground picture, 2020–2024, 2026
+  Provider      European Union, Copernicus programme, through Microsoft
+                Planetary Computer
+  Dataset       Sentinel-2 L2A
+  Code          B02 · B03 · B04 · B08
+  Address       https://planetarycomputer.microsoft.com/api/stac/v1/collections/sentinel-2-l2a
+  Page          https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-data/sentinel-2
+  Retrieved     2026-12-30
+  License       Copernicus Sentinel data terms,
+                https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice
+  Confirmed at  https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice
+  Note          One image in late November or December of each year, and the
+                image of 9 December 2026 for the simulation's ground. Contains
+                modified Copernicus Sentinel data.
+
+Annual mean PM2.5, 0.01° grid, 2020–2024
+  Provider      Atmospheric Composition Analysis Group (ACAG), Washington
+                University in St. Louis
+  Dataset       SatPM2.5 V6.GL.03
+  Code          CNNPM25, Annual, AF
+  Address       https://satpmdata.s3.amazonaws.com/index.html
+  Files         V6GL03.CNNPM25.AF.202001-202012.nc,
+                V6GL03.CNNPM25.AF.202101-202112.nc,
+                V6GL03.CNNPM25.AF.202201-202212.nc,
+                V6GL03.CNNPM25.AF.202301-202312.nc,
+                V6GL03.CNNPM25.AF.202401-202412.nc
+  Page          https://www.satpm.org/v6-gl-03
+  Retrieved     2026-12-30
+  License       CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+  Confirmed at  https://www.satpm.org/v6-gl-03
+  Note          Estimated from satellites and a model; no monitor in Dakhla
+                publishes PM2.5. Open estimates are far apart: 14 here for
+                2024, 21 in the same group's other product (V5.GL.07.02) and
+                46 in the CAMS model. All are above the WHO guideline (5).
+
+Basemap
+  Provider      OpenStreetMap contributors, through OpenFreeMap and
+                OpenMapTiles
+  Dataset       OpenStreetMap
+  Code          OpenMapTiles schema
+  Address       https://tiles.openfreemap.org/planet
+  Page          https://openfreemap.org/
+  Retrieved     not recorded
+  License       ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+  Confirmed at  https://www.openstreetmap.org/copyright
+  Note          Loaded when the map is opened, for display only; no indicator
+                uses it.
+
+------------------------------------------------------------------------------
+Published or computed
+------------------------------------------------------------------------------
+
+Total urban population (VAR_POP_TOTAL)
+  Districts     computed by the Urban Observatory. The city total split by
+                dwelling floor area: the roofs mapped in the district, or its
+                built-up area seen by Sentinel-2 where the map is incomplete,
+                times the usual number of floors. The same split serves every
+                year.
+  Whole city    computed by the Urban Observatory. Published for 2024. For
+                2020 to 2023, worked out from the 2014 and 2024 censuses at a
+                constant yearly rate.
+  From          Population and households, 2024 census; Population and
+                households, 2014 census; Built-up land and the ground picture;
+                Buildings and their floors; Roads and land use
+
+Total households (VAR_HOUSEHOLDS_TOTAL)
+  Districts     computed by the Urban Observatory. The city total split by
+                dwelling floor area: the roofs mapped in the district, or its
+                built-up area seen by Sentinel-2 where the map is incomplete,
+                times the usual number of floors. The same split serves every
+                year.
+  Whole city    computed by the Urban Observatory. Published for 2024. For
+                2020 to 2023, worked out from the 2014 and 2024 censuses at a
+                constant yearly rate.
+  From          Population and households, 2024 census; Population and
+                households, 2014 census; Built-up land and the ground picture;
+                Buildings and their floors; Roads and land use
+
+Urban area (VAR_URBAN_AREA_SQKM)
+  Districts     computed by the Urban Observatory. Measured on the district's
+                outline.
+  Whole city    computed by the Urban Observatory. Sum of the 16 districts,
+                which is all the land of the municipality, built on or not.
+  From          Boundary of the municipality; Roads and land use
+
+Public green/open space area (VAR_GREEN_SPACE_SQM)
+  Districts     computed by the Urban Observatory. Parks, gardens,
+                playgrounds, recreation grounds, lawns and squares drawn on
+                the map in December 2026, applied to every year. Sports
+                pitches are left out. A district with nothing mapped, or with
+                fewer than 1,000 residents, stays blank.
+  Whole city    computed by the Urban Observatory. All such spaces mapped in
+                the municipality in December 2026, applied to every year. What
+                is not on the map is not counted, so the true figure is
+                probably higher.
+  From          Roads and land use
+
+Households connected to safe water service (VAR_WATER_CONNECTED_HH)
+  Districts     No district figure exists, so districts stay blank.
+  Whole city    computed by the Urban Observatory. The census share of
+                households with running water (98.4%) times all households.
+                The census does not test the water's quality.
+  From          Running water and waste disposal, 2024 census; Population and
+                households, 2024 census
+
+Households served by waste collection (VAR_WASTE_COLLECTED_HH)
+  Districts     No district figure exists, so districts stay blank.
+  Whole city    computed by the Urban Observatory. The census shares of
+                households using a municipal bin (82.5%) or a collection truck
+                (14.2%) times all households.
+  From          Running water and waste disposal, 2024 census; Population and
+                households, 2024 census
+
+Road traffic fatalities (VAR_TRAFFIC_FATALITIES)
+  Districts     No district figure exists, so districts stay blank.
+  Whole city    published by the provider.
+  From          Road deaths
+
+Annual PM2.5 average (VAR_PM25_ANNUAL)
+  Districts     computed by the Urban Observatory. Mean of the 0.01° cells on
+                the district's land, weighted by area. Cells are about 1 km
+                wide, so small neighbouring districts share them.
+  Whole city    computed by the Urban Observatory. Mean of the 16 districts,
+                weighted by their estimated population.
+  From          Annual mean PM2.5, 0.01° grid; Boundary of the municipality;
+                Population and households, 2024 census; Population and
+                households, 2014 census
+
+------------------------------------------------------------------------------
+Comparing years
+------------------------------------------------------------------------------
+
+People were counted in 2014 and 2024. The years between follow a constant
+rate, split over the districts in the same proportions, so every district
+grows alike by construction. It does not show that one grew faster than
+another.
+
+Green and open space comes from one map (December 2026), applied to every
+year. A change per person comes from the population figures, not from the
+parks.
+
+Open estimates of PM2.5 in Dakhla differ from each other by more than a factor
+of two, far more than the difference between years or districts. Read the
+general level, not small differences.
+  https://www.satpm.org/v6-gl-03
+
+------------------------------------------------------------------------------
+Files made from OpenStreetMap
+------------------------------------------------------------------------------
+
+Contains information from OpenStreetMap, which is made available under the
+Open Database License (ODbL) 1.0. (c) OpenStreetMap contributors,
+https://www.openstreetmap.org/copyright. The data files below are extracts of
+that database and are available under the same license:
+https://opendatacommons.org/licenses/odbl/1-0/
+
+  cities/dakhla/areas.geojson
+  cities/dakhla/land.geojson
+  cities/dakhla/layers/parks.geojson
+  cities/dakhla/layers/buildings/
+  cities/dakhla/layers/twin/roads.json
+  cities/dakhla/layers/twin/water.json
+  cities/dakhla/layers/twin/green.json
+
+Map credit: OpenFreeMap (c) OpenMapTiles Data from OpenStreetMap
+  https://openfreemap.org  https://openmaptiles.org
+  https://www.openstreetmap.org/copyright
+
+------------------------------------------------------------------------------
+Files made from Sentinel-2
+------------------------------------------------------------------------------
+
+Contains modified Copernicus Sentinel data 2026.
+
+  cities/dakhla/layers/twin/basemap.jpg

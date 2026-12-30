@@ -1,0 +1,210 @@
+<!doctype html>
+<!-- SPDX-FileCopyrightText: 2026 Mohamed Abdelrahman Ebrahim
+     SPDX-License-Identifier: MIT -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>One city, three rulebooks · Dakhla's air · Urban Observatory</title>
+<meta name="description" content="Dakhla's 16 districts, annual PM2.5 2020–2024, against the EU 2030 limit, the US EPA standard and the WHO guideline.">
+<meta property="og:title" content="One city, three rulebooks">
+<meta property="og:description" content="Dakhla's air against the EU 2030 limit, the US EPA standard and the WHO guideline: 16 districts, open data.">
+<meta property="og:image" content="https://alabbaci.github.io/adnanelabbaci.github.io/urban-observatory/stories/air/og.jpg">
+<meta property="og:url" content="https://alabbaci.github.io/adnanelabbaci.github.io/urban-observatory/stories/air/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;&lt;circle cx='16' cy='16' r='13' fill='none' stroke='%233552c4' stroke-width='3'/&gt;&lt;circle cx='16' cy='16' r='5' fill='%233552c4'/&gt;&lt;/svg&gt;" />
+<meta name="author" content="Mohamed Abdelrahman Ebrahim">
+<script type="importmap">{"imports":{
+  "three": "../../vendor/three/three.module.js",
+  "three/addons/": "../../vendor/three/addons/"
+}}</script>
+<style>
+  @font-face { font-family: "Cairo"; font-weight: 400 800; src: url("../../assets/fonts/Cairo-Arabic-400-800.woff2") format("woff2");
+    unicode-range: U+0600-06FF, U+0750-077F, U+08E3-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+  @font-face { font-family: "Inter"; font-weight: 400 800; src: url("../../assets/fonts/Inter-Latin-400-800.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+00B2-00B3, U+00B5, U+00D7, U+2000-206F, U+2190-21FF, U+2212, U+2260-2265; }
+  :root { --ink: #f4f6ff; --dim: rgba(222, 230, 255, 0.64); --faint: rgba(222, 230, 255, 0.4); --hot: #ff6a5c; --cool: #bfe6ff; --amber: #ffc27a;
+          --edge: rgba(190, 210, 255, 0.16); font-family: "Inter", "Cairo", system-ui, sans-serif; }
+  html, body { margin: 0; height: 100%; background: #04060d; overflow: hidden; color: var(--ink); }
+  canvas { display: block; }
+  .num { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+
+  /* what we are looking at, and when */
+  #panel { position: absolute; top: 0; bottom: 0; inset-inline-start: 0; width: 360px; pointer-events: none;
+           background: linear-gradient(to right, rgba(4, 6, 13, 0.82), rgba(4, 6, 13, 0.62) 70%, rgba(4, 6, 13, 0)); }
+  html[dir=rtl] #panel { background: linear-gradient(to left, rgba(4, 6, 13, 0.82), rgba(4, 6, 13, 0.62) 70%, rgba(4, 6, 13, 0)); }
+  #panelR { position: absolute; top: 0; inset-inline-end: 0; width: 620px; height: 330px; pointer-events: none;
+            background: radial-gradient(ellipse 100% 100% at 100% 0%, rgba(4, 6, 13, 0.86), rgba(4, 6, 13, 0.6) 55%, rgba(4, 6, 13, 0) 100%); }
+  html[dir=rtl] #panelR { background: radial-gradient(ellipse 100% 100% at 0% 0%, rgba(4, 6, 13, 0.86), rgba(4, 6, 13, 0.6) 55%, rgba(4, 6, 13, 0) 100%); }
+  #eyebrow { position: absolute; top: 26px; inset-inline-start: 30px; opacity: 0; transition: opacity 0.8s; }
+  #eyebrow.on { opacity: 1; }
+  #eyebrow .t { font: 600 14px "Inter", "Cairo", sans-serif; color: var(--dim); letter-spacing: 0.01em; }
+  #year { font: 800 clamp(44px, 5vw, 76px)/1 "Inter", sans-serif; color: var(--ink); margin-top: 6px; letter-spacing: -0.02em; }
+
+  /* the gauge: districts on one axis, the city mean, the limit in force */
+  #gauge { position: absolute; top: 150px; inset-inline-start: 30px; width: 300px; opacity: 0; transition: opacity 0.8s; }
+  #gauge.on { opacity: 1; }
+  #gauge svg { width: 320px; height: 390px; overflow: visible; direction: ltr; }
+  #gauge .axis { stroke: rgba(200, 215, 255, 0.35); stroke-width: 1; }
+  #gauge .tick, #gauge .unit { fill: rgba(222, 230, 255, 0.45); font: 600 11px "Inter", sans-serif; }
+  #gauge .rulemark line { stroke: rgba(200, 225, 255, 0.28); stroke-width: 1; stroke-dasharray: 3 4; }
+  #gauge .rulemark text { fill: rgba(222, 230, 255, 0.45); font: 700 11.5px "Inter", sans-serif; }
+  #gauge .rulemark.past text { fill: rgba(255, 150, 140, 0.6); }
+  #gauge .rulemark.active text { fill: #fff; font-size: 13px; }
+  #gauge .rulemark.active line { stroke: rgba(220, 240, 255, 0.0); }
+  #gauge .limit { stroke: #d9f1ff; stroke-width: 2.5; filter: drop-shadow(0 0 6px rgba(160, 220, 255, 0.9)); transition: opacity 0.4s; }
+  #gauge .dot { fill: rgba(170, 190, 230, 0.75); transition: fill 0.35s; }
+  #gauge .dot.over { fill: #ff4a3d; filter: drop-shadow(0 0 4px rgba(255, 70, 60, 0.9)); }
+  #gauge .mean line { stroke: var(--amber); stroke-width: 1.5; }
+  #gauge .mean text { fill: var(--amber); font: 700 11.5px "Inter", sans-serif; }
+  #ruleBox { margin-top: 10px; opacity: 0; transition: opacity 0.5s; }
+  #ruleBox.on { opacity: 1; }
+  #ruleName { font: 800 clamp(16px, 1.5vw, 21px) "Inter", "Cairo", sans-serif; color: #eaf6ff; text-shadow: 0 0 18px rgba(150, 210, 255, 0.5); }
+  #ruleSrc { font: 500 12px "Inter", "Cairo", sans-serif; color: var(--faint); margin-top: 2px; }
+
+  /* the verdict */
+  #verdict { position: absolute; top: 24px; inset-inline-end: 34px; text-align: end; opacity: 0; transition: opacity 0.7s; }
+  #vNum { transform-origin: 100% 60%; font: 800 clamp(52px, 6.4vw, 108px)/0.95 "Inter", sans-serif; color: #fff2ef; letter-spacing: -0.02em; text-shadow: 0 6px 44px rgba(255, 70, 70, 0.45); }
+  #vLabel { font: 700 clamp(15px, 1.5vw, 22px) "Inter", "Cairo", sans-serif; color: #ffb2a8; margin-top: 4px; }
+  #vSub { font: 600 clamp(12px, 1.1vw, 16px) "Inter", "Cairo", sans-serif; color: var(--dim); margin-top: 4px; }
+
+  .lm { position: absolute; left: 0; top: 0; pointer-events: none; opacity: 0; white-space: nowrap; font: 600 11px "Inter", "Cairo", sans-serif;
+        letter-spacing: 0.08em; text-transform: uppercase; color: rgba(225, 238, 255, 0.78); text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9); padding-bottom: 4px; }
+  html[dir=rtl] .lm { letter-spacing: 0; }
+  /* the one district a rule names: it stands on the city, no box */
+  #call { position: absolute; left: 0; top: 0; pointer-events: none; opacity: 0; text-align: center; white-space: nowrap; }
+  #call .ct { font: 700 12px "Inter", "Cairo", sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: #ffb3a8; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9); }
+  #call .cn { font: 800 clamp(22px, 2.2vw, 34px)/1.1 "Inter", "Cairo", sans-serif; color: #fff; text-shadow: 0 3px 22px rgba(0, 0, 0, 0.85); }
+  #call .cv { unicode-bidi: isolate; font: 800 clamp(15px, 1.4vw, 21px) "Inter", sans-serif; color: #ffd9d3; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9); }
+  #call::after { content: ""; display: block; width: 1.5px; height: 46px; margin: 8px auto 0; background: linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0)); }
+  html[dir=rtl] #call .ct { letter-spacing: 0; }
+  #key { position: absolute; inset-inline-start: 30px; bottom: 70px; display: grid; gap: 7px; font: 600 12.5px "Inter", "Cairo", sans-serif; color: var(--dim); }
+  #key div { display: flex; align-items: center; gap: 9px; }
+  #key i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; flex: none; }
+  #key .k-h { background: linear-gradient(#e0784f, #55306a); width: 8px; height: 18px; margin: 0 3px; }
+  #key .k-s { height: 4px; background: #cfeaff; box-shadow: 0 0 8px rgba(160, 220, 255, 0.9); border-radius: 2px; }
+  #key .k-r { background: #c8231c; box-shadow: 0 0 8px rgba(255, 60, 50, 0.7); }
+  #ledger { margin-top: 14px; display: grid; gap: 4px; justify-items: end; }
+  .lrow { display: grid; grid-template-columns: auto auto auto; gap: 14px; align-items: baseline; opacity: 0; font: 600 13px "Inter", "Cairo", sans-serif; color: var(--dim);
+          padding: 3px 0 3px 10px; border-inline-end: 2px solid rgba(255, 120, 105, 0.35); padding-inline-end: 10px; }
+  .lrow .lr { color: var(--cool); font-weight: 700; min-width: 74px; text-align: start; }
+  .lrow .ld { min-width: 92px; text-align: end; }
+  .lrow .lp { font-weight: 800; color: #ffd2cb; min-width: 64px; text-align: end; }
+  .lrow.now { color: #fff; border-inline-end-color: #ff5a46; }
+  .lrow.now .lp { color: #fff; }
+  .corner { position: absolute; font: 600 11.5px "Inter", "Cairo", sans-serif; color: var(--faint); padding: 6px 12px; border-radius: 99px;
+            background: rgba(10, 13, 26, 0.5); border: 1px solid var(--edge); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  #note { bottom: 16px; inset-inline-start: 16px; max-width: 40vw; white-space: normal; }
+  #replay { bottom: 16px; inset-inline-end: 16px; cursor: pointer; color: var(--ink); }
+  #home { bottom: 16px; inset-inline-end: 116px; color: var(--ink); text-decoration: none; }
+  #home:hover, #replay:hover { border-color: rgba(190, 210, 255, 0.4); }
+  #credit { position: absolute; bottom: 21px; left: 50%; transform: translateX(-50%); font: 500 10.5px "Inter", sans-serif; color: rgba(222, 230, 255, 0.32); white-space: nowrap; }
+  #loading { position: absolute; inset: 0; display: grid; place-items: center; font: 600 15px "Inter", sans-serif; color: var(--dim); transition: opacity 0.6s; }
+  #loading.done { opacity: 0; pointer-events: none; }
+  html[dir=rtl] #eyebrow .t, html[dir=rtl] #vLabel, html[dir=rtl] #vSub, html[dir=rtl] #ruleName { font-family: "Cairo", "Inter", sans-serif; }
+  #credit a { color: rgba(222, 230, 255, 0.85); text-underline-offset: 2px; white-space: nowrap; }
+  #credit a:hover { color: #fff; }
+  html[dir=rtl] #credit { font-family: "Cairo", "Inter", sans-serif; }
+  body.film .web, #yr { display: none; }   /* the rendered film keeps its own two lines */
+  /* on the web the key stands clear of the note however many lines it takes (--note-h from scene.js),
+     and the credit keeps to the gap between the note and the buttons, so its link can be read and clicked */
+  body:not(.film):not(.portrait) #key { bottom: calc(28px + var(--note-h, 42px)); }
+  body:not(.film):not(.portrait) #credit { left: auto; transform: none; inset-inline: calc(40vw + 56px) 312px; bottom: 16px; white-space: normal; text-align: center; line-height: 1.45; }
+  body:not(.film) #credit { color: rgba(222, 230, 255, 0.6); }
+  body:not(.film).portrait #note { bottom: calc(3.9vw + 22px); }
+  html[dir=rtl] #note { line-height: 1.5; }
+  /* a phone on its side, or a narrow window: that gap is too thin for words, so the credit stands over the buttons
+     and carries the line about the years, and the note stays short */
+  @media (max-width: 960px), (max-height: 500px) and (orientation: landscape) {
+    body:not(.film):not(.portrait) #credit { inset-inline: auto 16px; bottom: 54px; width: 300px; text-align: end; }
+    body:not(.film):not(.portrait) #note .web { display: none; }
+    body:not(.film):not(.portrait) #yr { display: inline; }
+    body:not(.film):not(.portrait) #key { bottom: calc(16px + var(--note-h, 54px)); }
+  }
+  body.clean .corner, body.clean #credit { display: none; }
+  /* ---------- the rendered film ---------- */
+  body.film *, body.film *::after { transition: none !important; }
+  #title { display: none; position: absolute; left: 50%; top: 19%; transform: translate(-50%, -50%); text-align: center; pointer-events: none; white-space: nowrap; }
+  body.film #title { display: block; opacity: 0; }
+  #title .p { font: 700 15px "Inter", sans-serif; letter-spacing: 0.32em; text-transform: uppercase; color: #9fa8ff; }
+  #title .h { font: 800 64px/1.05 "Inter", sans-serif; letter-spacing: -0.02em; color: #f4f6ff; margin-top: 12px; text-shadow: 0 6px 40px rgba(0, 0, 0, 0.7); }
+  #title .s { font: 600 20px "Inter", sans-serif; color: rgba(222, 230, 255, 0.66); margin-top: 14px; }
+  body.film #note, body.film #credit { display: block; }
+  /* ---------- the 4:5 film ---------- */
+  body.portrait #panel { display: none; }
+  body.portrait #panelR { inset-inline: 0; width: auto; height: 33.33vw; background: linear-gradient(rgba(6, 9, 20, 0.72), rgba(6, 9, 20, 0.5) 55%, rgba(6, 9, 20, 0)); }
+  body.portrait #panelB { position: absolute; inset-inline: 0; bottom: 0; height: 43.52vw; pointer-events: none; background: linear-gradient(rgba(6, 9, 20, 0), rgba(6, 9, 20, 0.6) 32%, rgba(6, 9, 20, 0.8)); }
+  body.portrait #eyebrow { top: 3.15vw; inset-inline-start: 3.70vw; }
+  body.portrait #eyebrow .t { font-size: max(11px, 1.57vw); }
+  body.portrait #year { font-size: max(11px, 6.85vw); }
+  body.portrait #verdict { top: 2.78vw; inset-inline-end: 3.70vw; }
+  body.portrait #vNum { font-size: max(11px, 8.52vw); }
+  body.portrait #vLabel { font-size: max(11px, 1.94vw); }
+  body.portrait #vSub { font-size: max(11px, 1.48vw); }
+  body.portrait .lrow { font-size: max(11px, 1.39vw); }
+  body.portrait #gauge { top: auto; bottom: 13.89vw; inset-inline-start: 3.70vw; width: calc(100% - 7.41vw); display: flex; flex-direction: column-reverse; }
+  body.portrait #gauge svg { width: 100%; height: auto; }
+  body.portrait #gauge .tick, body.portrait #gauge .unit { font-size: 15px; }
+  body.portrait #gauge .rulemark text, body.portrait #gauge .mean text { font-size: 15px; }
+  body.portrait #gauge .rulemark.active text { font-size: 17px; }
+  body.portrait #ruleBox { margin: 0 0 1.30vw; }
+  body.portrait #ruleName { font-size: max(11px, 2.59vw); }
+  body.portrait #ruleSrc { font-size: max(11px, 1.39vw); }
+  body.portrait #key { display: none; }
+  body.portrait #note { bottom: 5.37vw; inset-inline: 3.70vw; max-width: none; font-size: max(11px, 1.20vw); text-align: center; background: none; border: 0; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 0; }
+  body.portrait #credit { bottom: 2.78vw; font-size: max(11px, 1.11vw); }
+  body.portrait #replay { display: none; }
+  body.portrait .lm { font-size: max(11px, 1.30vw); }
+  body.portrait #call .ct { font-size: max(11px, 1.39vw); }
+  body.portrait #call .cn { font-size: max(11px, 3.70vw); }
+  body.portrait #call .cv { font-size: max(11px, 2.22vw); }
+  @media (max-width: 70.37vw) { #credit, #note { display: none; } }
+  body.portrait #home { bottom: 1.2vw; inset-inline-end: auto; inset-inline-start: 50%; transform: translateX(-50%); font-size: max(11px, 1.2vw); }
+  html[dir=rtl] body.portrait #home { transform: translateX(50%); }
+  body.portrait #credit { bottom: 3.9vw; }
+  body.portrait #note { bottom: 6.2vw; }
+  body.portrait #home { inset-inline-start: 3.7vw; inset-inline-end: auto; transform: none; bottom: 1vw; }
+  html[dir=rtl] body.portrait #home { transform: none; }
+  /* phones: the gauge's labels grow (its text scales with its width), the method note gives way to the credit */
+  @media (max-width: 760px) {
+    body.portrait #note { display: none !important; }
+    body.portrait #home { display: none; }
+    body.portrait #gauge { bottom: 16vw; }
+    body.portrait #gauge .tick, body.portrait #gauge .unit, body.portrait #gauge .mean text { font-size: 26px; }
+    body.portrait #gauge .rulemark text { font-size: 26px; }
+    body.portrait #gauge .rulemark:not(.active) text, body.portrait #gauge .unit { display: none; }
+    body.portrait #gauge .rulemark.active text { font-size: 30px; }
+    body.portrait #gauge .dot { r: 8px; }
+  }
+  @media (max-width: 760px) { body.portrait #credit { display: block; bottom: 9vw; font-size: 9px; white-space: normal; width: 92vw; text-align: center; } body.portrait #home { bottom: 2vw; }
+    body.portrait:not(.film) #yr { display: inline; } body.portrait:not(.film) #gauge { bottom: 19vw; } }
+</style>
+</head>
+<body>
+<div id="loading">Building the city…</div>
+<div id="title"><div class="p">Part 2</div><div class="h">One city, three rulebooks</div><div class="s">Dakhla · annual PM2.5 · 16 districts</div></div>
+
+<div id="panel"></div>
+<div id="panelR"></div>
+<div id="panelB"></div>
+<div id="eyebrow"><div class="t"></div><div id="year" class="num">2020</div></div>
+
+<div id="verdict"><div id="vNum" class="num">0</div><div id="vLabel"></div><div id="vSub"></div><div id="ledger"></div></div>
+
+<div id="gauge"><svg></svg><div id="ruleBox"><div id="ruleName"></div><div id="ruleSrc"></div></div></div>
+
+<div id="marks"></div>
+<div id="call"><div class="ct"></div><div class="cn"></div><div class="cv"></div></div>
+<div id="key">
+  <div><i class="k-h"></i><span data-en="Height: PM2.5 in each district (µg/m³)" data-ar="الارتفاع: تركيز PM2.5 في كل حي (ميكروغرام/م³)"></span></div>
+  <div><i class="k-s"></i><span data-en="Glass sheet: the limit" data-ar="السطح الزجاجي: الحد المسموح"></span></div>
+  <div><i class="k-r"></i><span data-en="Red: above the limit" data-ar="الأحمر: فوق الحد"></span></div>
+</div>
+<div class="corner" id="note">Estimated from satellites; Dakhla has no published monitor. Open estimates for 2024 run from 14 to 46, all above the three limits. Much of it is desert dust and sea salt · each limit is a benchmark here, not a legal assessment<span class="web"> · differences between years and districts are smaller than the estimate's error</span></div>
+<a class="corner" id="home" href="../../index.html#/city/dakhla"></a>
+<button class="corner" id="replay">↺ Replay</button>
+<div id="credit">Data: SatPM2.5 V6.GL.03 (ACAG) · HCP · © OpenStreetMap contributors · Overture Maps · modified Copernicus Sentinel data 2026<span class="web"><span id="yr"> · differences between years and districts are smaller than the estimate's error</span> · <a id="sources" href="../../index.html#/sources/ind_obs_air_001">Sources and license</a></span></div>
+
+<script type="module" src="scene.js"></script>
+</body>
+</html>

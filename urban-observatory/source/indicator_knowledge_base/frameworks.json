@@ -1,0 +1,45 @@
+{
+  "generated_at": "2026-05-22T08:39:22Z",
+  "frameworks": [
+    {
+      "framework_id": "UN_SDG_GLOBAL",
+      "name_en": "United Nations Global SDG Indicator Framework",
+      "name_ar": "الإطار العالمي لمؤشرات أهداف التنمية المستدامة",
+      "owner": "United Nations Statistics Division / IAEG-SDGs",
+      "framework_type": "official_global",
+      "primary_url": "https://unstats.un.org/sdgs/metadata/",
+      "legal_use_scope": "official metadata links and indicator descriptions are used; detailed metadata documents remain referenced by URL",
+      "notes": "Primary source for official SDG indicator codes, names, and methodology links."
+    },
+    {
+      "framework_id": "UN_HABITAT_UMF",
+      "name_en": "UN-Habitat Global Urban Monitoring Framework",
+      "name_ar": "إطار الرصد الحضري العالمي من موئل الأمم المتحدة",
+      "owner": "UN-Habitat",
+      "framework_type": "official_urban_monitoring",
+      "primary_url": "https://unhabitat.org/the-global-urban-monitoring-framework",
+      "legal_use_scope": "used as framework and crosswalk context for urban monitoring indicators",
+      "notes": "The UMF harmonizes urban monitoring across SDGs, the New Urban Agenda, and city-scale monitoring."
+    },
+    {
+      "framework_id": "ISO_37120_SERIES",
+      "name_en": "ISO 37120 / 37122 / 37123 city indicators series",
+      "name_ar": "سلسلة مؤشرات المدن ISO 37120 / 37122 / 37123",
+      "owner": "International Organization for Standardization",
+      "framework_type": "copyrighted_standard_reference",
+      "primary_url": "https://www.iso.org/standard/80290.html",
+      "legal_use_scope": "reference-only; no protected indicator text or formulas are reproduced",
+      "notes": "ISO 37124 publicly describes guidance for using ISO 37120, ISO 37122, and ISO 37123; implementation requires licensed standard access."
+    },
+    {
+      "framework_id": "WCCD_ISO_CONTEXT",
+      "name_en": "World Council on City Data ISO 37120 Series context",
+      "name_ar": "سياق مجلس بيانات المدن العالمي لسلسلة ISO 37120",
+      "owner": "World Council on City Data",
+      "framework_type": "classification_and_certification_context",
+      "primary_url": "https://www.dataforcities.org/about-wccd",
+      "legal_use_scope": "public reference context only",
+      "notes": "WCCD provides certification and data platform context for ISO 37120 series indicators."
+    }
+  ]
+}

@@ -1,0 +1,311 @@
+{
+  "generated_at": "2026-05-22T08:39:22Z",
+  "variables": [
+    {
+      "variable_id": "OKB_VAR_TOTAL_POPULATION",
+      "name_en": "Total population",
+      "name_ar": "إجمالي السكان",
+      "unit": "people",
+      "data_type": "number",
+      "variable_type": "denominator",
+      "expected_owner_id": "OWNER_NATIONAL_STATISTICS"
+    },
+    {
+      "variable_id": "OKB_VAR_URBAN_POPULATION",
+      "name_en": "Urban population",
+      "name_ar": "السكان الحضريون",
+      "unit": "people",
+      "data_type": "number",
+      "variable_type": "denominator",
+      "expected_owner_id": "OWNER_NATIONAL_STATISTICS"
+    },
+    {
+      "variable_id": "OKB_VAR_SLUM_INFORMAL_INADEQUATE_POPULATION",
+      "name_en": "Population living in slums, informal settlements, or inadequate housing",
+      "name_ar": "السكان في الأحياء الفقيرة أو المستوطنات غير الرسمية أو السكن غير اللائق",
+      "unit": "people",
+      "data_type": "number",
+      "variable_type": "numerator",
+      "expected_owner_id": "OWNER_HOUSING_AUTHORITY"
+    },
+    {
+      "variable_id": "OKB_VAR_POP_PUBLIC_TRANSPORT_ACCESS",
+      "name_en": "Population with convenient access to public transport",
+      "name_ar": "السكان ضمن وصول ملائم للنقل العام",
+      "unit": "people",
+      "data_type": "number",
+      "variable_type": "numerator",
+      "expected_owner_id": "OWNER_TRANSPORT_AUTHORITY"
+    },
+    {
+      "variable_id": "OKB_VAR_LAND_CONSUMPTION_RATE",
+      "name_en": "Land consumption rate",
+      "name_ar": "معدل استهلاك الأرض",
+      "unit": "rate",
+      "data_type": "number",
+      "variable_type": "component",
+      "expected_owner_id": "OWNER_MUNICIPAL_PLANNING"
+    },
+    {
+      "variable_id": "OKB_VAR_POPULATION_GROWTH_RATE",
+      "name_en": "Population growth rate",
+      "name_ar": "معدل نمو السكان",
+      "unit": "rate",
+      "data_type": "number",
+      "variable_type": "component",
+      "expected_owner_id": "OWNER_NATIONAL_STATISTICS"
+    },
+    {
+      "variable_id": "OKB_VAR_CITIES_WITH_CIVIL_PARTICIPATION_STRUCTURE",
+      "name_en": "Cities with direct civil society participation structures",
+      "name_ar": "مدن لديها هياكل مباشرة لمشاركة المجتمع المدني",
+      "unit": "cities",
+      "data_type": "number",
+      "variable_type": "numerator",
+      "expected_owner_id": "OWNER_GOVERNANCE_AUTHORITY"
+    },
+    {
+      "variable_id": "OKB_VAR_TOTAL_CITIES_ASSESSED",
+      "name_en": "Total cities assessed",
+      "name_ar": "إجمالي المدن المقيمة",
+      "unit": "cities",
+      "data_type": "number",
+      "variable_type": "denominator",
+      "expected_owner_id": "OWNER_NATIONAL_STATISTICS"
+    },
+    {
+      "variable_id": "OKB_VAR_HERITAGE_EXPENDITURE_TOTAL",
+      "name_en": "Total expenditure on cultural and natural heritage preservation",
+      "name_ar": "إجمالي الإنفاق على حفظ التراث الثقافي والطبيعي",
+      "unit": "local_currency",
+      "data_type": "number",
+      "variable_type": "numerator",
+      "expected_owner_id": "OWNER_CULTURE_AUTHORITY"
+    },
+    {
+      "variable_id": "OKB_VAR_DISASTER_DEATHS_MISSING_AFFECTED",
+      "name_en": "Deaths, missing persons, and directly affected persons attributed to disasters",
+      "name_ar": "الوفيات والمفقودون والمتأثرون مباشرة بسبب الكوارث",
+      "unit": "people",
+      "data_type": "number",
+      "variable_type": "numerator",
+      "expected_owner_id": "OWNER_DISASTER_RISK_AUTHORITY"
+    },
+    {
+      "variable_id": "OKB_VAR_DIRECT_DISASTER_ECONOMIC_LOSS",
+      "name_en": "Direct economic loss attributed to disasters",
+      "name_ar": "الخسائر الاقتصادية المباشرة المنسوبة للكوارث",
+      "unit": "local_currency",
+      "data_type": "number",
+      "variable_type": "numerator",
+      "expected_owner_id": "OWNER_DISASTER_RISK_AUTHORITY"
+    },
+    {
+      "variable_id": "OKB_VAR_GDP",
+      "name_en": "Gross domestic product or city economic output",
+      "name_ar": "الناتج المحلي الإجمالي أو الناتج الاقتصادي للمدينة",
+      "unit": "local_currency",
+      "data_type": "number",
+      "variable_type": "denominator",
+      "expected_owner_id": "OWNER_FINANCE_AUTHORITY"
+    },
+    {
+      "variable_id": "OKB_VAR_CRITICAL_INFRASTRUCTURE_DAMAGE_COUNT",
+      "name_en": "Critical infrastructure damage incidents attributed to disasters",
+      "name_ar": "حوادث تلف البنية التحتية الحرجة بسبب الكوارث",
+      "unit": "incidents",
+      "data_type": "number",
+      "variable_type": "component",
+      "expected_owner_id": "OWNER_DISASTER_RISK_AUTHORITY"
+    },
+    {
+      "variable_id": "OKB_VAR_BASIC_SERVICE_DISRUPTION_COUNT",
+      "name_en": "Basic service disruptions attributed to disasters",
+      "name_ar": "انقطاعات الخدمات الأساسية بسبب الكوارث",
+      "unit": "disruptions",
+      "data_type": "number",
+      "variable_type": "component",
+      "expected_owner_id": "OWNER_DISASTER_RISK_AUTHORITY"
+    },
+    {
+      "variable_id": "OKB_VAR_MSW_COLLECTED_CONTROLLED",
+      "name_en": "Municipal solid waste collected and managed in controlled facilities",
+      "name_ar": "النفايات البلدية الصلبة المجمعة والمدارة في مرافق مضبوطة",
+      "unit": "tonnes",
+      "data_type": "number",
+      "variable_type": "numerator",
+      "expected_owner_id": "OWNER_WASTE_AUTHORITY"
+    },
+    {
+      "variable_id": "OKB_VAR_MSW_GENERATED_TOTAL",
+      "name_en": "Total municipal solid waste generated",
+      "name_ar": "إجمالي النفايات البلدية الصلبة المنتجة",
+      "unit": "tonnes",
+      "data_type": "number",
+      "variable_type": "denominator",
+      "expected_owner_id": "OWNER_WASTE_AUTHORITY"
+    },
+    {
+      "variable_id": "OKB_VAR_PM25_POP_WEIGHTED_ANNUAL",
+      "name_en": "Annual population-weighted PM2.5 concentration",
+      "name_ar": "متوسط تركيز PM2.5 السنوي المرجح بالسكان",
+      "unit": "ug_m3",
+      "data_type": "number",
+      "variable_type": "measure",
+      "expected_owner_id": "OWNER_ENVIRONMENT_AUTHORITY"
+    },
+    {
+      "variable_id": "OKB_VAR_PM10_POP_WEIGHTED_ANNUAL",
+      "name_en": "Annual population-weighted PM10 concentration",
+      "name_ar": "متوسط تركيز PM10 السنوي المرجح بالسكان",
+      "unit": "ug_m3",
+      "data_type": "number",
+      "variable_type": "measure",
+      "expected_owner_id": "OWNER_ENVIRONMENT_AUTHORITY"
+    },
+    {
+      "variable_id": "OKB_VAR_OPEN_PUBLIC_SPACE_AREA",
+      "name_en": "Open public space area",
+      "name_ar": "مساحة الفضاء العام المفتوح",
+      "unit": "sqm",
+      "data_type": "number",
+      "variable_type": "numerator",
+      "expected_owner_id": "OWNER_MUNICIPAL_PLANNING"
+    },
+    {
+      "variable_id": "OKB_VAR_BUILT_UP_AREA",
+      "name_en": "Built-up area",
+      "name_ar": "المساحة المبنية",
+      "unit": "sqm",
+      "data_type": "number",
+      "variable_type": "denominator",
+      "expected_owner_id": "OWNER_MUNICIPAL_PLANNING"
+    },
+    {
+      "variable_id": "OKB_VAR_HARASSMENT_VICTIMS",
+      "name_en": "Survey respondents reporting sexual or non-sexual harassment",
+      "name_ar": "المستجيبون الذين أبلغوا عن تحرش جنسي أو غير جنسي",
+      "unit": "people",
+      "data_type": "number",
+      "variable_type": "numerator",
+      "expected_owner_id": "OWNER_SURVEY_OFFICE"
+    },
+    {
+      "variable_id": "OKB_VAR_SURVEY_RESPONDENTS",
+      "name_en": "Survey respondents",
+      "name_ar": "المستجيبون للمسح",
+      "unit": "people",
+      "data_type": "number",
+      "variable_type": "denominator",
+      "expected_owner_id": "OWNER_SURVEY_OFFICE"
+    },
+    {
+      "variable_id": "OKB_VAR_POP_WITH_BASIC_SERVICES",
+      "name_en": "Population living in households with access to basic services",
+      "name_ar": "السكان في أسر لديها وصول إلى الخدمات الأساسية",
+      "unit": "people",
+      "data_type": "number",
+      "variable_type": "numerator",
+      "expected_owner_id": "OWNER_SERVICE_DELIVERY_UNIT"
+    },
+    {
+      "variable_id": "OKB_VAR_ROAD_TRAFFIC_DEATHS",
+      "name_en": "Road traffic deaths",
+      "name_ar": "وفيات حوادث المرور",
+      "unit": "people",
+      "data_type": "number",
+      "variable_type": "numerator",
+      "expected_owner_id": "OWNER_PUBLIC_SAFETY"
+    },
+    {
+      "variable_id": "OKB_VAR_POP_SAFELY_MANAGED_DRINKING_WATER",
+      "name_en": "Population using safely managed drinking water services",
+      "name_ar": "السكان المستخدمون لخدمات مياه شرب مدارة بأمان",
+      "unit": "people",
+      "data_type": "number",
+      "variable_type": "numerator",
+      "expected_owner_id": "OWNER_WATER_UTILITY"
+    },
+    {
+      "variable_id": "OKB_VAR_POP_SAFELY_MANAGED_SANITATION",
+      "name_en": "Population using safely managed sanitation services",
+      "name_ar": "السكان المستخدمون لخدمات صرف صحي مدارة بأمان",
+      "unit": "people",
+      "data_type": "number",
+      "variable_type": "numerator",
+      "expected_owner_id": "OWNER_WATER_UTILITY"
+    },
+    {
+      "variable_id": "OKB_VAR_POP_ELECTRICITY_ACCESS",
+      "name_en": "Population with access to electricity",
+      "name_ar": "السكان الذين لديهم وصول للكهرباء",
+      "unit": "people",
+      "data_type": "number",
+      "variable_type": "numerator",
+      "expected_owner_id": "OWNER_ENERGY_UTILITY"
+    },
+    {
+      "variable_id": "OKB_VAR_SATISFIED_SERVICE_USERS",
+      "name_en": "Service users satisfied with their last experience of public services",
+      "name_ar": "مستخدمو الخدمات الراضون عن آخر تجربة مع الخدمات العامة",
+      "unit": "people",
+      "data_type": "number",
+      "variable_type": "numerator",
+      "expected_owner_id": "OWNER_SURVEY_OFFICE"
+    },
+    {
+      "variable_id": "OKB_VAR_DRINKING_WATER_QUALITY_PASS",
+      "name_en": "Drinking water quality samples meeting standard",
+      "name_ar": "عينات مياه الشرب المطابقة للمعيار",
+      "unit": "samples",
+      "data_type": "number",
+      "variable_type": "numerator",
+      "expected_owner_id": "OWNER_WATER_UTILITY"
+    },
+    {
+      "variable_id": "OKB_VAR_DRINKING_WATER_SAMPLES_TOTAL",
+      "name_en": "Total drinking water quality samples",
+      "name_ar": "إجمالي عينات جودة مياه الشرب",
+      "unit": "samples",
+      "data_type": "number",
+      "variable_type": "denominator",
+      "expected_owner_id": "OWNER_WATER_UTILITY"
+    },
+    {
+      "variable_id": "OKB_VAR_RENEWABLE_ENERGY_CONSUMPTION",
+      "name_en": "Renewable energy consumption",
+      "name_ar": "استهلاك الطاقة المتجددة",
+      "unit": "kwh",
+      "data_type": "number",
+      "variable_type": "numerator",
+      "expected_owner_id": "OWNER_ENERGY_UTILITY"
+    },
+    {
+      "variable_id": "OKB_VAR_TOTAL_FINAL_ENERGY_CONSUMPTION",
+      "name_en": "Total final energy consumption",
+      "name_ar": "إجمالي الاستهلاك النهائي للطاقة",
+      "unit": "kwh",
+      "data_type": "number",
+      "variable_type": "denominator",
+      "expected_owner_id": "OWNER_ENERGY_UTILITY"
+    },
+    {
+      "variable_id": "OKB_VAR_DISASTER_RISK_STRATEGY_EXISTS",
+      "name_en": "Local disaster risk reduction strategy exists and aligns with national strategy",
+      "name_ar": "وجود استراتيجية محلية للحد من مخاطر الكوارث متوافقة مع الاستراتيجية الوطنية",
+      "unit": "boolean",
+      "data_type": "boolean",
+      "variable_type": "measure",
+      "expected_owner_id": "OWNER_DISASTER_RISK_AUTHORITY"
+    },
+    {
+      "variable_id": "OKB_VAR_NATIONAL_URBAN_POLICY_SCORE",
+      "name_en": "National urban policy or regional development plan compliance score",
+      "name_ar": "درجة امتثال السياسة الحضرية الوطنية أو خطة التنمية الإقليمية",
+      "unit": "score",
+      "data_type": "number",
+      "variable_type": "measure",
+      "expected_owner_id": "OWNER_GOVERNANCE_AUTHORITY"
+    }
+  ]
+}

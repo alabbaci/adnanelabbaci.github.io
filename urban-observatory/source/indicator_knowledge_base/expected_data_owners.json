@@ -1,0 +1,101 @@
+{
+  "generated_at": "2026-05-22T08:39:22Z",
+  "owners": [
+    {
+      "owner_id": "OWNER_NATIONAL_STATISTICS",
+      "name_en": "National statistics office",
+      "name_ar": "مكتب الإحصاء الوطني",
+      "owner_type": "national_statistics"
+    },
+    {
+      "owner_id": "OWNER_MUNICIPAL_PLANNING",
+      "name_en": "Municipal planning authority",
+      "name_ar": "جهة التخطيط البلدية",
+      "owner_type": "municipal_department"
+    },
+    {
+      "owner_id": "OWNER_TRANSPORT_AUTHORITY",
+      "name_en": "Transport authority",
+      "name_ar": "جهة النقل",
+      "owner_type": "sector_authority"
+    },
+    {
+      "owner_id": "OWNER_HOUSING_AUTHORITY",
+      "name_en": "Housing authority",
+      "name_ar": "جهة الإسكان",
+      "owner_type": "sector_authority"
+    },
+    {
+      "owner_id": "OWNER_WASTE_AUTHORITY",
+      "name_en": "Municipal waste authority",
+      "name_ar": "جهة النفايات البلدية",
+      "owner_type": "municipal_department"
+    },
+    {
+      "owner_id": "OWNER_ENVIRONMENT_AUTHORITY",
+      "name_en": "Environment authority",
+      "name_ar": "جهة البيئة",
+      "owner_type": "sector_authority"
+    },
+    {
+      "owner_id": "OWNER_WATER_UTILITY",
+      "name_en": "Water and sanitation utility",
+      "name_ar": "مرفق المياه والصرف الصحي",
+      "owner_type": "utility"
+    },
+    {
+      "owner_id": "OWNER_DISASTER_RISK_AUTHORITY",
+      "name_en": "Disaster risk management authority",
+      "name_ar": "جهة إدارة مخاطر الكوارث",
+      "owner_type": "sector_authority"
+    },
+    {
+      "owner_id": "OWNER_CULTURE_AUTHORITY",
+      "name_en": "Culture and heritage authority",
+      "name_ar": "جهة الثقافة والتراث",
+      "owner_type": "sector_authority"
+    },
+    {
+      "owner_id": "OWNER_PUBLIC_SAFETY",
+      "name_en": "Public safety / police authority",
+      "name_ar": "جهة السلامة العامة أو الشرطة",
+      "owner_type": "sector_authority"
+    },
+    {
+      "owner_id": "OWNER_PUBLIC_HEALTH",
+      "name_en": "Public health authority",
+      "name_ar": "جهة الصحة العامة",
+      "owner_type": "sector_authority"
+    },
+    {
+      "owner_id": "OWNER_ENERGY_UTILITY",
+      "name_en": "Energy utility or regulator",
+      "name_ar": "مرفق أو منظم الطاقة",
+      "owner_type": "utility"
+    },
+    {
+      "owner_id": "OWNER_SERVICE_DELIVERY_UNIT",
+      "name_en": "Municipal service delivery unit",
+      "name_ar": "وحدة تقديم الخدمات البلدية",
+      "owner_type": "municipal_department"
+    },
+    {
+      "owner_id": "OWNER_SURVEY_OFFICE",
+      "name_en": "Official survey office",
+      "name_ar": "وحدة المسوح الرسمية",
+      "owner_type": "survey"
+    },
+    {
+      "owner_id": "OWNER_FINANCE_AUTHORITY",
+      "name_en": "Finance authority",
+      "name_ar": "جهة المالية",
+      "owner_type": "sector_authority"
+    },
+    {
+      "owner_id": "OWNER_GOVERNANCE_AUTHORITY",
+      "name_en": "Governance / civic participation authority",
+      "name_ar": "جهة الحوكمة والمشاركة المدنية",
+      "owner_type": "municipal_department"
+    }
+  ]
+}
