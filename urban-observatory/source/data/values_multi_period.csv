@@ -1,0 +1,21 @@
+city_id,period,variable_id,value,unit,source_id,quality_status,owner,collected_at,source,last_updated,notes
+demo_city,2025,VAR_POP_TOTAL,1220000,people,SRC_DEMO_POPULATION,validated,Statistics Authority,2025-05-20,Demo population estimate file,2025-05-20,Multi-period trend sample
+demo_city,2025,VAR_URBAN_AREA_SQKM,312.8,sqkm,SRC_DEMO_BOUNDARY,validated,Planning Authority,2025-05-20,Demo planning boundary measurement,2025-05-20,Multi-period trend sample
+demo_city,2025,VAR_POP_PT_ACCESS,732000,people,SRC_DEMO_TRANSPORT_ACCESS,estimated,Transport Authority,2025-05-20,Demo precomputed access estimate,2025-05-20,Multi-period trend sample
+demo_city,2025,VAR_GREEN_SPACE_SQM,5800000,sqm,SRC_DEMO_GREEN_SPACE,validated,Municipality,2025-05-20,Demo parks inventory,2025-05-20,Multi-period trend sample
+demo_city,2025,VAR_HOUSEHOLDS_TOTAL,300000,households,SRC_DEMO_HOUSEHOLDS,validated,Statistics Authority,2025-05-20,Demo household estimate file,2025-05-20,Multi-period trend sample
+demo_city,2025,VAR_HOUSEHOLDS_BASIC_SERVICES,270000,households,SRC_DEMO_BASIC_SERVICES,pending,Utilities Authority,2025-05-20,Demo utilities service summary,2025-05-20,Multi-period trend sample
+demo_city,2025,VAR_WASTE_COLLECTED_HH,282000,households,SRC_DEMO_WASTE,validated,Municipality,2025-05-20,Demo waste service route summary,2025-05-20,Multi-period trend sample
+demo_city,2025,VAR_WATER_CONNECTED_HH,289000,households,SRC_DEMO_WATER,validated,Water Authority,2025-05-20,Demo water authority service summary,2025-05-20,Multi-period trend sample
+demo_city,2025,VAR_TRAFFIC_FATALITIES,152,people,SRC_DEMO_TRAFFIC_SAFETY,pending,Traffic Authority,2025-05-20,Demo traffic safety summary,2025-05-20,Multi-period trend sample
+demo_city,2025,VAR_PM25_ANNUAL,24.5,ug_m3,SRC_DEMO_AIR_QUALITY,estimated,Environment Authority,2025-05-20,Demo air monitoring summary,2025-05-20,Trend sample has estimated prior-year PM2.5
+demo_city,2026,VAR_POP_TOTAL,1250000,people,SRC_DEMO_POPULATION,validated,Statistics Authority,2026-05-20,Demo population estimate file,2026-05-20,Current period trend sample
+demo_city,2026,VAR_URBAN_AREA_SQKM,315.4,sqkm,SRC_DEMO_BOUNDARY,validated,Planning Authority,2026-05-20,Demo planning boundary measurement,2026-05-20,Current period trend sample
+demo_city,2026,VAR_POP_PT_ACCESS,812500,people,SRC_DEMO_TRANSPORT_ACCESS,estimated,Transport Authority,2026-05-20,Demo precomputed access estimate,2026-05-20,Current period trend sample
+demo_city,2026,VAR_GREEN_SPACE_SQM,6400000,sqm,SRC_DEMO_GREEN_SPACE,validated,Municipality,2026-05-20,Demo parks inventory,2026-05-20,Current period trend sample
+demo_city,2026,VAR_HOUSEHOLDS_TOTAL,310000,households,SRC_DEMO_HOUSEHOLDS,validated,Statistics Authority,2026-05-20,Demo household estimate file,2026-05-20,Current period trend sample
+demo_city,2026,VAR_HOUSEHOLDS_BASIC_SERVICES,286000,households,SRC_DEMO_BASIC_SERVICES,pending,Utilities Authority,2026-05-20,Demo utilities service summary,2026-05-20,Current period trend sample
+demo_city,2026,VAR_WASTE_COLLECTED_HH,294500,households,SRC_DEMO_WASTE,validated,Municipality,2026-05-20,Demo waste service route summary,2026-05-20,Current period trend sample
+demo_city,2026,VAR_WATER_CONNECTED_HH,301000,households,SRC_DEMO_WATER,validated,Water Authority,2026-05-20,Demo water authority service summary,2026-05-20,Current period trend sample
+demo_city,2026,VAR_TRAFFIC_FATALITIES,145,people,SRC_DEMO_TRAFFIC_SAFETY,pending,Traffic Authority,2026-05-20,Demo traffic safety summary,2026-05-20,Current period trend sample
+demo_city,2026,VAR_PM25_ANNUAL,,ug_m3,SRC_DEMO_AIR_QUALITY,missing,Environment Authority,2026-05-20,Demo air monitoring summary,2026-05-20,Current period PM2.5 intentionally missing

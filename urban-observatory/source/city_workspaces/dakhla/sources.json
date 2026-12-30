@@ -1,0 +1,402 @@
+{
+ "city": "dakhla",
+ "checked": "2026-12-30",
+ "licenses": {
+  "cc-by-4.0": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "odbl-1.0": {
+   "name": "ODbL 1.0",
+   "url": "https://opendatacommons.org/licenses/odbl/1-0/"
+  },
+  "copernicus": {
+   "name_ar": "شروط بيانات كوبرنيكوس سنتينل",
+   "name_en": "Copernicus Sentinel data terms",
+   "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice"
+  },
+  "unstated": {
+   "name_ar": "لم تُذكر رخصة",
+   "name_en": "No license stated",
+   "url": "https://www.cner.ma/"
+  }
+ },
+ "inputs": [
+  {
+   "id": "hcp-2024",
+   "provider_ar": "المندوبية السامية للتخطيط (HCP)، المغرب",
+   "provider_en": "Haut-Commissariat au Plan (HCP), Morocco",
+   "license": "cc-by-4.0",
+   "license_page": "https://www.hcp.ma/Conditions-generales-d-utilisation-Version-1-0_a2194.html",
+   "retrieved": "2026-12-30",
+   "dataset": "Recensement général de la population et de l'habitat (RGPH) 2024",
+   "code": "Population légale, Dakhla (municipalité)",
+   "name_ar": "السكان والأسر، إحصاء 2024",
+   "name_en": "Population and households, 2024 census",
+   "years": "2024",
+   "address": "https://www.hcp.ma/file/242341/",
+   "page": "https://communes.pages.dev/",
+   "note_ar": "السكان القانونيون في 1 شتنبر 2024: 165,463 نسمة و45,401 أسرة. قُرئت الأرقام من نسخة منظّمة لملفات المندوبية (communes.pages.dev). ومن دون الفئات المحصاة على حدة يبلغ السكان 161,723.",
+   "note_en": "Legal population on 1 September 2024: 165,463 people and 45,401 households. Read through a cleaned copy of HCP's files (communes.pages.dev). Without the groups counted separately the municipal population is 161,723."
+  },
+  {
+   "id": "hcp-2014",
+   "provider_ar": "المندوبية السامية للتخطيط (HCP)، المغرب",
+   "provider_en": "Haut-Commissariat au Plan (HCP), Morocco",
+   "license": "cc-by-4.0",
+   "license_page": "https://www.hcp.ma/Conditions-generales-d-utilisation-Version-1-0_a2194.html",
+   "retrieved": "2026-12-30",
+   "dataset": "Recensement général de la population et de l'habitat (RGPH) 2014",
+   "code": "Population légale, Dakhla (municipalité)",
+   "name_ar": "السكان والأسر، إحصاء 2014",
+   "name_en": "Population and households, 2014 census",
+   "years": "2014",
+   "address": "https://www.hcp.ma/file/230057/",
+   "page": "https://communes.pages.dev/",
+   "note_ar": "106,277 نسمة و25,469 أسرة في 1 شتنبر 2014. تُستخدم مع إحصاء 2024 لتقدير السنوات بينهما.",
+   "note_en": "106,277 people and 25,469 households on 1 September 2014. Used with the 2024 census to estimate the years in between."
+  },
+  {
+   "id": "hcp-2024-housing",
+   "provider_ar": "المندوبية السامية للتخطيط (HCP)، المغرب",
+   "provider_en": "Haut-Commissariat au Plan (HCP), Morocco",
+   "license": "cc-by-4.0",
+   "license_page": "https://www.hcp.ma/Conditions-generales-d-utilisation-Version-1-0_a2194.html",
+   "retrieved": "2026-12-30",
+   "dataset": "RGPH 2024, Indicateurs démographiques et socioéconomiques",
+   "code": "Eau courante · Mode d'évacuation des déchets ménagers",
+   "name_ar": "الماء الجاري وجمع النفايات، إحصاء 2024",
+   "name_en": "Running water and waste disposal, 2024 census",
+   "years": "2024",
+   "address": "https://www.hcp.ma/file/242671/",
+   "page": "https://communes.pages.dev/",
+   "note_ar": "نسب من عيّنة تشمل 20٪ من الأسر: 98.4٪ لديها ماء جارٍ، و82.5٪ تستعمل حاوية الجماعة، و14.2٪ تعتمد شاحنة الجمع.",
+   "note_en": "Shares from a sample of 20% of households: 98.4% have running water, 82.5% use a municipal bin and 14.2% a collection truck."
+  },
+  {
+   "id": "narsa-deaths",
+   "provider_ar": "الوكالة الوطنية للسلامة الطرقية (نارسا)، والمركز الوطني للدراسات والأبحاث الطرقية",
+   "provider_en": "Agence Nationale de la Sécurité Routière (NARSA), with the Centre National d'Études et de Recherches Routières (CNER)",
+   "dataset": "Recueil des statistiques des accidents corporels de la circulation",
+   "code": "Agglomérations: Dakhla, tués",
+   "name_ar": "وفيات الطرق",
+   "name_en": "Road deaths",
+   "years": "2020–2024",
+   "address": "https://www.cner.ma/Recueils-Accidents/Recueil-2024.pdf",
+   "files": [
+    "Recueil-2020.pdf",
+    "Recueil-2021.pdf",
+    "Recueil-2022.pdf",
+    "Recueil-2023.pdf",
+    "Recueil-2024.pdf"
+   ],
+   "page": "https://www.cner.ma/",
+   "retrieved": "2026-12-30",
+   "license": "unstated",
+   "license_page": "https://www.cner.ma/",
+   "note_ar": "الوفيات في الحوادث داخل التجمع الحضري للداخلة. لا تذكر الجهة رخصة، والمنقول هنا خمسة أرقام مع ذكر المصدر.",
+   "note_en": "Deaths in crashes inside the agglomeration of Dakhla. The provider states no license; five figures are quoted here with their source."
+  },
+  {
+   "id": "overture-commune",
+   "provider_ar": "مؤسسة Overture Maps، من بيانات مساهمي OpenStreetMap",
+   "provider_en": "Overture Maps Foundation, from OpenStreetMap contributors",
+   "license": "odbl-1.0",
+   "license_page": "https://docs.overturemaps.org/attribution/",
+   "retrieved": "2026-12-30",
+   "dataset": "Overture Maps 2026-12-16.0",
+   "years": null,
+   "code": "division_area: locality, Dakhla",
+   "name_ar": "حدود الجماعة",
+   "name_en": "Boundary of the municipality",
+   "address": "s3://overturemaps-us-west-2/release/2026-12-16.0/theme=divisions/type=division_area/",
+   "page": "https://docs.overturemaps.org/guides/divisions/",
+   "note_ar": "57.62 كم² من اليابسة. وهي حدود OpenStreetMap، وليست وثيقة رسمية.",
+   "note_en": "57.62 km² of land. This is OpenStreetMap's boundary, not an official document."
+  },
+  {
+   "id": "overture-roads",
+   "provider_ar": "مؤسسة Overture Maps، من بيانات مساهمي OpenStreetMap",
+   "provider_en": "Overture Maps Foundation, from OpenStreetMap contributors",
+   "license": "odbl-1.0",
+   "license_page": "https://docs.overturemaps.org/attribution/",
+   "retrieved": "2026-12-30",
+   "dataset": "Overture Maps 2026-12-16.0",
+   "years": null,
+   "code": "segment · land_use",
+   "name_ar": "الطرق واستعمالات الأرض",
+   "name_en": "Roads and land use",
+   "address": "s3://overturemaps-us-west-2/release/2026-12-16.0/theme=transportation/ · theme=base/",
+   "page": "https://docs.overturemaps.org/guides/",
+   "note_ar": "قُسّمت بالطرق الرئيسية أحياء المرصد الستة عشر، وهي تقسيم للتحليل لا تقسيم إداري. ومنها أيضًا الحدائق والساحات المرسومة في الخريطة.",
+   "note_en": "The main roads cut the 16 districts used here, which are a frame for analysis and not an administrative division. The mapped parks and squares come from here too."
+  },
+  {
+   "id": "overture-buildings",
+   "provider_ar": "مؤسسة Overture Maps، من OpenStreetMap وMicrosoft",
+   "provider_en": "Overture Maps Foundation, from OpenStreetMap and Microsoft",
+   "license": "odbl-1.0",
+   "license_page": "https://docs.overturemaps.org/attribution/",
+   "retrieved": "2026-12-30",
+   "dataset": "Overture Maps 2026-12-16.0",
+   "years": null,
+   "code": "building: num_floors",
+   "name_ar": "المباني وطوابقها",
+   "name_en": "Buildings and their floors",
+   "address": "s3://overturemaps-us-west-2/release/2026-12-16.0/theme=buildings/type=building/",
+   "page": "https://docs.overturemaps.org/guides/buildings/",
+   "note_ar": "4,041 مبنى داخل الجماعة، منها 864 لها عدد طوابق أو ارتفاع، وللباقي طابقان. المباني ناقصة، وخصوصًا في النهضة، حيث لا يظهر أغلب الحي.",
+   "note_en": "4,041 buildings inside the municipality, 864 with a floor count or height; the rest are given two floors. The map is incomplete, above all in Ennahda, where most of the neighbourhood is missing."
+  },
+  {
+   "id": "s2-builtup",
+   "provider_ar": "الاتحاد الأوروبي، برنامج كوبرنيكوس، عبر Microsoft Planetary Computer",
+   "provider_en": "European Union, Copernicus programme, through Microsoft Planetary Computer",
+   "dataset": "Sentinel-2 L2A",
+   "code": "B02 · B03 · B04 · B08",
+   "name_ar": "المساحة المبنية وصورة الأرض",
+   "name_en": "Built-up land and the ground picture",
+   "years": "2020–2024, 2026",
+   "address": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/sentinel-2-l2a",
+   "page": "https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-data/sentinel-2",
+   "retrieved": "2026-12-30",
+   "license": "copernicus",
+   "license_page": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+   "note_ar": "صورة واحدة في أواخر نونبر أو دجنبر من كل سنة، وصورة 9 دجنبر 2026 لأرضية المحاكاة. تتضمن بيانات كوبرنيكوس سنتينل معدّلة.",
+   "note_en": "One image in late November or December of each year, and the image of 9 December 2026 for the simulation's ground. Contains modified Copernicus Sentinel data."
+  },
+  {
+   "id": "satpm-v6",
+   "provider_ar": "مجموعة تحليل تركيب الغلاف الجوي (ACAG)، جامعة واشنطن في سانت لويس",
+   "provider_en": "Atmospheric Composition Analysis Group (ACAG), Washington University in St. Louis",
+   "dataset": "SatPM2.5 V6.GL.03",
+   "code": "CNNPM25, Annual, AF",
+   "name_ar": "متوسط PM2.5 السنوي، شبكة 0.01 درجة",
+   "name_en": "Annual mean PM2.5, 0.01° grid",
+   "years": "2020–2024",
+   "address": "https://satpmdata.s3.amazonaws.com/index.html",
+   "files": [
+    "V6GL03.CNNPM25.AF.202001-202012.nc",
+    "V6GL03.CNNPM25.AF.202101-202112.nc",
+    "V6GL03.CNNPM25.AF.202201-202212.nc",
+    "V6GL03.CNNPM25.AF.202301-202312.nc",
+    "V6GL03.CNNPM25.AF.202401-202412.nc"
+   ],
+   "page": "https://www.satpm.org/v6-gl-03",
+   "retrieved": "2026-12-30",
+   "license": "cc-by-4.0",
+   "license_page": "https://www.satpm.org/v6-gl-03",
+   "note_ar": "تقدير من الأقمار الصناعية ونموذج، بلا محطة قياس منشورة في الداخلة. والتقديرات المفتوحة متباعدة جدًا: 14 هنا لسنة 2024، و21 في المنتج الآخر للمجموعة نفسها (V5.GL.07.02)، و46 في نموذج CAMS. وكلها فوق إرشاد منظمة الصحة العالمية (5).",
+   "note_en": "Estimated from satellites and a model; no monitor in Dakhla publishes PM2.5. Open estimates are far apart: 14 here for 2024, 21 in the same group's other product (V5.GL.07.02) and 46 in the CAMS model. All are above the WHO guideline (5)."
+  },
+  {
+   "id": "osm-map",
+   "provider_ar": "مساهمو OpenStreetMap، عبر OpenFreeMap وOpenMapTiles",
+   "provider_en": "OpenStreetMap contributors, through OpenFreeMap and OpenMapTiles",
+   "dataset": "OpenStreetMap",
+   "code": "OpenMapTiles schema",
+   "name_ar": "الخريطة الأساسية",
+   "name_en": "Basemap",
+   "years": null,
+   "address": "https://tiles.openfreemap.org/planet",
+   "page": "https://openfreemap.org/",
+   "retrieved": null,
+   "license": "odbl-1.0",
+   "license_page": "https://www.openstreetmap.org/copyright",
+   "note_ar": "تُحمَّل وقت فتح الخريطة، للعرض فقط، ولا تدخل في أي مؤشر.",
+   "note_en": "Loaded when the map is opened, for display only; no indicator uses it."
+  }
+ ],
+ "values": {
+  "VAR_POP_TOTAL": {
+   "inputs": [
+    "hcp-2024",
+    "hcp-2014",
+    "s2-builtup",
+    "overture-buildings",
+    "overture-roads"
+   ],
+   "explain": true,
+   "area": {
+    "origin": "computed",
+    "how_ar": "مجموع المدينة موزّعًا بحسب مساحة طوابق السكن: أسطح المباني المرسومة في الحي، أو مساحته المبنية كما يراها Sentinel-2 حيث الخريطة ناقصة، مضروبة في عدد الطوابق المعتاد. والتوزيع نفسه لكل السنوات.",
+    "how_en": "The city total split by dwelling floor area: the roofs mapped in the district, or its built-up area seen by Sentinel-2 where the map is incomplete, times the usual number of floors. The same split serves every year."
+   },
+   "city": {
+    "origin": "computed",
+    "how_ar": "رقم 2024 منشور. أما 2020 إلى 2023 فمحسوبة من إحصاءي 2014 و2024 بمعدل سنوي ثابت.",
+    "how_en": "Published for 2024. For 2020 to 2023, worked out from the 2014 and 2024 censuses at a constant yearly rate.",
+    "inputs": [
+     "hcp-2024",
+     "hcp-2014"
+    ],
+    "published_periods": [
+     "2024"
+    ]
+   }
+  },
+  "VAR_HOUSEHOLDS_TOTAL": {
+   "inputs": [
+    "hcp-2024",
+    "hcp-2014",
+    "s2-builtup",
+    "overture-buildings",
+    "overture-roads"
+   ],
+   "explain": true,
+   "area": {
+    "origin": "computed",
+    "how_ar": "مجموع المدينة موزّعًا بحسب مساحة طوابق السكن: أسطح المباني المرسومة في الحي، أو مساحته المبنية كما يراها Sentinel-2 حيث الخريطة ناقصة، مضروبة في عدد الطوابق المعتاد. والتوزيع نفسه لكل السنوات.",
+    "how_en": "The city total split by dwelling floor area: the roofs mapped in the district, or its built-up area seen by Sentinel-2 where the map is incomplete, times the usual number of floors. The same split serves every year."
+   },
+   "city": {
+    "origin": "computed",
+    "how_ar": "رقم 2024 منشور. أما 2020 إلى 2023 فمحسوبة من إحصاءي 2014 و2024 بمعدل سنوي ثابت.",
+    "how_en": "Published for 2024. For 2020 to 2023, worked out from the 2014 and 2024 censuses at a constant yearly rate.",
+    "inputs": [
+     "hcp-2024",
+     "hcp-2014"
+    ],
+    "published_periods": [
+     "2024"
+    ]
+   }
+  },
+  "VAR_URBAN_AREA_SQKM": {
+   "inputs": [
+    "overture-commune",
+    "overture-roads"
+   ],
+   "area": {
+    "origin": "computed",
+    "how_ar": "مقيسة على حدود الحي.",
+    "how_en": "Measured on the district's outline."
+   },
+   "city": {
+    "origin": "computed",
+    "how_ar": "مجموع الأحياء الستة عشر، وهي كل يابسة الجماعة، المبني منها وغير المبني.",
+    "how_en": "Sum of the 16 districts, which is all the land of the municipality, built on or not."
+   }
+  },
+  "VAR_GREEN_SPACE_SQM": {
+   "inputs": [
+    "overture-roads"
+   ],
+   "area": {
+    "origin": "computed",
+    "how_ar": "الحدائق والملاعب المفتوحة للأطفال وفضاءات الترفيه والعشب والساحات المرسومة في الخريطة في دجنبر 2026، مطبّقة على كل السنوات. لا تشمل الملاعب الرياضية. والحي الذي لم يُرسم فيه شيء، أو يقل سكانه عن 1,000، يبقى فارغًا.",
+    "how_en": "Parks, gardens, playgrounds, recreation grounds, lawns and squares drawn on the map in December 2026, applied to every year. Sports pitches are left out. A district with nothing mapped, or with fewer than 1,000 residents, stays blank."
+   },
+   "city": {
+    "origin": "computed",
+    "how_ar": "كل هذه الفضاءات المرسومة داخل الجماعة في دجنبر 2026، مطبّقة على كل السنوات. وما ليس في الخريطة لا يُحسب، فالرقم الحقيقي أعلى على الأرجح.",
+    "how_en": "All such spaces mapped in the municipality in December 2026, applied to every year. What is not on the map is not counted, so the true figure is probably higher."
+   }
+  },
+  "VAR_WATER_CONNECTED_HH": {
+   "inputs": [
+    "hcp-2024-housing",
+    "hcp-2024"
+   ],
+   "area": {
+    "origin": "none",
+    "how_ar": "لا يوجد رقم للأحياء، فتبقى خاناتها فارغة.",
+    "how_en": "No district figure exists, so districts stay blank."
+   },
+   "city": {
+    "origin": "computed",
+    "how_ar": "نسبة الأسر التي لديها ماء جارٍ في الإحصاء (98.4٪) مضروبة في عدد الأسر. ولا يفحص الإحصاء جودة الماء.",
+    "how_en": "The census share of households with running water (98.4%) times all households. The census does not test the water's quality."
+   }
+  },
+  "VAR_WASTE_COLLECTED_HH": {
+   "inputs": [
+    "hcp-2024-housing",
+    "hcp-2024"
+   ],
+   "area": {
+    "origin": "none",
+    "how_ar": "لا يوجد رقم للأحياء، فتبقى خاناتها فارغة.",
+    "how_en": "No district figure exists, so districts stay blank."
+   },
+   "city": {
+    "origin": "computed",
+    "how_ar": "نسبتا الأسر التي تستعمل حاوية الجماعة (82.5٪) أو شاحنة الجمع (14.2٪) في الإحصاء مضروبتان في عدد الأسر.",
+    "how_en": "The census shares of households using a municipal bin (82.5%) or a collection truck (14.2%) times all households."
+   }
+  },
+  "VAR_TRAFFIC_FATALITIES": {
+   "inputs": [
+    "narsa-deaths"
+   ],
+   "area": {
+    "origin": "none",
+    "how_ar": "لا يوجد رقم للأحياء، فتبقى خاناتها فارغة.",
+    "how_en": "No district figure exists, so districts stay blank."
+   },
+   "city": {
+    "origin": "published"
+   }
+  },
+  "VAR_PM25_ANNUAL": {
+   "inputs": [
+    "satpm-v6",
+    "overture-commune"
+   ],
+   "explain": true,
+   "area": {
+    "origin": "computed",
+    "how_ar": "متوسط خلايا الشبكة (0.01 درجة) الواقعة على يابسة الحي، موزونًا بالمساحة. عرض الخلية نحو 1 كم، فتتقاسمها الأحياء الصغيرة المتجاورة.",
+    "how_en": "Mean of the 0.01° cells on the district's land, weighted by area. Cells are about 1 km wide, so small neighbouring districts share them."
+   },
+   "city": {
+    "origin": "computed",
+    "how_ar": "متوسط الأحياء الستة عشر موزونًا بعدد السكان المقدّر.",
+    "how_en": "Mean of the 16 districts, weighted by their estimated population.",
+    "inputs": [
+     "satpm-v6",
+     "overture-commune",
+     "hcp-2024",
+     "hcp-2014"
+    ]
+   }
+  }
+ },
+ "comparisons": [
+  {
+   "id": "census-interpolated",
+   "values": [
+    "VAR_POP_TOTAL",
+    "VAR_HOUSEHOLDS_TOTAL"
+   ],
+   "any_two_years": true,
+   "short_ar": "السنوات بين الإحصاءين مقدّرة",
+   "short_en": "Years between censuses are estimated",
+   "note_ar": "أُحصي السكان في 2014 و2024. وما بينهما مسار بمعدل ثابت موزّع على الأحياء بالنسب نفسها، فالنمو متساوٍ في كل الأحياء بحكم الطريقة، ولا يدل على حي نما أسرع من غيره.",
+   "note_en": "People were counted in 2014 and 2024. The years between follow a constant rate, split over the districts in the same proportions, so every district grows alike by construction. It does not show that one grew faster than another."
+  },
+  {
+   "id": "map-fixed",
+   "values": [
+    "VAR_GREEN_SPACE_SQM"
+   ],
+   "any_two_years": true,
+   "short_ar": "الحدائق نفسها لكل السنوات",
+   "short_en": "Same green space every year",
+   "note_ar": "المساحات الخضراء والمفتوحة من خريطة واحدة (دجنبر 2026) مطبّقة على كل السنوات. أي تغيّر في نصيب الفرد مصدره أرقام السكان، لا الحدائق.",
+   "note_en": "Green and open space comes from one map (December 2026), applied to every year. A change per person comes from the population figures, not from the parks."
+  },
+  {
+   "id": "pm-uncertain",
+   "values": [
+    "VAR_PM25_ANNUAL"
+   ],
+   "any_two_years": true,
+   "short_ar": "فرق أصغر من خطأ النموذج",
+   "short_en": "Smaller than the model's error",
+   "note_ar": "التقديرات المفتوحة لـ PM2.5 في الداخلة تختلف فيما بينها بأكثر من الضعف، وهذا أكبر بكثير من الفرق بين السنوات أو بين الأحياء. اقرأ المستوى العام، لا الفروق الصغيرة.",
+   "note_en": "Open estimates of PM2.5 in Dakhla differ from each other by more than a factor of two, far more than the difference between years or districts. Read the general level, not small differences.",
+   "page": "https://www.satpm.org/v6-gl-03"
+  }
+ ]
+}

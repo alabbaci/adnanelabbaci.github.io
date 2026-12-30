@@ -43,3 +43,8 @@ dakhla-gpu/pipeline/.cache/
 # Dakhla Coast Monitor: per-pass radar rasters and Overture extracts (re-downloaded by the pipeline)
 dakhla-coast/pipeline/work/
 dakhla-coast/pipeline/.cache/
+
+# Urban Observatory · Dakhla: Overture, Sentinel-2 and SatPM2.5 downloads (re-downloaded by the pipeline),
+# and the uncompressed catalog the tests read (rebuilt by the builder)
+urban-observatory/source/.cache/
+urban-observatory/data/catalog.json

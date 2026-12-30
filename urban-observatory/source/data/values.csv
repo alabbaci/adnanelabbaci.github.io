@@ -1,0 +1,11 @@
+city_id,period,variable_id,value,unit,source_id,quality_status,owner,collected_at,source,last_updated,notes
+demo_city,2026,VAR_POP_TOTAL,1250000,people,SRC_DEMO_POPULATION,validated,Statistics Authority,2026-05-20,Demo population estimate file,2026-05-20,Accepted demo denominator
+demo_city,2026,VAR_URBAN_AREA_SQKM,315.4,sqkm,SRC_DEMO_BOUNDARY,validated,Planning Authority,2026-05-20,Demo planning boundary measurement,2026-05-20,Urban boundary v0.1
+demo_city,2026,VAR_POP_PT_ACCESS,812500,people,SRC_DEMO_TRANSPORT_ACCESS,estimated,Transport Authority,2026-05-20,Demo precomputed access estimate,2026-05-20,Estimated until spatial access model exists
+demo_city,2026,VAR_GREEN_SPACE_SQM,6400000,sqm,SRC_DEMO_GREEN_SPACE,validated,Municipality,2026-05-20,Demo parks inventory,2026-05-20,Public green and open spaces only
+demo_city,2026,VAR_HOUSEHOLDS_TOTAL,310000,households,SRC_DEMO_HOUSEHOLDS,validated,Statistics Authority,2026-05-20,Demo household estimate file,2026-05-20,Household denominator
+demo_city,2026,VAR_HOUSEHOLDS_BASIC_SERVICES,286000,households,SRC_DEMO_BASIC_SERVICES,pending,Utilities Authority,2026-05-20,Demo utilities service summary,2026-05-20,Pending utility reconciliation
+demo_city,2026,VAR_WASTE_COLLECTED_HH,294500,households,SRC_DEMO_WASTE,validated,Municipality,2026-05-20,Demo waste service route summary,2026-05-20,Regular collection service
+demo_city,2026,VAR_WATER_CONNECTED_HH,301000,households,SRC_DEMO_WATER,validated,Water Authority,2026-05-20,Demo water authority service summary,2026-05-20,Safe water service connection
+demo_city,2026,VAR_TRAFFIC_FATALITIES,145,people,SRC_DEMO_TRAFFIC_SAFETY,pending,Traffic Authority,2026-05-20,Demo traffic safety summary,2026-05-20,Pending cross-agency reconciliation
+demo_city,2026,VAR_PM25_ANNUAL,,ug_m3,SRC_DEMO_AIR_QUALITY,missing,Environment Authority,2026-05-20,Demo air monitoring summary,2026-05-20,Missing annual validated mean

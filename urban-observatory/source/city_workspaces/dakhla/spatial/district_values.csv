@@ -1,0 +1,371 @@
+period,area_id,variable_id,value,quality_status,source
+2020,DK01,VAR_GREEN_SPACE_SQM,9191,estimated,"Overture/OpenStreetMap: parks, gardens, playgrounds, recreation grounds, lawns and squares mapped in December 2026"
+2020,DK01,VAR_HOUSEHOLDS_TOTAL,2098,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2020,DK01,VAR_PM25_ANNUAL,16.16,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2020: 0.01° grid, area-weighted mean over the district's land"
+2020,DK01,VAR_POP_TOTAL,8072,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2020,DK01,VAR_URBAN_AREA_SQKM,0.5503,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2020,DK02,VAR_GREEN_SPACE_SQM,4516,estimated,"Overture/OpenStreetMap: parks, gardens, playgrounds, recreation grounds, lawns and squares mapped in December 2026"
+2020,DK02,VAR_HOUSEHOLDS_TOTAL,2213,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2020,DK02,VAR_PM25_ANNUAL,16.07,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2020: 0.01° grid, area-weighted mean over the district's land"
+2020,DK02,VAR_POP_TOTAL,8514,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2020,DK02,VAR_URBAN_AREA_SQKM,0.38,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2020,DK03,VAR_HOUSEHOLDS_TOTAL,2176,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2020,DK03,VAR_PM25_ANNUAL,16.56,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2020: 0.01° grid, area-weighted mean over the district's land"
+2020,DK03,VAR_POP_TOTAL,8374,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2020,DK03,VAR_URBAN_AREA_SQKM,0.537,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2020,DK04,VAR_GREEN_SPACE_SQM,12051,estimated,"Overture/OpenStreetMap: parks, gardens, playgrounds, recreation grounds, lawns and squares mapped in December 2026"
+2020,DK04,VAR_HOUSEHOLDS_TOTAL,2653,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2020,DK04,VAR_PM25_ANNUAL,16.23,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2020: 0.01° grid, area-weighted mean over the district's land"
+2020,DK04,VAR_POP_TOTAL,10208,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2020,DK04,VAR_URBAN_AREA_SQKM,0.7899,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2020,DK05,VAR_GREEN_SPACE_SQM,1956,estimated,"Overture/OpenStreetMap: parks, gardens, playgrounds, recreation grounds, lawns and squares mapped in December 2026"
+2020,DK05,VAR_HOUSEHOLDS_TOTAL,3202,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2020,DK05,VAR_PM25_ANNUAL,15.79,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2020: 0.01° grid, area-weighted mean over the district's land"
+2020,DK05,VAR_POP_TOTAL,12318,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2020,DK05,VAR_URBAN_AREA_SQKM,0.4747,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2020,DK06,VAR_HOUSEHOLDS_TOTAL,2700,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2020,DK06,VAR_PM25_ANNUAL,15.53,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2020: 0.01° grid, area-weighted mean over the district's land"
+2020,DK06,VAR_POP_TOTAL,10389,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2020,DK06,VAR_URBAN_AREA_SQKM,0.4559,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2020,DK07,VAR_GREEN_SPACE_SQM,46095,estimated,"Overture/OpenStreetMap: parks, gardens, playgrounds, recreation grounds, lawns and squares mapped in December 2026"
+2020,DK07,VAR_HOUSEHOLDS_TOTAL,872,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2020,DK07,VAR_PM25_ANNUAL,15.7,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2020: 0.01° grid, area-weighted mean over the district's land"
+2020,DK07,VAR_POP_TOTAL,3353,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2020,DK07,VAR_URBAN_AREA_SQKM,0.7984,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2020,DK08,VAR_GREEN_SPACE_SQM,6812,estimated,"Overture/OpenStreetMap: parks, gardens, playgrounds, recreation grounds, lawns and squares mapped in December 2026"
+2020,DK08,VAR_HOUSEHOLDS_TOTAL,7220,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2020,DK08,VAR_PM25_ANNUAL,15.82,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2020: 0.01° grid, area-weighted mean over the district's land"
+2020,DK08,VAR_POP_TOTAL,27778,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2020,DK08,VAR_URBAN_AREA_SQKM,1.9731,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2020,DK09,VAR_HOUSEHOLDS_TOTAL,5907,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2020,DK09,VAR_PM25_ANNUAL,16.27,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2020: 0.01° grid, area-weighted mean over the district's land"
+2020,DK09,VAR_POP_TOTAL,22728,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2020,DK09,VAR_URBAN_AREA_SQKM,1.9812,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2020,DK10,VAR_GREEN_SPACE_SQM,19533,estimated,"Overture/OpenStreetMap: parks, gardens, playgrounds, recreation grounds, lawns and squares mapped in December 2026"
+2020,DK10,VAR_HOUSEHOLDS_TOTAL,3224,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2020,DK10,VAR_PM25_ANNUAL,16.04,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2020: 0.01° grid, area-weighted mean over the district's land"
+2020,DK10,VAR_POP_TOTAL,12402,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2020,DK10,VAR_URBAN_AREA_SQKM,1.1831,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2020,DK11,VAR_HOUSEHOLDS_TOTAL,117,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2020,DK11,VAR_PM25_ANNUAL,16.06,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2020: 0.01° grid, area-weighted mean over the district's land"
+2020,DK11,VAR_POP_TOTAL,450,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2020,DK11,VAR_URBAN_AREA_SQKM,1.9948,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2020,DK12,VAR_GREEN_SPACE_SQM,4237,estimated,"Overture/OpenStreetMap: parks, gardens, playgrounds, recreation grounds, lawns and squares mapped in December 2026"
+2020,DK12,VAR_HOUSEHOLDS_TOTAL,2707,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2020,DK12,VAR_PM25_ANNUAL,16.23,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2020: 0.01° grid, area-weighted mean over the district's land"
+2020,DK12,VAR_POP_TOTAL,10415,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2020,DK12,VAR_URBAN_AREA_SQKM,0.8956,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2020,DK13,VAR_HOUSEHOLDS_TOTAL,18,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2020,DK13,VAR_PM25_ANNUAL,16.22,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2020: 0.01° grid, area-weighted mean over the district's land"
+2020,DK13,VAR_POP_TOTAL,68,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2020,DK13,VAR_URBAN_AREA_SQKM,9.637,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2020,DK14,VAR_GREEN_SPACE_SQM,25475,estimated,"Overture/OpenStreetMap: parks, gardens, playgrounds, recreation grounds, lawns and squares mapped in December 2026"
+2020,DK14,VAR_HOUSEHOLDS_TOTAL,285,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2020,DK14,VAR_PM25_ANNUAL,15.97,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2020: 0.01° grid, area-weighted mean over the district's land"
+2020,DK14,VAR_POP_TOTAL,1095,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2020,DK14,VAR_URBAN_AREA_SQKM,17.1834,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2020,DK15,VAR_GREEN_SPACE_SQM,6123,estimated,"Overture/OpenStreetMap: parks, gardens, playgrounds, recreation grounds, lawns and squares mapped in December 2026"
+2020,DK15,VAR_HOUSEHOLDS_TOTAL,396,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2020,DK15,VAR_PM25_ANNUAL,16.56,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2020: 0.01° grid, area-weighted mean over the district's land"
+2020,DK15,VAR_POP_TOTAL,1523,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2020,DK15,VAR_URBAN_AREA_SQKM,8.9278,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2020,DK16,VAR_HOUSEHOLDS_TOTAL,240,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2020,DK16,VAR_PM25_ANNUAL,17.3,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2020: 0.01° grid, area-weighted mean over the district's land"
+2020,DK16,VAR_POP_TOTAL,924,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2020,DK16,VAR_URBAN_AREA_SQKM,9.8615,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2021,DK01,VAR_GREEN_SPACE_SQM,9191,estimated,"Overture/OpenStreetMap: parks, gardens, playgrounds, recreation grounds, lawns and squares mapped in December 2026"
+2021,DK01,VAR_HOUSEHOLDS_TOTAL,2223,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2021,DK01,VAR_PM25_ANNUAL,14.81,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2021: 0.01° grid, area-weighted mean over the district's land"
+2021,DK01,VAR_POP_TOTAL,8437,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2021,DK01,VAR_URBAN_AREA_SQKM,0.5503,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2021,DK02,VAR_GREEN_SPACE_SQM,4516,estimated,"Overture/OpenStreetMap: parks, gardens, playgrounds, recreation grounds, lawns and squares mapped in December 2026"
+2021,DK02,VAR_HOUSEHOLDS_TOTAL,2345,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2021,DK02,VAR_PM25_ANNUAL,14.74,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2021: 0.01° grid, area-weighted mean over the district's land"
+2021,DK02,VAR_POP_TOTAL,8899,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2021,DK02,VAR_URBAN_AREA_SQKM,0.38,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2021,DK03,VAR_HOUSEHOLDS_TOTAL,2306,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2021,DK03,VAR_PM25_ANNUAL,15.11,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2021: 0.01° grid, area-weighted mean over the district's land"
+2021,DK03,VAR_POP_TOTAL,8753,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2021,DK03,VAR_URBAN_AREA_SQKM,0.537,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2021,DK04,VAR_GREEN_SPACE_SQM,12051,estimated,"Overture/OpenStreetMap: parks, gardens, playgrounds, recreation grounds, lawns and squares mapped in December 2026"
+2021,DK04,VAR_HOUSEHOLDS_TOTAL,2811,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2021,DK04,VAR_PM25_ANNUAL,14.78,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2021: 0.01° grid, area-weighted mean over the district's land"
+2021,DK04,VAR_POP_TOTAL,10671,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2021,DK04,VAR_URBAN_AREA_SQKM,0.7899,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2021,DK05,VAR_GREEN_SPACE_SQM,1956,estimated,"Overture/OpenStreetMap: parks, gardens, playgrounds, recreation grounds, lawns and squares mapped in December 2026"
+2021,DK05,VAR_HOUSEHOLDS_TOTAL,3392,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2021,DK05,VAR_PM25_ANNUAL,14.26,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2021: 0.01° grid, area-weighted mean over the district's land"
+2021,DK05,VAR_POP_TOTAL,12875,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2021,DK05,VAR_URBAN_AREA_SQKM,0.4747,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2021,DK06,VAR_HOUSEHOLDS_TOTAL,2861,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2021,DK06,VAR_PM25_ANNUAL,14.28,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2021: 0.01° grid, area-weighted mean over the district's land"
+2021,DK06,VAR_POP_TOTAL,10859,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2021,DK06,VAR_URBAN_AREA_SQKM,0.4559,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2021,DK07,VAR_GREEN_SPACE_SQM,46095,estimated,"Overture/OpenStreetMap: parks, gardens, playgrounds, recreation grounds, lawns and squares mapped in December 2026"
+2021,DK07,VAR_HOUSEHOLDS_TOTAL,923,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2021,DK07,VAR_PM25_ANNUAL,14.48,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2021: 0.01° grid, area-weighted mean over the district's land"
+2021,DK07,VAR_POP_TOTAL,3505,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2021,DK07,VAR_URBAN_AREA_SQKM,0.7984,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2021,DK08,VAR_GREEN_SPACE_SQM,6812,estimated,"Overture/OpenStreetMap: parks, gardens, playgrounds, recreation grounds, lawns and squares mapped in December 2026"
+2021,DK08,VAR_HOUSEHOLDS_TOTAL,7650,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2021,DK08,VAR_PM25_ANNUAL,14.24,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2021: 0.01° grid, area-weighted mean over the district's land"
+2021,DK08,VAR_POP_TOTAL,29036,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2021,DK08,VAR_URBAN_AREA_SQKM,1.9731,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2021,DK09,VAR_HOUSEHOLDS_TOTAL,6259,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2021,DK09,VAR_PM25_ANNUAL,14.58,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2021: 0.01° grid, area-weighted mean over the district's land"
+2021,DK09,VAR_POP_TOTAL,23757,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2021,DK09,VAR_URBAN_AREA_SQKM,1.9812,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2021,DK10,VAR_GREEN_SPACE_SQM,19533,estimated,"Overture/OpenStreetMap: parks, gardens, playgrounds, recreation grounds, lawns and squares mapped in December 2026"
+2021,DK10,VAR_HOUSEHOLDS_TOTAL,3415,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2021,DK10,VAR_PM25_ANNUAL,15.0,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2021: 0.01° grid, area-weighted mean over the district's land"
+2021,DK10,VAR_POP_TOTAL,12963,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2021,DK10,VAR_URBAN_AREA_SQKM,1.1831,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2021,DK11,VAR_HOUSEHOLDS_TOTAL,124,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2021,DK11,VAR_PM25_ANNUAL,15.1,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2021: 0.01° grid, area-weighted mean over the district's land"
+2021,DK11,VAR_POP_TOTAL,470,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2021,DK11,VAR_URBAN_AREA_SQKM,1.9948,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2021,DK12,VAR_GREEN_SPACE_SQM,4237,estimated,"Overture/OpenStreetMap: parks, gardens, playgrounds, recreation grounds, lawns and squares mapped in December 2026"
+2021,DK12,VAR_HOUSEHOLDS_TOTAL,2868,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2021,DK12,VAR_PM25_ANNUAL,15.2,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2021: 0.01° grid, area-weighted mean over the district's land"
+2021,DK12,VAR_POP_TOTAL,10886,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2021,DK12,VAR_URBAN_AREA_SQKM,0.8956,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2021,DK13,VAR_HOUSEHOLDS_TOTAL,19,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2021,DK13,VAR_PM25_ANNUAL,14.78,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2021: 0.01° grid, area-weighted mean over the district's land"
+2021,DK13,VAR_POP_TOTAL,71,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2021,DK13,VAR_URBAN_AREA_SQKM,9.637,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2021,DK14,VAR_GREEN_SPACE_SQM,25475,estimated,"Overture/OpenStreetMap: parks, gardens, playgrounds, recreation grounds, lawns and squares mapped in December 2026"
+2021,DK14,VAR_HOUSEHOLDS_TOTAL,302,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2021,DK14,VAR_PM25_ANNUAL,13.91,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2021: 0.01° grid, area-weighted mean over the district's land"
+2021,DK14,VAR_POP_TOTAL,1145,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2021,DK14,VAR_URBAN_AREA_SQKM,17.1834,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2021,DK15,VAR_GREEN_SPACE_SQM,6123,estimated,"Overture/OpenStreetMap: parks, gardens, playgrounds, recreation grounds, lawns and squares mapped in December 2026"
+2021,DK15,VAR_HOUSEHOLDS_TOTAL,419,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2021,DK15,VAR_PM25_ANNUAL,14.59,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2021: 0.01° grid, area-weighted mean over the district's land"
+2021,DK15,VAR_POP_TOTAL,1592,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2021,DK15,VAR_URBAN_AREA_SQKM,8.9278,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2021,DK16,VAR_HOUSEHOLDS_TOTAL,255,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2021,DK16,VAR_PM25_ANNUAL,15.1,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2021: 0.01° grid, area-weighted mean over the district's land"
+2021,DK16,VAR_POP_TOTAL,966,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2021,DK16,VAR_URBAN_AREA_SQKM,9.8615,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2022,DK01,VAR_GREEN_SPACE_SQM,9191,estimated,"Overture/OpenStreetMap: parks, gardens, playgrounds, recreation grounds, lawns and squares mapped in December 2026"
+2022,DK01,VAR_HOUSEHOLDS_TOTAL,2355,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2022,DK01,VAR_PM25_ANNUAL,14.94,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2022: 0.01° grid, area-weighted mean over the district's land"
+2022,DK01,VAR_POP_TOTAL,8819,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2022,DK01,VAR_URBAN_AREA_SQKM,0.5503,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2022,DK02,VAR_GREEN_SPACE_SQM,4516,estimated,"Overture/OpenStreetMap: parks, gardens, playgrounds, recreation grounds, lawns and squares mapped in December 2026"
+2022,DK02,VAR_HOUSEHOLDS_TOTAL,2484,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2022,DK02,VAR_PM25_ANNUAL,14.84,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2022: 0.01° grid, area-weighted mean over the district's land"
+2022,DK02,VAR_POP_TOTAL,9302,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2022,DK02,VAR_URBAN_AREA_SQKM,0.38,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2022,DK03,VAR_HOUSEHOLDS_TOTAL,2443,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2022,DK03,VAR_PM25_ANNUAL,15.16,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2022: 0.01° grid, area-weighted mean over the district's land"
+2022,DK03,VAR_POP_TOTAL,9149,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2022,DK03,VAR_URBAN_AREA_SQKM,0.537,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2022,DK04,VAR_GREEN_SPACE_SQM,12051,estimated,"Overture/OpenStreetMap: parks, gardens, playgrounds, recreation grounds, lawns and squares mapped in December 2026"
+2022,DK04,VAR_HOUSEHOLDS_TOTAL,2979,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2022,DK04,VAR_PM25_ANNUAL,14.84,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2022: 0.01° grid, area-weighted mean over the district's land"
+2022,DK04,VAR_POP_TOTAL,11153,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2022,DK04,VAR_URBAN_AREA_SQKM,0.7899,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2022,DK05,VAR_GREEN_SPACE_SQM,1956,estimated,"Overture/OpenStreetMap: parks, gardens, playgrounds, recreation grounds, lawns and squares mapped in December 2026"
+2022,DK05,VAR_HOUSEHOLDS_TOTAL,3594,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2022,DK05,VAR_PM25_ANNUAL,14.51,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2022: 0.01° grid, area-weighted mean over the district's land"
+2022,DK05,VAR_POP_TOTAL,13458,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2022,DK05,VAR_URBAN_AREA_SQKM,0.4747,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2022,DK06,VAR_HOUSEHOLDS_TOTAL,3031,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2022,DK06,VAR_PM25_ANNUAL,14.48,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2022: 0.01° grid, area-weighted mean over the district's land"
+2022,DK06,VAR_POP_TOTAL,11351,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2022,DK06,VAR_URBAN_AREA_SQKM,0.4559,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2022,DK07,VAR_GREEN_SPACE_SQM,46095,estimated,"Overture/OpenStreetMap: parks, gardens, playgrounds, recreation grounds, lawns and squares mapped in December 2026"
+2022,DK07,VAR_HOUSEHOLDS_TOTAL,978,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2022,DK07,VAR_PM25_ANNUAL,14.61,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2022: 0.01° grid, area-weighted mean over the district's land"
+2022,DK07,VAR_POP_TOTAL,3664,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2022,DK07,VAR_URBAN_AREA_SQKM,0.7984,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2022,DK08,VAR_GREEN_SPACE_SQM,6812,estimated,"Overture/OpenStreetMap: parks, gardens, playgrounds, recreation grounds, lawns and squares mapped in December 2026"
+2022,DK08,VAR_HOUSEHOLDS_TOTAL,8105,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2022,DK08,VAR_PM25_ANNUAL,14.54,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2022: 0.01° grid, area-weighted mean over the district's land"
+2022,DK08,VAR_POP_TOTAL,30350,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2022,DK08,VAR_URBAN_AREA_SQKM,1.9731,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2022,DK09,VAR_HOUSEHOLDS_TOTAL,6632,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2022,DK09,VAR_PM25_ANNUAL,14.84,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2022: 0.01° grid, area-weighted mean over the district's land"
+2022,DK09,VAR_POP_TOTAL,24832,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2022,DK09,VAR_URBAN_AREA_SQKM,1.9812,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2022,DK10,VAR_GREEN_SPACE_SQM,19533,estimated,"Overture/OpenStreetMap: parks, gardens, playgrounds, recreation grounds, lawns and squares mapped in December 2026"
+2022,DK10,VAR_HOUSEHOLDS_TOTAL,3619,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2022,DK10,VAR_PM25_ANNUAL,15.05,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2022: 0.01° grid, area-weighted mean over the district's land"
+2022,DK10,VAR_POP_TOTAL,13550,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2022,DK10,VAR_URBAN_AREA_SQKM,1.1831,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2022,DK11,VAR_HOUSEHOLDS_TOTAL,131,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2022,DK11,VAR_PM25_ANNUAL,15.2,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2022: 0.01° grid, area-weighted mean over the district's land"
+2022,DK11,VAR_POP_TOTAL,492,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2022,DK11,VAR_URBAN_AREA_SQKM,1.9948,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2022,DK12,VAR_GREEN_SPACE_SQM,4237,estimated,"Overture/OpenStreetMap: parks, gardens, playgrounds, recreation grounds, lawns and squares mapped in December 2026"
+2022,DK12,VAR_HOUSEHOLDS_TOTAL,3039,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2022,DK12,VAR_PM25_ANNUAL,15.3,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2022: 0.01° grid, area-weighted mean over the district's land"
+2022,DK12,VAR_POP_TOTAL,11378,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2022,DK12,VAR_URBAN_AREA_SQKM,0.8956,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2022,DK13,VAR_HOUSEHOLDS_TOTAL,20,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2022,DK13,VAR_PM25_ANNUAL,15.1,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2022: 0.01° grid, area-weighted mean over the district's land"
+2022,DK13,VAR_POP_TOTAL,75,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2022,DK13,VAR_URBAN_AREA_SQKM,9.637,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2022,DK14,VAR_GREEN_SPACE_SQM,25475,estimated,"Overture/OpenStreetMap: parks, gardens, playgrounds, recreation grounds, lawns and squares mapped in December 2026"
+2022,DK14,VAR_HOUSEHOLDS_TOTAL,320,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2022,DK14,VAR_PM25_ANNUAL,14.55,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2022: 0.01° grid, area-weighted mean over the district's land"
+2022,DK14,VAR_POP_TOTAL,1197,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2022,DK14,VAR_URBAN_AREA_SQKM,17.1834,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2022,DK15,VAR_GREEN_SPACE_SQM,6123,estimated,"Overture/OpenStreetMap: parks, gardens, playgrounds, recreation grounds, lawns and squares mapped in December 2026"
+2022,DK15,VAR_HOUSEHOLDS_TOTAL,444,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2022,DK15,VAR_PM25_ANNUAL,15.03,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2022: 0.01° grid, area-weighted mean over the district's land"
+2022,DK15,VAR_POP_TOTAL,1663,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2022,DK15,VAR_URBAN_AREA_SQKM,8.9278,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2022,DK16,VAR_HOUSEHOLDS_TOTAL,270,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2022,DK16,VAR_PM25_ANNUAL,15.54,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2022: 0.01° grid, area-weighted mean over the district's land"
+2022,DK16,VAR_POP_TOTAL,1010,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2022,DK16,VAR_URBAN_AREA_SQKM,9.8615,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2023,DK01,VAR_GREEN_SPACE_SQM,9191,estimated,"Overture/OpenStreetMap: parks, gardens, playgrounds, recreation grounds, lawns and squares mapped in December 2026"
+2023,DK01,VAR_HOUSEHOLDS_TOTAL,2495,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2023,DK01,VAR_PM25_ANNUAL,12.31,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2023: 0.01° grid, area-weighted mean over the district's land"
+2023,DK01,VAR_POP_TOTAL,9218,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2023,DK01,VAR_URBAN_AREA_SQKM,0.5503,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2023,DK02,VAR_GREEN_SPACE_SQM,4516,estimated,"Overture/OpenStreetMap: parks, gardens, playgrounds, recreation grounds, lawns and squares mapped in December 2026"
+2023,DK02,VAR_HOUSEHOLDS_TOTAL,2632,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2023,DK02,VAR_PM25_ANNUAL,12.23,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2023: 0.01° grid, area-weighted mean over the district's land"
+2023,DK02,VAR_POP_TOTAL,9723,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2023,DK02,VAR_URBAN_AREA_SQKM,0.38,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2023,DK03,VAR_HOUSEHOLDS_TOTAL,2589,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2023,DK03,VAR_PM25_ANNUAL,12.58,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2023: 0.01° grid, area-weighted mean over the district's land"
+2023,DK03,VAR_POP_TOTAL,9563,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2023,DK03,VAR_URBAN_AREA_SQKM,0.537,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2023,DK04,VAR_GREEN_SPACE_SQM,12051,estimated,"Overture/OpenStreetMap: parks, gardens, playgrounds, recreation grounds, lawns and squares mapped in December 2026"
+2023,DK04,VAR_HOUSEHOLDS_TOTAL,3156,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2023,DK04,VAR_PM25_ANNUAL,12.19,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2023: 0.01° grid, area-weighted mean over the district's land"
+2023,DK04,VAR_POP_TOTAL,11658,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2023,DK04,VAR_URBAN_AREA_SQKM,0.7899,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2023,DK05,VAR_GREEN_SPACE_SQM,1956,estimated,"Overture/OpenStreetMap: parks, gardens, playgrounds, recreation grounds, lawns and squares mapped in December 2026"
+2023,DK05,VAR_HOUSEHOLDS_TOTAL,3808,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2023,DK05,VAR_PM25_ANNUAL,11.98,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2023: 0.01° grid, area-weighted mean over the district's land"
+2023,DK05,VAR_POP_TOTAL,14067,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2023,DK05,VAR_URBAN_AREA_SQKM,0.4747,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2023,DK06,VAR_HOUSEHOLDS_TOTAL,3212,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2023,DK06,VAR_PM25_ANNUAL,11.94,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2023: 0.01° grid, area-weighted mean over the district's land"
+2023,DK06,VAR_POP_TOTAL,11865,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2023,DK06,VAR_URBAN_AREA_SQKM,0.4559,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2023,DK07,VAR_GREEN_SPACE_SQM,46095,estimated,"Overture/OpenStreetMap: parks, gardens, playgrounds, recreation grounds, lawns and squares mapped in December 2026"
+2023,DK07,VAR_HOUSEHOLDS_TOTAL,1037,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2023,DK07,VAR_PM25_ANNUAL,12.04,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2023: 0.01° grid, area-weighted mean over the district's land"
+2023,DK07,VAR_POP_TOTAL,3830,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2023,DK07,VAR_URBAN_AREA_SQKM,0.7984,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2023,DK08,VAR_GREEN_SPACE_SQM,6812,estimated,"Overture/OpenStreetMap: parks, gardens, playgrounds, recreation grounds, lawns and squares mapped in December 2026"
+2023,DK08,VAR_HOUSEHOLDS_TOTAL,8587,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2023,DK08,VAR_PM25_ANNUAL,12.12,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2023: 0.01° grid, area-weighted mean over the district's land"
+2023,DK08,VAR_POP_TOTAL,31723,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2023,DK08,VAR_URBAN_AREA_SQKM,1.9731,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2023,DK09,VAR_HOUSEHOLDS_TOTAL,7026,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2023,DK09,VAR_PM25_ANNUAL,12.57,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2023: 0.01° grid, area-weighted mean over the district's land"
+2023,DK09,VAR_POP_TOTAL,25956,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2023,DK09,VAR_URBAN_AREA_SQKM,1.9812,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2023,DK10,VAR_GREEN_SPACE_SQM,19533,estimated,"Overture/OpenStreetMap: parks, gardens, playgrounds, recreation grounds, lawns and squares mapped in December 2026"
+2023,DK10,VAR_HOUSEHOLDS_TOTAL,3834,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2023,DK10,VAR_PM25_ANNUAL,12.39,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2023: 0.01° grid, area-weighted mean over the district's land"
+2023,DK10,VAR_POP_TOTAL,14163,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2023,DK10,VAR_URBAN_AREA_SQKM,1.1831,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2023,DK11,VAR_HOUSEHOLDS_TOTAL,139,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2023,DK11,VAR_PM25_ANNUAL,12.58,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2023: 0.01° grid, area-weighted mean over the district's land"
+2023,DK11,VAR_POP_TOTAL,514,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2023,DK11,VAR_URBAN_AREA_SQKM,1.9948,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2023,DK12,VAR_GREEN_SPACE_SQM,4237,estimated,"Overture/OpenStreetMap: parks, gardens, playgrounds, recreation grounds, lawns and squares mapped in December 2026"
+2023,DK12,VAR_HOUSEHOLDS_TOTAL,3219,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2023,DK12,VAR_PM25_ANNUAL,12.75,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2023: 0.01° grid, area-weighted mean over the district's land"
+2023,DK12,VAR_POP_TOTAL,11894,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2023,DK12,VAR_URBAN_AREA_SQKM,0.8956,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2023,DK13,VAR_HOUSEHOLDS_TOTAL,21,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2023,DK13,VAR_PM25_ANNUAL,12.83,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2023: 0.01° grid, area-weighted mean over the district's land"
+2023,DK13,VAR_POP_TOTAL,78,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2023,DK13,VAR_URBAN_AREA_SQKM,9.637,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2023,DK14,VAR_GREEN_SPACE_SQM,25475,estimated,"Overture/OpenStreetMap: parks, gardens, playgrounds, recreation grounds, lawns and squares mapped in December 2026"
+2023,DK14,VAR_HOUSEHOLDS_TOTAL,339,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2023,DK14,VAR_PM25_ANNUAL,12.4,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2023: 0.01° grid, area-weighted mean over the district's land"
+2023,DK14,VAR_POP_TOTAL,1251,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2023,DK14,VAR_URBAN_AREA_SQKM,17.1834,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2023,DK15,VAR_GREEN_SPACE_SQM,6123,estimated,"Overture/OpenStreetMap: parks, gardens, playgrounds, recreation grounds, lawns and squares mapped in December 2026"
+2023,DK15,VAR_HOUSEHOLDS_TOTAL,471,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2023,DK15,VAR_PM25_ANNUAL,12.66,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2023: 0.01° grid, area-weighted mean over the district's land"
+2023,DK15,VAR_POP_TOTAL,1739,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2023,DK15,VAR_URBAN_AREA_SQKM,8.9278,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2023,DK16,VAR_HOUSEHOLDS_TOTAL,286,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2023,DK16,VAR_PM25_ANNUAL,13.38,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2023: 0.01° grid, area-weighted mean over the district's land"
+2023,DK16,VAR_POP_TOTAL,1056,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2023,DK16,VAR_URBAN_AREA_SQKM,9.8615,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2024,DK01,VAR_GREEN_SPACE_SQM,9191,estimated,"Overture/OpenStreetMap: parks, gardens, playgrounds, recreation grounds, lawns and squares mapped in December 2026"
+2024,DK01,VAR_HOUSEHOLDS_TOTAL,2644,estimated,"HCP census (RGPH) 2024; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2024,DK01,VAR_PM25_ANNUAL,14.53,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2024: 0.01° grid, area-weighted mean over the district's land"
+2024,DK01,VAR_POP_TOTAL,9635,estimated,"HCP census (RGPH) 2024; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2024,DK01,VAR_URBAN_AREA_SQKM,0.5503,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2024,DK02,VAR_GREEN_SPACE_SQM,4516,estimated,"Overture/OpenStreetMap: parks, gardens, playgrounds, recreation grounds, lawns and squares mapped in December 2026"
+2024,DK02,VAR_HOUSEHOLDS_TOTAL,2789,estimated,"HCP census (RGPH) 2024; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2024,DK02,VAR_PM25_ANNUAL,14.43,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2024: 0.01° grid, area-weighted mean over the district's land"
+2024,DK02,VAR_POP_TOTAL,10163,estimated,"HCP census (RGPH) 2024; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2024,DK02,VAR_URBAN_AREA_SQKM,0.38,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2024,DK03,VAR_HOUSEHOLDS_TOTAL,2743,estimated,"HCP census (RGPH) 2024; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2024,DK03,VAR_PM25_ANNUAL,14.79,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2024: 0.01° grid, area-weighted mean over the district's land"
+2024,DK03,VAR_POP_TOTAL,9996,estimated,"HCP census (RGPH) 2024; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2024,DK03,VAR_URBAN_AREA_SQKM,0.537,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2024,DK04,VAR_GREEN_SPACE_SQM,12051,estimated,"Overture/OpenStreetMap: parks, gardens, playgrounds, recreation grounds, lawns and squares mapped in December 2026"
+2024,DK04,VAR_HOUSEHOLDS_TOTAL,3344,estimated,"HCP census (RGPH) 2024; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2024,DK04,VAR_PM25_ANNUAL,14.42,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2024: 0.01° grid, area-weighted mean over the district's land"
+2024,DK04,VAR_POP_TOTAL,12186,estimated,"HCP census (RGPH) 2024; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2024,DK04,VAR_URBAN_AREA_SQKM,0.7899,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2024,DK05,VAR_GREEN_SPACE_SQM,1956,estimated,"Overture/OpenStreetMap: parks, gardens, playgrounds, recreation grounds, lawns and squares mapped in December 2026"
+2024,DK05,VAR_HOUSEHOLDS_TOTAL,4035,estimated,"HCP census (RGPH) 2024; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2024,DK05,VAR_PM25_ANNUAL,14.16,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2024: 0.01° grid, area-weighted mean over the district's land"
+2024,DK05,VAR_POP_TOTAL,14704,estimated,"HCP census (RGPH) 2024; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2024,DK05,VAR_URBAN_AREA_SQKM,0.4747,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2024,DK06,VAR_HOUSEHOLDS_TOTAL,3403,estimated,"HCP census (RGPH) 2024; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2024,DK06,VAR_PM25_ANNUAL,14.17,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2024: 0.01° grid, area-weighted mean over the district's land"
+2024,DK06,VAR_POP_TOTAL,12402,estimated,"HCP census (RGPH) 2024; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2024,DK06,VAR_URBAN_AREA_SQKM,0.4559,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2024,DK07,VAR_GREEN_SPACE_SQM,46095,estimated,"Overture/OpenStreetMap: parks, gardens, playgrounds, recreation grounds, lawns and squares mapped in December 2026"
+2024,DK07,VAR_HOUSEHOLDS_TOTAL,1098,estimated,"HCP census (RGPH) 2024; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2024,DK07,VAR_PM25_ANNUAL,14.28,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2024: 0.01° grid, area-weighted mean over the district's land"
+2024,DK07,VAR_POP_TOTAL,4003,estimated,"HCP census (RGPH) 2024; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2024,DK07,VAR_URBAN_AREA_SQKM,0.7984,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2024,DK08,VAR_GREEN_SPACE_SQM,6812,estimated,"Overture/OpenStreetMap: parks, gardens, playgrounds, recreation grounds, lawns and squares mapped in December 2026"
+2024,DK08,VAR_HOUSEHOLDS_TOTAL,9098,estimated,"HCP census (RGPH) 2024; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2024,DK08,VAR_PM25_ANNUAL,14.31,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2024: 0.01° grid, area-weighted mean over the district's land"
+2024,DK08,VAR_POP_TOTAL,33159,estimated,"HCP census (RGPH) 2024; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2024,DK08,VAR_URBAN_AREA_SQKM,1.9731,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2024,DK09,VAR_HOUSEHOLDS_TOTAL,7444,estimated,"HCP census (RGPH) 2024; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2024,DK09,VAR_PM25_ANNUAL,14.76,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2024: 0.01° grid, area-weighted mean over the district's land"
+2024,DK09,VAR_POP_TOTAL,27131,estimated,"HCP census (RGPH) 2024; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2024,DK09,VAR_URBAN_AREA_SQKM,1.9812,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2024,DK10,VAR_GREEN_SPACE_SQM,19533,estimated,"Overture/OpenStreetMap: parks, gardens, playgrounds, recreation grounds, lawns and squares mapped in December 2026"
+2024,DK10,VAR_HOUSEHOLDS_TOTAL,4062,estimated,"HCP census (RGPH) 2024; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2024,DK10,VAR_PM25_ANNUAL,14.69,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2024: 0.01° grid, area-weighted mean over the district's land"
+2024,DK10,VAR_POP_TOTAL,14804,estimated,"HCP census (RGPH) 2024; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2024,DK10,VAR_URBAN_AREA_SQKM,1.1831,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2024,DK11,VAR_HOUSEHOLDS_TOTAL,147,estimated,"HCP census (RGPH) 2024; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2024,DK11,VAR_PM25_ANNUAL,14.91,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2024: 0.01° grid, area-weighted mean over the district's land"
+2024,DK11,VAR_POP_TOTAL,537,estimated,"HCP census (RGPH) 2024; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2024,DK11,VAR_URBAN_AREA_SQKM,1.9948,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2024,DK12,VAR_GREEN_SPACE_SQM,4237,estimated,"Overture/OpenStreetMap: parks, gardens, playgrounds, recreation grounds, lawns and squares mapped in December 2026"
+2024,DK12,VAR_HOUSEHOLDS_TOTAL,3411,estimated,"HCP census (RGPH) 2024; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2024,DK12,VAR_PM25_ANNUAL,15.03,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2024: 0.01° grid, area-weighted mean over the district's land"
+2024,DK12,VAR_POP_TOTAL,12432,estimated,"HCP census (RGPH) 2024; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2024,DK12,VAR_URBAN_AREA_SQKM,0.8956,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2024,DK13,VAR_HOUSEHOLDS_TOTAL,22,estimated,"HCP census (RGPH) 2024; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2024,DK13,VAR_PM25_ANNUAL,15.02,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2024: 0.01° grid, area-weighted mean over the district's land"
+2024,DK13,VAR_POP_TOTAL,82,estimated,"HCP census (RGPH) 2024; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2024,DK13,VAR_URBAN_AREA_SQKM,9.637,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2024,DK14,VAR_GREEN_SPACE_SQM,25475,estimated,"Overture/OpenStreetMap: parks, gardens, playgrounds, recreation grounds, lawns and squares mapped in December 2026"
+2024,DK14,VAR_HOUSEHOLDS_TOTAL,359,estimated,"HCP census (RGPH) 2024; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2024,DK14,VAR_PM25_ANNUAL,14.53,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2024: 0.01° grid, area-weighted mean over the district's land"
+2024,DK14,VAR_POP_TOTAL,1307,estimated,"HCP census (RGPH) 2024; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2024,DK14,VAR_URBAN_AREA_SQKM,17.1834,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2024,DK15,VAR_GREEN_SPACE_SQM,6123,estimated,"Overture/OpenStreetMap: parks, gardens, playgrounds, recreation grounds, lawns and squares mapped in December 2026"
+2024,DK15,VAR_HOUSEHOLDS_TOTAL,499,estimated,"HCP census (RGPH) 2024; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2024,DK15,VAR_PM25_ANNUAL,14.77,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2024: 0.01° grid, area-weighted mean over the district's land"
+2024,DK15,VAR_POP_TOTAL,1818,estimated,"HCP census (RGPH) 2024; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2024,DK15,VAR_URBAN_AREA_SQKM,8.9278,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)
+2024,DK16,VAR_HOUSEHOLDS_TOTAL,303,estimated,"HCP census (RGPH) 2024; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2024,DK16,VAR_PM25_ANNUAL,15.44,estimated,"SatPM2.5 V6.GL.03 (ACAG) 2024: 0.01° grid, area-weighted mean over the district's land"
+2024,DK16,VAR_POP_TOTAL,1104,estimated,"HCP census (RGPH) 2024; split over the districts by dwelling floor area (Sentinel-2, Overture/OpenStreetMap)"
+2024,DK16,VAR_URBAN_AREA_SQKM,9.8615,validated,Land area of the district polygon (Overture/OpenStreetMap commune boundary)

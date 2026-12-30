@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!-- SPDX-FileCopyrightText: 2026 Mohamed Abdelrahman Ebrahim
+     SPDX-License-Identifier: MIT -->
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Urban Observatory · Dakhla</title>
+  <meta name="description" content="Dakhla, Morocco: ten city indicators over 16 districts, 2020–2024, each with its source and formula. In English and Arabic." />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="author" content="Mohamed Abdelrahman Ebrahim" />
+  <!-- before first paint (no flash): the visitor's saved theme and language — a ?lang=ar|en link
+       wins, a first visit opens in English on the dark theme; any choice is kept for the next visit -->
+  <script>try{var d=document.documentElement,t=localStorage.getItem("uo_theme"),l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("uo_lang");if(t!=="light"&&t!=="dark")t="dark";if(l!=="ar"&&l!=="en")l="en";d.dataset.theme=t;d.lang=l;d.dir=l==="ar"?"rtl":"ltr";if(l==="ar")document.title="المرصد الحضري · الداخلة"}catch(e){document.documentElement.dataset.theme="dark";document.documentElement.lang="en";document.documentElement.dir="ltr"}</script>
+  <!-- bare "three" imports (three.js addons) resolve to the vendored copy -->
+  <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/shell.css" />
+  <link rel="stylesheet" href="css/dataviz.css" />
+  <link rel="stylesheet" href="css/screens/home.css" />
+  <link rel="stylesheet" href="css/screens/catalog.css" />
+  <link rel="stylesheet" href="css/screens/indicator.css" />
+  <link rel="stylesheet" href="css/screens/cities.css" />
+  <link rel="stylesheet" href="css/screens/workspace.css" />
+  <link rel="stylesheet" href="css/screens/dashboard.css" />
+  <link rel="stylesheet" href="css/screens/data.css" />
+  <link rel="stylesheet" href="css/screens/compare.css" />
+  <link rel="stylesheet" href="css/screens/sources.css" />
+  <link rel="stylesheet" href="vendor/maplibre-gl/maplibre-gl.css" />
+  <link rel="stylesheet" href="css/map.css" />
+  <link rel="stylesheet" href="css/report.css" />
+  <link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;&lt;circle cx='16' cy='16' r='13' fill='none' stroke='%233552c4' stroke-width='3'/&gt;&lt;circle cx='16' cy='16' r='5' fill='%233552c4'/&gt;&lt;/svg&gt;" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <div class="boot-splash" id="bootSplash">
+      <div class="boot-mark"></div>
+      <div class="boot-text"><span class="boot-ar">المرصد الحضري · </span>Urban Observatory</div>
+    </div>
+  </div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

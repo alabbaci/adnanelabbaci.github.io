@@ -1,0 +1,11 @@
+indicator_id,city_id,baseline_period,baseline_value,current_period,target_period,target_value,target_min,target_max,direction,notes
+ind_obs_pop_001,demo_city,2024,1180000,2026,2030,1320000,,,higher_is_better,Context indicator target is a planning scenario rather than a normative performance target
+ind_obs_pop_002,demo_city,2024,3800,2026,2030,4050,3900,4200,target_band,Demo target treats 3900 to 4200 people per sq km as the preferred compact-growth band
+ind_obs_trn_001,demo_city,2024,52,2026,2030,75,,,higher_is_better,Raise share of residents with convenient public transport access
+ind_obs_grn_001,demo_city,2024,4.2,2026,2030,8,,,higher_is_better,Increase public green and open space per capita
+ind_obs_hsg_001,demo_city,2024,88,2026,2030,97,,,higher_is_better,Improve household access to bundled basic services
+ind_obs_wst_001,demo_city,2024,89,2026,2030,98,,,higher_is_better,Improve regular solid waste collection coverage
+ind_obs_wat_001,demo_city,2024,93,2026,2030,99,,,higher_is_better,Improve safe water service connection coverage
+ind_obs_mob_001,demo_city,2024,14,2026,2030,7,,,lower_is_better,Reduce road traffic fatality rate per 100000 people
+ind_obs_air_001,demo_city,2024,26,2026,2030,15,,,lower_is_better,Reduce annual PM2.5 average when data becomes available
+ind_obs_gov_001,demo_city,2024,70,2026,2030,100,,,higher_is_better,Reach complete starter variable availability

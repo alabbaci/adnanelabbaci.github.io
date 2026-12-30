@@ -1,0 +1,23 @@
+period,variable_id,value,quality_status,source
+2020,VAR_GREEN_SPACE_SQM,194531,estimated,Overture/OpenStreetMap: all green and open public space mapped in the commune in December 2026
+2020,VAR_HOUSEHOLDS_TOTAL,36028,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them"
+2020,VAR_POP_TOTAL,138611,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them"
+2020,VAR_TRAFFIC_FATALITIES,8,validated,"NARSA (CNER): Recueil des statistiques des accidents corporels 2020, agglomeration of Dakhla"
+2021,VAR_GREEN_SPACE_SQM,194531,estimated,Overture/OpenStreetMap: all green and open public space mapped in the commune in December 2026
+2021,VAR_HOUSEHOLDS_TOTAL,38172,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them"
+2021,VAR_POP_TOTAL,144885,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them"
+2021,VAR_TRAFFIC_FATALITIES,13,validated,"NARSA (CNER): Recueil des statistiques des accidents corporels 2021, agglomeration of Dakhla"
+2022,VAR_GREEN_SPACE_SQM,194531,estimated,Overture/OpenStreetMap: all green and open public space mapped in the commune in December 2026
+2022,VAR_HOUSEHOLDS_TOTAL,40444,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them"
+2022,VAR_POP_TOTAL,151443,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them"
+2022,VAR_TRAFFIC_FATALITIES,19,validated,"NARSA (CNER): Recueil des statistiques des accidents corporels 2022, agglomeration of Dakhla"
+2023,VAR_GREEN_SPACE_SQM,194531,estimated,Overture/OpenStreetMap: all green and open public space mapped in the commune in December 2026
+2023,VAR_HOUSEHOLDS_TOTAL,42851,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them"
+2023,VAR_POP_TOTAL,158298,estimated,"HCP censuses 2014 and 2024, constant yearly rate between them"
+2023,VAR_TRAFFIC_FATALITIES,11,validated,"NARSA (CNER): Recueil des statistiques des accidents corporels 2023, agglomeration of Dakhla"
+2024,VAR_GREEN_SPACE_SQM,194531,estimated,Overture/OpenStreetMap: all green and open public space mapped in the commune in December 2026
+2024,VAR_HOUSEHOLDS_TOTAL,45401,validated,HCP census (RGPH) 2024
+2024,VAR_POP_TOTAL,165463,validated,HCP census (RGPH) 2024
+2024,VAR_TRAFFIC_FATALITIES,13,validated,"NARSA (CNER): Recueil des statistiques des accidents corporels 2024, agglomeration of Dakhla"
+2024,VAR_WASTE_COLLECTED_HH,43903,validated,"HCP census 2024: 82.5% use a municipal bin and 14.2% a collection truck × 45,401 households"
+2024,VAR_WATER_CONNECTED_HH,44675,validated,"HCP census 2024: 98.4% of households have running water × 45,401 households"

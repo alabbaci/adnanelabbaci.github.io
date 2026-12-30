@@ -1,0 +1,65 @@
+{
+  "city_id": "dakhla",
+  "agencies": [
+    {
+      "agency_id": "hcp_dakhla",
+      "name_en": "High Commission for Planning (HCP), Dakhla-Oued Eddahab",
+      "name_ar": "المندوبية السامية للتخطيط، جهة الداخلة - وادي الذهب",
+      "agency_type": "statistics_office",
+      "administrative_level": "region",
+      "contact_status": "missing_contact",
+      "communication_automation": "not_implemented_file_first",
+      "notes": "Editable local agency registry entry. No agency was contacted; the values come from published sources."
+    },
+    {
+      "agency_id": "commune_dakhla",
+      "name_en": "Commune of Dakhla",
+      "name_ar": "جماعة الداخلة",
+      "agency_type": "municipality",
+      "administrative_level": "city",
+      "contact_status": "missing_contact",
+      "communication_automation": "not_implemented_file_first",
+      "notes": "Editable local agency registry entry. No agency was contacted; the values come from published sources."
+    },
+    {
+      "agency_id": "agence_urbaine_dakhla",
+      "name_en": "Urban Agency of Dakhla-Oued Eddahab",
+      "name_ar": "الوكالة الحضرية للداخلة - وادي الذهب",
+      "agency_type": "planning_agency",
+      "administrative_level": "region",
+      "contact_status": "missing_contact",
+      "communication_automation": "not_implemented_file_first",
+      "notes": "A 2026 law merges the urban agencies into regional planning and housing agencies; rename once the new agency is running."
+    },
+    {
+      "agency_id": "srm_dakhla",
+      "name_en": "Regional Multiservices Company (SRM) Dakhla-Oued Eddahab",
+      "name_ar": "الشركة الجهوية متعددة الخدمات الداخلة - وادي الذهب",
+      "agency_type": "utility",
+      "administrative_level": "region",
+      "contact_status": "missing_contact",
+      "communication_automation": "not_implemented_file_first",
+      "notes": "Runs drinking water, electricity and sewerage since 6 October 2025; ONEE did before."
+    },
+    {
+      "agency_id": "narsa",
+      "name_en": "National Road Safety Agency (NARSA)",
+      "name_ar": "الوكالة الوطنية للسلامة الطرقية (نارسا)",
+      "agency_type": "traffic_safety_unit",
+      "administrative_level": "national",
+      "contact_status": "missing_contact",
+      "communication_automation": "not_implemented_file_first",
+      "notes": "Editable local agency registry entry. No agency was contacted; the values come from published sources."
+    },
+    {
+      "agency_id": "environnement_dakhla",
+      "name_en": "Regional environment directorate, Dakhla-Oued Eddahab",
+      "name_ar": "المديرية الجهوية للبيئة، الداخلة - وادي الذهب",
+      "agency_type": "environment_authority",
+      "administrative_level": "region",
+      "contact_status": "missing_contact",
+      "communication_automation": "not_implemented_file_first",
+      "notes": "Editable local agency registry entry. No agency was contacted; the values come from published sources."
+    }
+  ]
+}

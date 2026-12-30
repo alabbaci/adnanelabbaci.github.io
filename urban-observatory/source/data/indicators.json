@@ -1,0 +1,326 @@
+{
+  "catalog_metadata": {
+    "catalog_id": "urban_observatory_starter_10",
+    "version": "0.1.0",
+    "period": "2026",
+    "city_id": "demo_city",
+    "scope": "No-database starter demo",
+    "notes": "Ten starter indicators selected from population, mobility, environment, housing, utilities, road safety, air quality, and data governance themes."
+  },
+  "indicators": [
+    {
+      "indicator_id": "ind_obs_pop_001",
+      "code": "OBS-POP-001",
+      "name_ar": "إجمالي السكان الحضريين",
+      "name_en": "Total urban population",
+      "definition": "Total population living within the agreed urban reporting boundary for the selected period.",
+      "primary_framework_id": "LOCAL",
+      "framework_hint": "SDG 11 / local observatory foundation",
+      "domain": "society",
+      "theme": "population",
+      "unit": "people",
+      "frequency": "annual",
+      "spatial_level": "city",
+      "formula_id": "formula_direct_total_population",
+      "required_variables": [
+        "VAR_POP_TOTAL"
+      ],
+      "reliability_tier": "T4",
+      "target_direction": "higher_is_better",
+      "owner_hint": "Statistics Authority",
+      "methodology_reference": "SRC_LOCAL_OBSERVATORY",
+      "notes": "Foundational denominator for several starter indicators. Demo value uses a fictional source."
+    },
+    {
+      "indicator_id": "ind_obs_pop_002",
+      "code": "OBS-POP-002",
+      "name_ar": "الكثافة السكانية",
+      "name_en": "Population density",
+      "definition": "Number of urban residents per square kilometer of the agreed urban reporting boundary.",
+      "primary_framework_id": "UMF",
+      "framework_hint": "UMF / ISO 37120 planning context",
+      "domain": "society",
+      "theme": "population",
+      "unit": "people_per_sqkm",
+      "frequency": "annual",
+      "spatial_level": "city",
+      "formula_id": "formula_population_density",
+      "required_variables": [
+        "VAR_POP_TOTAL",
+        "VAR_URBAN_AREA_SQKM"
+      ],
+      "reliability_tier": "T4",
+      "target_direction": "target_band",
+      "owner_hint": "Statistics Authority; Planning Authority",
+      "methodology_reference": "SRC_UMF",
+      "un_counterpart": {
+        "name": "Population density (UN-Habitat)",
+        "document": "https://unhabitat.org/sites/default/files/2020/10/nua-monitoring-framework-and-related-indicators_1.pdf",
+        "differs_en": "It is no. 28 in UN-Habitat's 2020 draft framework for monitoring the New Urban Agenda, and divides population by the urban area. Ours uses the boundary chosen for each city.",
+        "differs_ar": "وهو رقم 28 في مسودة إطار موئل الأمم المتحدة لعام 2020 لرصد الخطة الحضرية الجديدة، ويقسم السكان على المساحة الحضرية. ومؤشر المرصد يستخدم الحدود المختارة لكل مدينة.",
+        "cities": {
+          "dakhla": {
+            "note_en": "For Dakhla the Observatory takes all the land of the municipality, built on or not, so the city figure is far below what the built-up districts show.",
+            "note_ar": "وفي الداخلة يحسب المرصد كل يابسة الجماعة، المبني منها وغير المبني، فرقم المدينة أقل بكثير مما تُظهره الأحياء المبنية."
+          }
+        }
+      },
+      "notes": "Uses pre-agreed urban boundary area for the file-first demo."
+    },
+    {
+      "indicator_id": "ind_obs_trn_001",
+      "code": "OBS-TRN-001",
+      "name_ar": "نسبة الوصول إلى النقل العام",
+      "name_en": "Public transport access rate",
+      "definition": "Percentage of urban population with convenient access to public transport based on a precomputed access population.",
+      "primary_framework_id": "SDG11",
+      "framework_hint": "SDG 11.2.1 / UMF mobility",
+      "domain": "mobility",
+      "theme": "transport",
+      "unit": "percent",
+      "frequency": "annual",
+      "spatial_level": "city",
+      "formula_id": "formula_public_transport_access_rate",
+      "required_variables": [
+        "VAR_POP_PT_ACCESS",
+        "VAR_POP_TOTAL"
+      ],
+      "reliability_tier": "T4",
+      "target_direction": "higher_is_better",
+      "owner_hint": "Transport Authority; Planning Authority",
+      "methodology_reference": "SRC_UNSD_SDG_METADATA",
+      "un_counterpart": {
+        "name": "SDG 11.2.1",
+        "indicator": "OKB_SDG_11_02_01",
+        "document": "https://unstats.un.org/sdgs/metadata/files/Metadata-11-02-01.pdf",
+        "differs_en": "That is the share of people within a walk along the streets of 500 m from a bus or tram stop, or 1 km from a train, metro or ferry stop. Ours does not fix the distance and has no breakdown by sex, age or disability.",
+        "differs_ar": "وهو نسبة السكان الذين يبعدون، سيرًا في الشوارع، ما لا يزيد على 500 متر عن موقف حافلات أو ترام، أو 1 كم عن محطة قطار أو مترو أو مرسى عبّارات. ومؤشر المرصد لا يحدد المسافة، ولا يفصّل النتيجة بحسب الجنس أو العمر أو الإعاقة.",
+        "cities": {
+          "dakhla": {
+            "note_en": "Dakhla has no figure: no city bus network was running at the end of 2026.",
+            "note_ar": "ولا رقم للداخلة: لم تكن فيها شبكة حافلات حضرية عاملة في نهاية 2026."
+          }
+        }
+      },
+      "notes": "Spatial access can be calculated later; this demo uses a precomputed access population."
+    },
+    {
+      "indicator_id": "ind_obs_grn_001",
+      "code": "OBS-GRN-001",
+      "name_ar": "نصيب الفرد من المساحات الخضراء والمفتوحة",
+      "name_en": "Green/open space per capita",
+      "definition": "Square meters of public green and open space available per urban resident.",
+      "primary_framework_id": "SDG11",
+      "framework_hint": "SDG 11.7 / local open-space planning",
+      "domain": "environment",
+      "theme": "green_space",
+      "unit": "sqm_per_person",
+      "frequency": "annual",
+      "spatial_level": "city",
+      "formula_id": "formula_green_space_per_capita",
+      "required_variables": [
+        "VAR_GREEN_SPACE_SQM",
+        "VAR_POP_TOTAL"
+      ],
+      "reliability_tier": "T4",
+      "target_direction": "higher_is_better",
+      "owner_hint": "Municipality; Planning Authority",
+      "methodology_reference": "SRC_UNSD_SDG_METADATA",
+      "un_counterpart": {
+        "name": "Green area per capita (UMF-47)",
+        "document": "https://unhabitat.org/sites/default/files/2022/08/the_global_urban_monitoring_framework_metadata.pdf",
+        "differs_en": "It is in UN-Habitat's Global Urban Monitoring Framework, and counts public and private areas with vegetation. Ours counts public space only, with or without vegetation.",
+        "differs_ar": "وهو من إطار الرصد الحضري لموئل الأمم المتحدة، ويحسب المساحات ذات الغطاء النباتي، العامة والخاصة. ومؤشر المرصد يحسب المساحات العامة وحدها، بنبات أو من دونه.",
+        "cities": {
+          "dakhla": {
+            "note_en": "The Dakhla figure counts the parks and squares drawn on OpenStreetMap, which may miss some.",
+            "note_ar": "ورقم الداخلة يحسب الحدائق والساحات المرسومة في OpenStreetMap، وقد ينقصها بعضها."
+          }
+        }
+      },
+      "notes": "Uses total public green/open space area in square meters."
+    },
+    {
+      "indicator_id": "ind_obs_hsg_001",
+      "code": "OBS-HSG-001",
+      "name_ar": "نسبة الأسر التي لديها خدمات أساسية",
+      "name_en": "Households with basic services",
+      "definition": "Percentage of households reported as having access to the bundled minimum basic services used in the demo.",
+      "primary_framework_id": "SDG11",
+      "framework_hint": "SDG 11.1 / UMF housing and basic services",
+      "domain": "housing",
+      "theme": "basic_services",
+      "unit": "percent",
+      "frequency": "annual",
+      "spatial_level": "city",
+      "formula_id": "formula_basic_services_rate",
+      "required_variables": [
+        "VAR_HOUSEHOLDS_BASIC_SERVICES",
+        "VAR_HOUSEHOLDS_TOTAL"
+      ],
+      "reliability_tier": "T4",
+      "target_direction": "higher_is_better",
+      "owner_hint": "Utilities Authority; Municipality",
+      "methodology_reference": "SRC_UNSD_SDG_METADATA",
+      "notes": "Basic services are treated as a bundled demo variable."
+    },
+    {
+      "indicator_id": "ind_obs_wst_001",
+      "code": "OBS-WST-001",
+      "name_ar": "تغطية جمع النفايات الصلبة",
+      "name_en": "Solid waste collection coverage",
+      "definition": "Percentage of households served by regular solid waste collection.",
+      "primary_framework_id": "ISO37120",
+      "framework_hint": "ISO 37120 / local municipal services",
+      "domain": "environment",
+      "theme": "waste",
+      "unit": "percent",
+      "frequency": "annual",
+      "spatial_level": "city",
+      "formula_id": "formula_waste_collection_coverage",
+      "required_variables": [
+        "VAR_WASTE_COLLECTED_HH",
+        "VAR_HOUSEHOLDS_TOTAL"
+      ],
+      "reliability_tier": "T4",
+      "target_direction": "higher_is_better",
+      "owner_hint": "Municipality",
+      "methodology_reference": "SRC_ISO_37120",
+      "un_counterpart": {
+        "name": "Solid Waste Collection (U4SSC)",
+        "document": "https://www.itu.int/en/publications/Documents/tsb/2017-U4SSC-Collection-Methodology/files/basic-html/page53.html",
+        "differs_en": "It is from the UN's United for Smart Sustainable Cities initiative, with the same arithmetic. It asks for collection at least once a week; ours only asks that it be regular.",
+        "differs_ar": "وهو من مبادرة الأمم المتحدة «متحدون من أجل مدن ذكية مستدامة»، والعملية الحسابية واحدة. ويطلب الجمع مرة في الأسبوع على الأقل، ومؤشر المرصد يكتفي بأن يكون الجمع منتظمًا."
+      },
+      "notes": "Uses households as the starter denominator."
+    },
+    {
+      "indicator_id": "ind_obs_wat_001",
+      "code": "OBS-WAT-001",
+      "name_ar": "نسبة الوصول إلى خدمة مياه آمنة",
+      "name_en": "Access to safe water service",
+      "definition": "Percentage of households connected to a safe water service in the reporting boundary.",
+      "primary_framework_id": "ISO37120",
+      "framework_hint": "SDG 6 / ISO 37120 utilities",
+      "domain": "utilities",
+      "theme": "water",
+      "unit": "percent",
+      "frequency": "annual",
+      "spatial_level": "city",
+      "formula_id": "formula_water_access_rate",
+      "required_variables": [
+        "VAR_WATER_CONNECTED_HH",
+        "VAR_HOUSEHOLDS_TOTAL"
+      ],
+      "reliability_tier": "T4",
+      "target_direction": "higher_is_better",
+      "owner_hint": "Water Authority",
+      "methodology_reference": "SRC_ISO_37120",
+      "un_counterpart": {
+        "name": "Potable Water Supply (U4SSC)",
+        "document": "https://www.itu.int/en/publications/Documents/tsb/2017-U4SSC-Collection-Methodology/files/basic-html/page49.html",
+        "differs_en": "It is from the UN's United for Smart Sustainable Cities initiative, with the same arithmetic. It counts a household whose water comes from a source on the premises and is safe to drink. Ours counts every household connected to a safe water service, and checks neither quality nor continuity.",
+        "differs_ar": "وهو من مبادرة الأمم المتحدة «متحدون من أجل مدن ذكية مستدامة»، والعملية الحسابية واحدة. ويحسب الأسرة التي يأتي ماؤها من مصدر في موقع السكن ويكون صالحًا للشرب. ومؤشر المرصد يحسب كل أسرة متصلة بخدمة مياه آمنة، من دون التحقق من الجودة أو استمرار الخدمة."
+      },
+      "notes": "Uses household connection count for the first demo."
+    },
+    {
+      "indicator_id": "ind_obs_mob_001",
+      "code": "OBS-MOB-001",
+      "name_ar": "معدل وفيات حوادث المرور",
+      "name_en": "Road traffic fatalities rate",
+      "definition": "Annual road traffic fatalities per 100,000 urban residents.",
+      "primary_framework_id": "SDG11",
+      "framework_hint": "SDG 3.6 / urban safety",
+      "domain": "mobility",
+      "theme": "road_safety",
+      "unit": "per_100k_people",
+      "frequency": "annual",
+      "spatial_level": "city",
+      "formula_id": "formula_traffic_fatalities_rate",
+      "required_variables": [
+        "VAR_TRAFFIC_FATALITIES",
+        "VAR_POP_TOTAL"
+      ],
+      "reliability_tier": "T4",
+      "target_direction": "lower_is_better",
+      "owner_hint": "Traffic Authority",
+      "methodology_reference": "SRC_UNSD_SDG_METADATA",
+      "un_counterpart": {
+        "name": "Death rate due to road traffic injuries (UMF-08)",
+        "document": "https://unhabitat.org/sites/default/files/2022/08/the_global_urban_monitoring_framework_metadata.pdf",
+        "differs_en": "It is UN-Habitat's city version of SDG 3.6.1, and the arithmetic is the same. It counts deaths within 30 days of the crash; ours sets no time limit.",
+        "differs_ar": "وهو نسخة موئل الأمم المتحدة للمدن من مؤشر SDG 3.6.1، والعملية الحسابية واحدة. ويحسب الوفيات خلال 30 يومًا من الحادث، ومؤشر المرصد لا يحدد مدة."
+      },
+      "notes": "Useful for dashboarding even before full crash-location spatial analysis."
+    },
+    {
+      "indicator_id": "ind_obs_air_001",
+      "code": "OBS-AIR-001",
+      "name_ar": "متوسط PM2.5 السنوي",
+      "name_en": "Annual PM2.5 average",
+      "definition": "Annual mean PM2.5 concentration for the city reporting period.",
+      "primary_framework_id": "SDG11",
+      "framework_hint": "SDG 11.6.2 / environmental health",
+      "domain": "environment",
+      "theme": "air_quality",
+      "unit": "ug_m3",
+      "frequency": "annual",
+      "spatial_level": "city",
+      "formula_id": "formula_direct_pm25",
+      "required_variables": [
+        "VAR_PM25_ANNUAL"
+      ],
+      "reliability_tier": "T4",
+      "target_direction": "lower_is_better",
+      "owner_hint": "Environment Authority",
+      "methodology_reference": "SRC_UNSD_SDG_METADATA",
+      "un_counterpart": {
+        "name": "SDG 11.6.2",
+        "indicator": "OKB_SDG_11_06_02",
+        "document": "https://unstats.un.org/sdgs/metadata/files/Metadata-11-06-02.pdf",
+        "differs_en": "That is the mean for a whole country's urban population, weighted by population, from a World Health Organization model. Ours covers one city and returns the mean it is given, weighted or not.",
+        "differs_ar": "وهو المتوسط لسكان الحضر في الدولة كلها، موزونًا بعدد السكان، من نموذج لمنظمة الصحة العالمية. ومؤشر المرصد لمدينة واحدة، ويعرض المتوسط كما يصله، موزونًا أو غير موزون.",
+        "cities": {
+          "dakhla": {
+            "note_en": "Dakhla's city figure is weighted by estimated population and comes from a satellite-derived map, since no monitor publishes PM2.5 there.",
+            "note_ar": "ورقم مدينة الداخلة موزون بعدد السكان المقدّر، ومصدره خريطة مستخلصة من الأقمار الصناعية، إذ لا محطة هناك تنشر PM2.5."
+          }
+        }
+      },
+      "notes": "Intentionally missing in demo values to prove missing-data reporting."
+    },
+    {
+      "indicator_id": "ind_obs_gov_001",
+      "code": "OBS-GOV-001",
+      "name_ar": "اكتمال تحديث المؤشرات",
+      "name_en": "Indicator update completeness",
+      "definition": "Percentage of starter variables with usable values for the current reporting period.",
+      "primary_framework_id": "LOCAL",
+      "framework_hint": "Local observatory data governance",
+      "domain": "governance",
+      "theme": "data_quality",
+      "unit": "percent",
+      "frequency": "annual",
+      "spatial_level": "city",
+      "formula_id": "formula_indicator_update_completeness",
+      "required_variables": [
+        "VAR_POP_TOTAL",
+        "VAR_URBAN_AREA_SQKM",
+        "VAR_POP_PT_ACCESS",
+        "VAR_GREEN_SPACE_SQM",
+        "VAR_HOUSEHOLDS_TOTAL",
+        "VAR_HOUSEHOLDS_BASIC_SERVICES",
+        "VAR_WASTE_COLLECTED_HH",
+        "VAR_WATER_CONNECTED_HH",
+        "VAR_TRAFFIC_FATALITIES",
+        "VAR_PM25_ANNUAL"
+      ],
+      "reliability_tier": "T4",
+      "target_direction": "higher_is_better",
+      "owner_hint": "Observatory Program Office",
+      "methodology_reference": "SRC_LOCAL_OBSERVATORY",
+      "notes": "Product-specific meta-indicator that can compute even when some source variables are missing."
+    }
+  ]
+}

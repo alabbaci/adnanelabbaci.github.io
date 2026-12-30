@@ -53,6 +53,12 @@
 > automatically every three hours with no server and no keys
 > ([map](dakhla-coast/index.html)).
 
+> [📐 Urban Observatory · Dakhla](urban-observatory/README.md), ten city
+> indicators over 16 districts, 2020–2024, each with its formula, source and
+> quality label, on a dashboard, a 3D city, a printable report and an air
+> story, in English and Arabic. A port of Mohamed Abdelrahman Ebrahim's
+> Urban Observatory ([app](urban-observatory/index.html)).
+
 # 3D Heat Traps & Pedestrian Exposure in Dakhla
 
 A spatial analysis pipeline that maps Dakhla's 3D urban geometry to find
