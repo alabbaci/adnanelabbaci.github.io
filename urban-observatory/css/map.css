@@ -260,12 +260,6 @@ html[lang="ar"] .map-kicker { font-size: 12.5px; letter-spacing: 0; text-transfo
 
 /* ---------- entry points into the map ---------- */
 .tab-btn.tab-map { position: relative; }
-.tab-spark {
-  width: 8px; height: 8px; border-radius: 50%;
-  background: conic-gradient(from 0deg, #4b63e0, #2bc9c0, #9cefb2, #4b63e0);
-  box-shadow: 0 0 10px rgba(43, 201, 192, 0.7);
-  animation: spin 3s linear infinite;
-}
 
 .area-chip {
   display: inline-flex; align-items: center; gap: 6px;

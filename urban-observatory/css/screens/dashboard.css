@@ -2,7 +2,7 @@
    SPDX-License-Identifier: MIT */
 
 /* ============================================================
-   City dashboard: sub-view bar, overview (results at a glance, follow-up, pipeline,
+   City dashboard: sub-view bar, overview (results table, missing data, quality,
    domain matrix), results grid, trends, agencies list, quality.
    ============================================================ */
 
@@ -19,50 +19,39 @@
 .dash-none.ok { color: var(--sage-ink); font-weight: 600; }
 .dash-rule { margin: var(--s-5) 0; }
 
-/* ---------------- overview: 12-column grid ---------------- */
-.dash-overview { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); }
-.dash-span-4 { grid-column: span 4; }
-.dash-span-5 { grid-column: span 5; }
-.dash-span-7 { grid-column: span 7; }
-.dash-span-8 { grid-column: span 8; }
-.dash-span-12 { grid-column: 1 / -1; }
+/* the dashboard is a working page: small corners, no texture behind it */
+.dash { --radius-lg: 10px; --radius: 8px; }
+.app-shell:has(.dash)::before { content: none; }
+/* words keep their own hyphens and figures; only columns of numbers need equal widths */
+.dash :is(.card-title, .dash-views, .fu-name, .rs-notes, .res-name) { font-variant-numeric: normal; }
 
-/* results at a glance: tiles on hairlines inside one panel */
-.glance { overflow: hidden; display: flex; flex-direction: column; }
-.glance .panel-head { margin-bottom: var(--s-4); }
-.glance-grid {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px;
-  margin: 0 calc(-1 * var(--s-5)); border-block: 1px solid var(--line); background: var(--line);
-}
-.glance-tile {
-  display: flex; flex-direction: column; gap: 8px; min-width: 0;
-  padding: var(--s-4) var(--s-5) var(--s-5); background: var(--surface);
-  transition: background var(--t-fast) var(--ease-std);
-}
-.glance-tile:hover { background: var(--surface-2); }
-/* the air story: a slim way into /stories/air/ under the results */
-.glance-story {
-  display: flex; align-items: center; gap: var(--s-3); margin: var(--s-4) 0 0; padding: var(--s-3) var(--s-4);
-  border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface-2); color: var(--ink);
-  text-decoration: none; transition: border-color var(--t-fast) var(--ease-std), background var(--t-fast) var(--ease-std);
-}
-.glance-story:hover { border-color: var(--accent); }
-.glance-story .ico { width: 18px; height: 18px; flex: none; color: var(--accent); }
-.glance-story .gs-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
-.glance-story .gs-text b { font-size: 14px; font-weight: 800; }
-.glance-story .gs-text span { font-size: 12.5px; color: var(--ink-dim); line-height: 1.5; }
-/* a short last row stretches its tiles, so no empty cell shows the hairline colour */
-.glance-tile:last-child:nth-child(3n + 2) { grid-column: span 2; }
-.glance-tile:last-child:nth-child(3n + 1) { grid-column: span 3; }
-.gt-name {
-  font-size: 13.5px; font-weight: 700; line-height: 1.6; color: var(--ink);
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 3.2em;
-}
-html[lang="en"] .gt-name { line-height: 1.45; min-height: 2.9em; }
-.gt-val { font-family: var(--f-num); font-size: var(--fs-num-l); font-weight: 650; line-height: 1.1; color: var(--ink-hi); letter-spacing: -0.015em; margin-top: auto; }
-.gt-val .unit { font-family: var(--f-body-ar); letter-spacing: 0; }
-html[lang="en"] .gt-val .unit { font-family: var(--f-body-en); }
-.glance .dash-none { padding-inline: 0; }
+/* ---------------- overview: results and domains · what is missing and how good the data is ---------------- */
+.dash-overview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 340px); gap: var(--gap); align-items: start; }
+.dash-main, .dash-side { display: grid; gap: var(--gap); min-width: 0; }
+.dash-overview > .card { grid-column: 1 / -1; }
+
+/* results: one row per indicator */
+.rs-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.rs-table thead th { padding: 0 0 8px; font-size: var(--fs-micro); font-weight: 600; color: var(--ink-dim); text-align: start; vertical-align: bottom; }
+.rs-table :is(tbody th, td) { padding: 12px 0; border-top: 1px solid var(--line); text-align: start; vertical-align: middle; }
+.rs-table :is(th, td):not(:last-child) { padding-inline-end: var(--s-4); }
+.rs-table tbody th { font-weight: 600; color: var(--ink); line-height: 1.5; }
+.rs-table tbody th a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.rs-val { font-family: var(--f-num); font-size: 18px; font-weight: 650; color: var(--ink-hi); }
+.rs-val .unit { font-family: var(--f-body-ar); font-size: 12.5px; }
+html[lang="en"] .rs-val .unit { font-family: var(--f-body-en); }
+.rs-trend { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.rs-trend sup { font-size: 11px; line-height: 1; color: var(--ink-dim); align-self: flex-start; margin-inline-start: -4px; }
+/* a change that carries a note is not good or bad news */
+.rs-trend.is-noted .delta-badge, .dash :is(.res-trend, .trend-head):has(.yr-notes) .delta-badge { color: var(--ink); background: none; }
+.rs-none { color: var(--ink-faint); }
+td.rs-basis { font-size: var(--fs-micro); color: var(--ink-dim); }
+td.rs-basis .rs-q { display: block; padding-inline-start: 13px; }
+.rs-notes { margin: 0; padding: var(--s-4) 0 0; padding-inline-start: 18px; border-top: 1px solid var(--line); font-size: 12.5px; line-height: 1.6; color: var(--ink-dim); max-width: 80ch; }
+html[lang="ar"] .rs-notes { line-height: 1.8; }
+.rs-notes li + li { margin-top: 4px; }
+.rs-story { margin: var(--s-4) 0 0; }
+.results .dash-none { padding-inline: 0; }
 
 /* follow-up: one task per missing variable */
 .followup { display: flex; flex-direction: column; }
@@ -74,10 +63,9 @@ html[lang="en"] .gt-val .unit { font-family: var(--f-body-en); }
 }
 .fu-main { min-width: 0; }
 .fu-name {
-  font-size: 13.5px; font-weight: 700; line-height: 1.6; color: var(--ink-hi);
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  font-size: 13.5px; font-weight: 700; line-height: 1.5; color: var(--ink-hi);
 }
-.fu-meta { font-size: var(--fs-micro); color: var(--ink-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fu-meta { font-size: var(--fs-micro); line-height: 1.5; color: var(--ink-dim); }
 .fu-go {
   display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
   font-size: 12.5px; font-weight: 700; color: var(--accent);
@@ -111,7 +99,7 @@ html[lang="en"] .res-name { line-height: 1.35; }
 html[lang="en"] .res-value .unit { font-family: var(--f-body-en); }
 /* the line and its change side by side; a note on comparing the years goes under them */
 .res-trend { display: grid; grid-template-columns: auto 1fr; align-items: center; justify-items: start; gap: 4px 10px; }
-.res-trend .yr-notes { grid-column: 1 / -1; }
+.res-trend .yr-notes { grid-column: 1 / -1; align-items: flex-start; }
 .trend-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
 .trend-tags .origin { align-self: center; }
 .trend-head .yr-notes { align-items: flex-end; }
@@ -169,7 +157,6 @@ html[lang="en"] .th-val .unit { font-family: var(--f-body-en); }
   border-top: 0; padding-block: 10px; background: var(--surface-2);
   font-size: 12.5px; font-weight: 700; color: var(--ink-dim);
 }
-html[lang="en"] .ag-head { font-size: 11.5px; letter-spacing: 0.04em; text-transform: uppercase; }
 .ag-id { min-width: 0; }
 .ag-name {
   font-size: 14.5px; font-weight: 700; line-height: 1.55; color: var(--ink-hi);
@@ -179,9 +166,9 @@ html[lang="en"] .ag-head { font-size: 11.5px; letter-spacing: 0.04em; text-trans
 .ag-state { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--ink); }
 .ag-load { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--ink-dim); }
 .ag-load .meter { flex: 1; width: auto; min-width: 48px; }
-.ag-missing { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
-.ag-missing .chip.tag { max-width: 190px; overflow: hidden; text-overflow: ellipsis; transition: border-color var(--t-fast), color var(--t-fast); }
-.ag-missing .chip.tag:hover { border-color: var(--accent); color: var(--accent); }
+.ag-missing { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; font-size: 13px; line-height: 1.5; }
+.ag-missing a { color: var(--accent); }
+.ag-missing a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .ag-none { color: var(--ink-faint); }
 
 /* ---------------- quality ---------------- */
@@ -209,7 +196,7 @@ html[lang="en"] .ag-head { font-size: 11.5px; letter-spacing: 0.04em; text-trans
 
 /* ---------------- responsive ---------------- */
 @media (max-width: 1180px) {
-  .dash-span-4, .dash-span-5, .dash-span-7, .dash-span-8 { grid-column: 1 / -1; }
+  .dash-overview { grid-template-columns: minmax(0, 1fr); }
   .res-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .res-group.n3 { grid-column: span 2; }
 }
@@ -223,7 +210,18 @@ html[lang="en"] .ag-head { font-size: 11.5px; letter-spacing: 0.04em; text-trans
   .ag-row:nth-child(2) { border-top: 0; }
 }
 @media (max-width: 760px) {
-  .glance-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* a row becomes a block: name and value, then the change and the basis under them */
+  .rs-table, .rs-table tbody { display: block; }
+  .rs-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .rs-table tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px var(--s-3); align-items: baseline; padding: 12px 0; border-top: 1px solid var(--line); }
+  .rs-table :is(tbody th, td), .rs-table :is(th, td):not(:last-child) { padding: 0; border: 0; }
+  .rs-table td.rs-val { text-align: end; }
+  .rs-table.no-trend td.rs-basis { grid-column: 1 / -1; }
+  td.rs-basis { grid-column: 1; grid-row: 2; }
+  td.rs-basis .rs-q { display: inline; padding-inline-start: 8px; }
+  .rs-table td.rs-ch { grid-column: 2; grid-row: 2; text-align: end; }
+  .rs-none { display: none; }
+  .rs-val .num, .rs-val { white-space: normal; }
   .res-grid { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-5); }
   .res-group.n2, .res-group.n3 { grid-column: span 1; }
   .q-row { grid-template-columns: minmax(90px, 36%) minmax(0, 1fr) auto; gap: 10px; }

@@ -4,7 +4,7 @@
 /* City workspace — dashboard (sub-views: overview / results / trends / agencies / quality).
    `c` is a cityView(): the city plus the selected period/area slice
    (c.values, c.assignments, c.scope). Edits are scoped with c.scope.
-   The masthead (index.js) carries the three headline numbers; nothing here repeats them. */
+   The masthead (index.js) says how much is computed; nothing here repeats it. */
 
 import { t, pick, fmtNum, getLang } from "../../core/i18n.js";
 import { indicator, variable, unitLabel, domain } from "../../core/data.js";
@@ -90,43 +90,56 @@ const dataHref = (c, vid) => cityHref(c.id, "data", vid ? { q: pick(variable(vid
 
 /* ---------- sub: overview ---------- */
 
-function dashOverview(c, summary, varsMap) {
+function dashOverview(c, summary) {
   const wrap = h("div", { class: "dash-overview" });
-  wrap.append(glanceCard(c, summary), followUpCard(c, summary), pipelineCard(c, summary, varsMap), domainCard(summary));
+  wrap.append(
+    h("div", { class: "dash-main" }, resultsCard(c, summary), domainCard(summary)),
+    h("div", { class: "dash-side" }, followUpCard(c, summary), qualityCard(c, summary)));
   const sdg = sdgCard(c);
   if (sdg) wrap.append(sdg);
   return wrap;
 }
 
-/* the computed results, latest value first: what the city knows today */
-function glanceCard(c, summary) {
+/* the computed results as one table: value, change, where the figure comes from. What a change
+   does and does not show is said once, under the table, and marked beside each change it touches.
+   The completeness of the programme is about the data, not the city: the masthead says it. */
+function resultsCard(c, summary) {
   const lang = getLang();
-  const computed = summary.results.filter((r) => r.status === "computed");
-  const withTrend = (r) => (c.periods.length > 1 && computedPoints(seriesFor(c.city, r.indicator, c.area)).length > 1 ? 0 : 1);
-  const picks = computed.map((r) => ({ r, k: withTrend(r) })).sort((a, b) => a.k - b.k).slice(0, 6).map((x) => x.r);
+  const rows = summary.results
+    .filter((r) => r.status === "computed" && !JSON.stringify(r.indicator.formula?.expression || "").includes("completeness_pct"))
+    .map((res) => {
+      const points = c.periods.length > 1 ? seriesFor(c.city, res.indicator, c.area) : [];
+      const ch = points.length ? changeAt(points, c.period) : null;
+      return { res, ind: res.indicator, points, ch, notes: ch ? comparisonNotes(c, res.indicator, ch.from.period, ch.to.period, c.area) : [] };
+    })
+    .sort((a, b) => (a.ch ? 0 : 1) - (b.ch ? 0 : 1));
+  const notes = [...new Set(rows.flatMap((r) => r.notes))];
+  const withTrend = rows.some((r) => r.ch);
 
-  return h("section", { class: "card panel dash-span-8 glance" },
+  return h("section", { class: "card panel results" },
     h("div", { class: "panel-head" },
-      h("div", {},
-        h("h2", { class: "card-title" }, t("db_glance_title")),
-        h("div", { class: "card-sub" }, t("db_glance_sub"))),
-      computed.length ? h("a", { class: "dash-more", href: cityHref(c.id, "dashboard", { sub: "results" }) }, t("view_all"), icon("arrow-end")) : null),
-    picks.length
-      ? h("div", { class: "glance-grid" }, picks.map((res) => {
-        const ind = res.indicator;
-        return h("a", { class: "glance-tile", href: `#/indicator/${ind.id}` },
-          h("div", { class: "gt-name" }, pick(ind)),
-          h("div", { class: "gt-val" }, valueEl(res.value, unitOf(ind, lang))),
-          originTag(originOf(c, ind), ind),
-          trendStrip(c, ind, { width: 84, height: 24 }));
-      }))
+      h("h2", { class: "card-title" }, t("db_results_in", { p: c.period })),
+      rows.length ? h("a", { class: "dash-more", href: cityHref(c.id, "dashboard", { sub: "results" }) }, t("view_all"), icon("arrow-end")) : null),
+    rows.length
+      ? h("table", { class: `rs-table${withTrend ? "" : " no-trend"}` },
+        h("thead", {}, h("tr", {},
+          h("th", { scope: "col" }, t("db_col_indicator")),
+          h("th", { scope: "col" }, t("db_col_value")),
+          withTrend ? h("th", { scope: "col", class: "rs-ch" }, t("db_col_change")) : null,
+          h("th", { scope: "col", class: "rs-basis" }, t("db_col_basis")))),
+        h("tbody", {}, rows.map(({ res, ind, points, ch, notes: own }) => h("tr", {},
+          h("th", { scope: "row" }, h("a", { href: `#/indicator/${ind.id}` }, pick(ind))),
+          h("td", { class: "rs-val" }, valueEl(res.value, unitOf(ind, lang))),
+          withTrend ? h("td", { class: "rs-ch" }, ch ? h("span", { class: `rs-trend${own.length ? " is-noted" : ""}` },
+            sparkline(points, { width: 64, height: 20, area: false }),
+            deltaBadge(ch, directionOf(c, ind), { title: t("tr_vs_prev", { p: ch.from.period }) }),
+            own.length ? h("sup", { class: "num" }, own.map((n) => notes.indexOf(n) + 1).sort().join(" ")) : null) : h("span", { class: "rs-none" }, "—")) : null,
+          h("td", { class: "rs-basis" }, originTag(originOf(c, ind), ind), h("span", { class: "rs-q" }, t(`q_${res.quality}`)))))))
       : h("p", { class: "dash-none" }, t("db_glance_empty")),
+    notes.length ? h("ol", { class: "rs-notes" }, notes.map((n) => h("li", {}, pick(n, "note")))) : null,
     // the air story: Dakhla's PM2.5 against three official limits (a page of its own, /stories/air/)
-    c.id === "dakhla" && computed.some((r) => r.indicator.id === "ind_obs_air_001")
-      ? h("a", { class: "glance-story", href: `stories/air/?lang=${lang}` },
-        icon("play"),
-        h("span", { class: "gs-text" }, h("b", {}, t("story_air")), h("span", {}, t("story_air_sub"))),
-        icon("arrow-end"))
+    c.id === "dakhla" && rows.some((r) => r.ind.id === "ind_obs_air_001")
+      ? h("p", { class: "rs-story" }, h("a", { class: "dash-more", href: `stories/air/?lang=${lang}` }, t("story_air"), icon("arrow-end")))
       : null);
 }
 
@@ -139,12 +152,11 @@ function followUpCard(c, summary) {
   const items = [...blocks.entries()].sort((a, b) => b[1] - a[1]);
   const shown = items.slice(0, 4);
 
-  return h("section", { class: "card flush dash-span-4 followup" },
+  return h("section", { class: "card flush followup" },
     h("div", { class: "panel-head fu-head" },
       h("div", {},
         h("h2", { class: "card-title" }, t("db_followup_title")),
-        h("div", { class: "card-sub" }, t("db_followup_sub"))),
-      items.length ? h("span", { class: "chip count" }, String(items.length)) : null),
+        h("div", { class: "card-sub" }, t("db_followup_sub")))),
     items.length
       ? h("ol", { class: "fu-list" }, shown.map(([vid, n]) => {
         const asg = c.assignments[vid];
@@ -153,7 +165,7 @@ function followUpCard(c, summary) {
           h("span", { class: "sdot", style: `--sc:${agency ? "var(--gold)" : "var(--coral)"}`, title: agency ? t(`rs_${asg?.status || "not_started"}`) : t("as_unassigned") }),
           h("div", { class: "fu-main" },
             h("div", { class: "fu-name" }, pick(variable(vid))),
-            h("div", { class: "fu-meta" }, `${agency ? pick(agency) : t("as_unassigned")} · ${t("db_blocks_n", { n })}`)),
+            h("div", { class: "fu-meta" }, `${agency ? pick(agency) : t("as_unassigned")} · ${t(n === 1 ? "db_blocks_1" : "db_blocks_n", { n })}`)),
           h("a", { class: "fu-go", href: dataHref(c, vid) }, t("enter_value"), icon("arrow-end")));
       }),
       items.length > shown.length ? h("li", { class: "fu-rest" },
@@ -161,34 +173,35 @@ function followUpCard(c, summary) {
       : h("p", { class: "dash-none ok" }, icon("check"), t("db_no_followup")));
 }
 
-/* where the data stands: requests sent to agencies, then the quality of what came back */
-function pipelineCard(c, summary, varsMap) {
-  const statusCounts = Object.fromEntries(REQUEST_STATUSES.map((s) => [s, 0]));
-  for (const vid of varsMap.keys()) statusCounts[c.assignments[vid]?.status || "not_started"] += 1;
-  const statusSegs = REQUEST_STATUSES
-    .map((s) => ({ label: t(`rs_${s}`), value: statusCounts[s], color: REQUEST_COLOR[s] }))
-    .filter((s) => s.value > 0);
-  const qualitySegs = QUALITIES
-    .map((q) => ({ label: t(`q_${q}`), value: summary.qualityCounts[q], color: QUALITY_COLOR[q] }))
-    .filter((s) => s.value > 0);
-
-  return h("section", { class: "card panel dash-span-5 chart-card" },
+/* the requests sent to agencies, by status */
+function requestCard(c, varsMap) {
+  const counts = Object.fromEntries(REQUEST_STATUSES.map((s) => [s, 0]));
+  for (const vid of varsMap.keys()) counts[c.assignments[vid]?.status || "not_started"] += 1;
+  return h("section", { class: "card panel chart-card" },
     h("div", { class: "panel-head" },
       h("h2", { class: "card-title" }, t("db_status_dist")),
       h("span", { class: "card-sub" }, `${fmtNum(varsMap.size)} ${t("cat_vars")}`)),
-    stackedBar(statusSegs),
-    h("hr", { class: "divider dash-rule" }),
+    stackedBar(REQUEST_STATUSES
+      .map((s) => ({ label: t(`rs_${s}`), value: counts[s], color: REQUEST_COLOR[s] }))
+      .filter((s) => s.value > 0)));
+}
+
+/* how good the values are, all variables together */
+function qualityCard(c, summary) {
+  return h("section", { class: "card panel chart-card" },
     h("div", { class: "panel-head" },
       h("h2", { class: "card-title" }, t("db_quality_title")),
-      h("a", { class: "dash-more", href: cityHref(c.id, "dashboard", { sub: "quality" }) }, t("dbt_quality"), icon("arrow-end"))),
-    stackedBar(qualitySegs));
+      h("a", { class: "dash-more", href: cityHref(c.id, "dashboard", { sub: "quality" }) }, t("view_all"), icon("arrow-end"))),
+    stackedBar(QUALITIES
+      .map((q) => ({ label: t(`q_${q}`), value: summary.qualityCounts[q], color: QUALITY_COLOR[q] }))
+      .filter((s) => s.value > 0)));
 }
 
 function domainCard(summary) {
   const items = summary.domains
     .map((d) => ({ label: pick(domain(d.domain)), done: d.computed, total: d.total }))
     .sort((a, b) => b.done / (b.total || 1) - a.done / (a.total || 1) || b.total - a.total);
-  return h("section", { class: "card panel dash-span-7 chart-card" },
+  return h("section", { class: "card panel chart-card" },
     h("div", { class: "panel-head" },
       h("div", {},
         h("h2", { class: "card-title" }, t("db_matrix_title")),
@@ -356,7 +369,7 @@ function comparableScale(a, b) {
 
 /* ---------- sub: agencies & follow-up (one row per agency) ---------- */
 
-function dashAgencies(c, summary) {
+function dashAgencies(c, summary, varsMap) {
   const rows = summary.agencyStats.map(({ agency, total, done }) => {
     const missing = [];
     for (const [vid, asg] of Object.entries(c.assignments)) {
@@ -370,6 +383,7 @@ function dashAgencies(c, summary) {
   if (!rows.length) return emptyState({ icon: "agency", title: t("as_unassigned"), action: h("a", { class: "btn", href: cityHref(c.id, "assign") }, t("ws_tab_assign")) });
 
   return h("div", { class: "stack" },
+    requestCard(c, varsMap),
     h("section", { class: "card flush ag-list" },
       h("div", { class: "ag-row ag-head", "aria-hidden": "true" },
         h("span", {}, t("as_col_agency")),
@@ -391,7 +405,7 @@ function dashAgencies(c, summary) {
             fmtFrac(done, total)),
           h("div", { class: "ag-missing" },
             missing.length
-              ? [...missing.slice(0, 3).map((vid) => h("a", { class: "chip tag", href: dataHref(c, vid) }, pick(variable(vid)))),
+              ? [...missing.slice(0, 3).map((vid) => h("a", { href: dataHref(c, vid) }, pick(variable(vid)))),
                 missing.length > 3 ? h("span", { class: "chip count" }, `+${missing.length - 3}`) : null]
               : h("span", { class: "ag-none" }, "—")));
       })),

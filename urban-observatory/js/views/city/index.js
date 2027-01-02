@@ -2,7 +2,7 @@
    SPDX-License-Identifier: MIT */
 
 /* City workspace shell: the city masthead (stage register: a still of the city, its name,
-   the period switcher, three hero numbers, the readiness line, actions) + workspace tabs.
+   the period switcher, one line on what is computed and missing, actions) + workspace tabs.
    Period / area / dashboard sub-tab come from the URL query, so every screen is
    linkable: #/city/<id>/<tab>?period=2025&sub=results */
 
@@ -12,9 +12,8 @@ import { city, cityView, deleteCity, exportCity, programVariables, area } from "
 import { computeCity } from "../../core/engine.js";
 import { cityHref, setQuery } from "../../core/router.js";
 import { h, confirmModal, toast, icon, menu, num, fmtRange, emptyState } from "../../ui/dom.js";
-import { countUp } from "../../ui/charts.js";
 import { startPresentation } from "../present.js";
-import { cityStill, readiness } from "./shared.js";
+import { cityStill } from "./shared.js";
 import { dashboardTab } from "./dashboard.js";
 import { programTab } from "./program.js";
 import { assignTab } from "./assign.js";
@@ -37,7 +36,7 @@ export function renderCity(cityId, tab = "dashboard", query = {}) {
   }
 
   // a period / sub-view switch re-renders the same city in place: the frame holds still
-  // (no screen rise, no count-up); a fresh arrival plays both once
+  // (no screen rise); a fresh arrival plays both once
   const fresh = !document.querySelector(`.city-mast[data-city="${CSS.escape(cityId)}"]`);
   if (!fresh) root.classList.add("is-inplace");
 
@@ -49,7 +48,7 @@ export function renderCity(cityId, tab = "dashboard", query = {}) {
   };
   let { c, summary, varsMap } = build(query);
 
-  const head = h("div", { class: "ws-head" }, masthead(c, summary, tab, fresh));
+  const head = h("div", { class: "ws-head" }, masthead(c, summary, tab));
   const tabs = workspaceTabs(c, tab, varsMap);
   root.append(head, tabs);
   requestAnimationFrame(() => settleTabs(tabs));
@@ -66,7 +65,7 @@ export function renderCity(cityId, tab = "dashboard", query = {}) {
     update(route) {
       if (!city(cityId)) return;
       ({ c, summary, varsMap } = build(route.query));
-      head.replaceChildren(masthead(c, summary, tab, false));
+      head.replaceChildren(masthead(c, summary, tab));
       content.update(c, route.query);
     },
     destroy: () => content.destroy?.(),
@@ -78,7 +77,7 @@ export function renderCity(cityId, tab = "dashboard", query = {}) {
 function workspaceTabs(c, tab, varsMap) {
   const tabs = [
     ["dashboard", t("ws_tab_dashboard"), null],
-    ["map", t("ws_tab_map"), c.areas.length || null],
+    ["map", t("ws_tab_map"), null],
     ["report", t("ws_tab_report"), null],
     ["program", t("ws_tab_program"), c.program.length],
     ["assign", t("ws_tab_assign"), varsMap.size],
@@ -91,7 +90,6 @@ function workspaceTabs(c, tab, varsMap) {
           class: `tab-btn${tab === key ? " active" : ""}${key === "map" ? " tab-map" : ""}`,
           href: cityHref(c.id, key), "aria-current": tab === key ? "page" : null,
         },
-        key === "map" ? h("span", { class: "tab-spark", "aria-hidden": "true" }) : null,
         label, count !== null ? h("span", { class: "count num" }, String(count)) : null))));
 }
 
@@ -112,7 +110,7 @@ function settleTabs(wrap) {
 
 /* ---------- masthead ---------- */
 
-function masthead(c, summary, tab, animate) {
+function masthead(c, summary, tab) {
   const lang = getLang();
   const isMap = tab === "map";
   const still = cityStill(c);
@@ -142,8 +140,7 @@ function masthead(c, summary, tab, animate) {
           : c.periods.length > 1 ? periodSwitch(c)
             : h("span", { class: "cm-chip" }, icon("calendar"), t("cities_period"), fmtRange(c.period)),
         district ? areaChip(district) : null),
-      c.program.length ? statusLine(c, summary) : null),
-    heroFacts(c, summary, animate)));
+      c.program.length ? statusLine(c, summary) : null)));
 }
 
 /* ▶ present (only a city with districts has a presentation), export, ⋯ (export · delete) */
@@ -167,36 +164,12 @@ function actions(c) {
     ], { trigger: h("button", { class: "btn glass cm-more", type: "button", title: t("more_actions"), "aria-label": t("more_actions") }, icon("more")) }));
 }
 
-/* three numbers written on the city: computed n/m, completeness, variables still awaited */
-function heroFacts(c, summary, animate) {
-  const has = c.program.length > 0;
-  const facts = [
-    { value: summary.computed, of: summary.computable, label: t("fact_computed") },
-    { value: summary.completeness, unit: "%", label: t("fact_completeness") },
-    { value: summary.missingVars.length, label: t("fact_missing_vars") },
-  ];
-  return h("dl", { class: "cm-facts" },
-    facts.map((f) => {
-      const n = h("span", { class: "cm-n" }, has ? String(f.value) : "—");
-      if (has && animate && f.value > 0) countUp(n, f.value, { duration: 700 });
-      return h("div", { class: "cm-fact" },
-        h("dt", { class: "cm-val" },
-          h("bdi", { class: "num", dir: "ltr" }, n,
-            has && f.of !== undefined ? h("span", { class: "cm-of" }, `/${f.of}`) : null,
-            has && f.unit ? h("span", { class: "cm-unit" }, f.unit) : null)),
-        h("dd", { class: "cm-label" }, f.label));
-    }));
-}
-
-/* the readiness verdict as one line on glass, leading to the follow-up */
+/* where the city stands, as a sentence: how much is computed, and what is missing (leads to it) */
 function statusLine(c, summary) {
-  const [verdict, color] = readiness(summary);
-  const late = summary.agencyStats.filter((a) => a.total && a.done < a.total).length;
-  return h("a", { class: "cm-status", href: cityHref(c.id, "dashboard", { sub: "agencies" }) },
-    h("span", { class: "sdot", style: `--sc:${color}` }),
-    h("b", {}, t(verdict)),
-    h("span", { class: "cm-status-sub" }, late ? t("mast_awaiting", { n: late }) : t(`${verdict}_sub`)),
-    late ? h("span", { class: "cm-status-go" }, t("db_followup_title"), icon("arrow-end")) : null);
+  const missing = summary.missingVars.length;
+  return h("p", { class: "cm-status" },
+    h("span", {}, t("mast_computed", { a: summary.computed, b: summary.computable })), " ",
+    missing ? h("a", { href: cityHref(c.id, "dashboard", { sub: "agencies" }) }, t(missing === 1 ? "mast_missing_1" : "mast_missing", { n: missing })) : null);
 }
 
 /* the district this dashboard is scoped to, with a way back to city-wide */

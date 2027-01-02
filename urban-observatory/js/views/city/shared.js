@@ -22,15 +22,6 @@ export function cityStill(c) {
   return c && STAGE_STILLS.has(c.id) ? `assets/stage/${c.id}.jpg` : null;
 }
 
-/* the readiness verdict: [i18n key, status colour] from completeness + weak values */
-export function readiness(summary) {
-  const pct = summary.completeness;
-  const weak = summary.qualityCounts.estimated + summary.qualityCounts.pending;
-  if (pct >= 80) return weak > 0 ? ["rb_caveats", "var(--gold)"] : ["rb_ready", "var(--sage)"];
-  if (pct >= 30) return ["rb_partial", "var(--gold)"];   // a work in progress, not a failure
-  return ["rb_not_ready", "var(--coral)"];
-}
-
 /* which way is better for an indicator: its own direction, else the city's target */
 export function directionOf(c, ind) {
   return ind.direction || c.targets?.[ind.id]?.direction || "";
