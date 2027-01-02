@@ -241,9 +241,8 @@ Comparing years
 ------------------------------------------------------------------------------
 
 People were counted in 2014 and 2024. The years between follow a constant
-rate, split over the districts in the same proportions, so every district
-grows alike by construction. It does not show that one grew faster than
-another.
+rate, split over the districts in the same proportions, so the figures cannot
+show one district growing faster than another.
 
 Green and open space comes from one map (December 2026), applied to every
 year. A change per person comes from the population figures, not from the

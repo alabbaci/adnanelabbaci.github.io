@@ -286,7 +286,7 @@ function resultCard(c, res, lang) {
     const names = res.missing.map((m) => pick(variable(m))).join(lang === "ar" ? "، " : ", ");
     return h("div", { class: "card res-card res-wait" },
       h("div", { class: "res-name" }, pick(ind)),
-      h("p", { class: "res-waitline" }, t("waiting_for", { v: names })),
+      h("p", { class: "res-waitline" }, names === pick(ind) ? t("db_no_value") : t("waiting_for", { v: names })),
       h("div", { class: "res-foot" },
         codeTag(ind.code),
         h("a", { class: "res-enter", href: dataHref(c, res.missing[0]) }, t("enter_value"), icon("arrow-end"))));

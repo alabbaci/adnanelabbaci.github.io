@@ -373,7 +373,7 @@
    "short_ar": "السنوات بين الإحصاءين مقدّرة",
    "short_en": "Years between censuses are estimated",
    "note_ar": "أُحصي السكان في 2014 و2024. وما بينهما مسار بمعدل ثابت موزّع على الأحياء بالنسب نفسها، فالنمو متساوٍ في كل الأحياء بحكم الطريقة، ولا يدل على حي نما أسرع من غيره.",
-   "note_en": "People were counted in 2014 and 2024. The years between follow a constant rate, split over the districts in the same proportions, so every district grows alike by construction. It does not show that one grew faster than another."
+   "note_en": "People were counted in 2014 and 2024. The years between follow a constant rate, split over the districts in the same proportions, so the figures cannot show one district growing faster than another."
   },
   {
    "id": "map-fixed",
@@ -382,7 +382,7 @@
    ],
    "any_two_years": true,
    "short_ar": "الحدائق نفسها لكل السنوات",
-   "short_en": "Same green space every year",
+   "short_en": "One green space figure used for every year",
    "note_ar": "المساحات الخضراء والمفتوحة من خريطة واحدة (دجنبر 2026) مطبّقة على كل السنوات. أي تغيّر في نصيب الفرد مصدره أرقام السكان، لا الحدائق.",
    "note_en": "Green and open space comes from one map (December 2026), applied to every year. A change per person comes from the population figures, not from the parks."
   },
@@ -393,7 +393,7 @@
    ],
    "any_two_years": true,
    "short_ar": "فرق أصغر من خطأ النموذج",
-   "short_en": "Smaller than the model's error",
+   "short_en": "Change smaller than the model's error",
    "note_ar": "التقديرات المفتوحة لـ PM2.5 في الداخلة تختلف فيما بينها بأكثر من الضعف، وهذا أكبر بكثير من الفرق بين السنوات أو بين الأحياء. اقرأ المستوى العام، لا الفروق الصغيرة.",
    "note_en": "Open estimates of PM2.5 in Dakhla differ from each other by more than a factor of two, far more than the difference between years or districts. Read the general level, not small differences.",
    "page": "https://www.satpm.org/v6-gl-03"
